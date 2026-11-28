@@ -1,6 +1,6 @@
 # Crawlora MCP tool catalog
 
-Every tool the Crawlora MCP server exposes (4684), generated from [`tools.json`](./tools.json); do not edit manually. See the [README](./README.md) for setup and an index by platform.
+Every tool the Crawlora MCP server exposes (5364), generated from [`tools.json`](./tools.json); do not edit manually. See the [README](./README.md) for setup and an index by platform.
 
 ## Tools
 
@@ -271,6 +271,26 @@ List Allbirds sitemaps. Lists the child sitemaps in the Allbirds store's sitemap
 ### `allbirds_store`
 
 Get Allbirds store metadata. Returns storefront metadata for Allbirds (https://www.allbirds.com). The storefront URL is fixed server-side, so no 'url' parameter is accepted.
+
+### `allrecipes_categories`
+
+Browse AllRecipes categories. Discover native AllRecipes A–Z category links with alphabetical groups. Pass a returned full URL to allrecipes_taxonomy. No input or pagination.
+
+### `allrecipes_cuisines`
+
+Browse AllRecipes cuisines. Browse the native AllRecipes World Cuisine root: child cuisine URLs, related categories and mixed editorial/recipe content. Follow returned URLs with allrecipes_taxonomy; only recipe_url is intended for allrecipes_recipe.
+
+### `allrecipes_recipe`
+
+Get an AllRecipes recipe. Returns an AllRecipes recipe: title, description, author, prep/cook/total time, servings, category, cuisine, ingredients, step-by-step instructions, nutrition facts, and aggregate rating. Parsed from the recipe page's own schema.org/Recipe structured data.
+
+### `allrecipes_search`
+
+Search AllRecipes recipes. Searches AllRecipes by keyword, returning each matching recipe's id, title, ratings count, thumbnail image, and canonical URL (pass straight to the recipe endpoint's url param). AllRecipes' public search page returns a single, uncapped-by-us result page with no further pagination.
+
+### `allrecipes_taxonomy`
+
+Browse AllRecipes taxonomy. Browse one native AllRecipes category, cuisine or topic URL obtained from discovery. Returns child and related links plus mixed editorial/recipe cards. Pass recipe_url to allrecipes_recipe; not every content URL is a recipe. No invented pagination, sorting or filters.
 
 ### `alt_asset`
 
@@ -678,7 +698,7 @@ Retrieve App Store ratings histogram. Returns the total 'ratings' count and the 
 
 ### `appstore_reviews`
 
-Retrieve App Store reviews. Returns one page of customer reviews for an App Store app, identified by 'id' (numeric track ID) or 'app_id' (bundle ID). 'page' runs 1 to 10 and 'sort' is 'mostRecent' (default) or 'mostHelpful'. Reviews carry 'score', 'title', 'text', 'version', 'user_name' and 'updated'. Returns 503 when reviews cannot be retrieved, and 404 when the app is not in that 'country' storefront.
+Retrieve App Store reviews. Returns one page of customer reviews for an App Store app, identified by 'id' (numeric track ID) or 'app_id' (bundle ID). 'page' runs 1 to 10 and 'sort' is 'mostRecent' (default) or 'mostHelpful'. Reviews carry 'id', 'score', 'title', 'text', 'user_name', 'user_url', 'url' and 'updated'; 'version' is empty unless Apple's legacy review feed served the page. Returns 503 when reviews cannot be retrieved, and 404 when the app is not in that 'country' storefront.
 
 ### `appstore_search`
 
@@ -695,6 +715,42 @@ Retrieve App Store search suggestions. Returns App Store search suggestions for 
 ### `appstore_version_history`
 
 Retrieve App Store version history. Returns an App Store app's version history, as shown under "What's New", by numeric track id, for an optional storefront country and language. Each entry has the version number, release date and timestamp, and release notes. A non-numeric id returns '400'.
+
+### `aptoide_app`
+
+Get an Aptoide app. Returns one Aptoide app record: name, developer (with published support email), age rating, uploader store, current file (version, md5, size, signer certificate SHA-1 and owner, malware rank and reason, community flag votes, permissions, features, minimum SDK), download and rating stats, description, what's new, keywords, screenshots and videos. Look up by 'package' (optionally pinned to an uploader 'store'), by 'app_id', or by an APK 'md5' from aptoide-versions to read one exact file's signer. APK download links are never returned. Aptoide's app lookup has no mature filter, so a direct lookup can return a mature listing.
+
+### `aptoide_categories`
+
+List Aptoide categories. Lists every browse category of Aptoide's official store with its name (the aptoide-list 'category' value), title, type ('applications' or 'games') and live app count. Read live from Aptoide's store-groups API, which also lists a few categories the website does not link.
+
+### `aptoide_collections`
+
+List Aptoide editorial collections. Returns one page of the official store's editorial collections (curated, seasonal and related-app groups) with name, title and app count. Pass a name to aptoide-list as 'collection'. Aptoide hides empty or foreign collections; 'hidden' counts them on this page and 'next_offset' skips past them.
+
+### `aptoide_list`
+
+Browse an Aptoide category or collection. Returns one page of apps from an official-store category (names from aptoide-categories) or editorial collection (names from aptoide-collections). Pass exactly one of 'category' or 'collection'. Sorts: 'latest' (default, recently updated), 'added' (newest listings), 'downloads', 'rating', and the trending windows 'trending7d', 'trending30d' and 'trending90d' (smaller sets of apps trending in that window). 'order' reverses or keeps the sort's direction. Mature content is excluded.
+
+### `aptoide_reviews`
+
+List Aptoide app reviews or comments. Returns one page of an app's star reviews ('source=reviews', default) or its comment thread ('source=comments'): text, star rating, helpfulness points, reply count, dates and the reviewer's public display name. Reviewer ids and avatars are not returned. Review sorts: 'relevance' (default, like the website), 'latest', 'points' and 'rating'; comments sort by 'latest'.
+
+### `aptoide_search`
+
+Search Aptoide apps or stores. Searches the Aptoide Android catalog. 'type=apps' (default) returns app records with the uploader store, file md5, signer certificate and malware rank; 'trusted=true' keeps only files Aptoide rates 'TRUSTED'. 'type=stores' searches user-created Aptoide stores. Mature content is always excluded. Aptoide stops app search at about 1000 results; pages past that return 'total: 0'. Page with 'offset', using 'next_offset' from the previous response (it skips items Aptoide hides).
+
+### `aptoide_similar`
+
+List apps similar to an Aptoide app. Returns the apps Aptoide recommends next to one app, as allowlisted app records. Mature content is excluded.
+
+### `aptoide_store`
+
+Get an Aptoide store. Returns one public Aptoide store's profile (description, badge, app, subscriber and review counts) and one page of its apps. Use 'apps' for Aptoide's official store, or a user store name from app records or store search. Private stores are not supported. App sorts match aptoide-list.
+
+### `aptoide_versions`
+
+List an Aptoide app's versions. Returns an app's version history across every store that uploaded it, newest first. Each version carries the uploader store, version name and code, md5, size, upload date and malware rank: the anti-piracy view of which stores host a package. Pass a version's md5 to aptoide-app to read that file's signer certificate. 'store' keeps one uploader's versions. Aptoide returns no total; 'next_offset' is set while pages come back full.
 
 ### `arbys_categories`
 
@@ -779,6 +835,42 @@ Search Audible's catalog. Searches Audible's audiobook catalog by keyword, title
 ### `audible_series`
 
 Get an Audible series' ordered book list. Returns an Audible series and every book in it, in series order. A series has its own ASIN distinct from any book in it — find one via a book's series[].asin field from GET /audible/product/{asin}.
+
+### `autoscout24_dealer`
+
+Get an AutoScout24 dealer profile and stock. Returns an AutoScout24 dealer's public profile by slug or dealer page URL (name, address, phones, homepage, about-us and imprint text, opening hours, contact persons, services, branches, rating summary and the latest customer reviews) plus one page of its car stock (20 per page) with price, price rating, mileage, registration and specs. Filter a dealer's stock with /autoscout24/search?dealer_id=<customer_id>.
+
+### `autoscout24_facets`
+
+Get AutoScout24 live inventory counts per filter value. Returns the live listing counts AutoScout24's filter panel shows for a filtered search: the total plus counts per make, model, model group, generation, variant, motor type, trim line, fuel, gearbox, body type, drivetrain, offer type (usage_state), seller type, body colour, interior colour, upholstery and equipment id. It takes every filter and the vehicle_type of /autoscout24/search (sort, order and page do not apply); each facet counts listings matching all the other filters. Ids are the codes /autoscout24/search accepts; labels come from /autoscout24/filters, /autoscout24/makes and /autoscout24/models.
+
+### `autoscout24_filters`
+
+List AutoScout24 search filter values. Returns every value space of the AutoScout24 search for a storefront and vehicle type, with labels in its language: storefronts, sort keys, listing countries, body types, offer types, fuels, gearboxes, drivetrains, cylinders, colours, paint, upholstery, emission classes and stickers, seller types, previous owners, days online, battery ownership, leasing target groups, price ratings, damage modes, condition and equipment ids, manufacturer seals, the page's price, mileage, year, radius, door, seat, electric range, finance and leasing steps, the bed types (equipment ids), sleeping-place, axle and gross-weight steps for caravans, transporters and trailers, and the top makes. Lists a vehicle type does not filter on are empty.
+
+### `autoscout24_listing`
+
+Get an AutoScout24 listing. Returns one AutoScout24 listing's full public detail (cars, motorbikes, caravans, transporters and trailers) by id (GUID) or listing URL: price with net price, VAT, negotiable flag and AutoScout24's price rating (band, market median and band limits), the full vehicle record (make/model/generation/variant/motor ids, first registration, mileage, power, gearbox, drivetrain, displacement, consumption and CO2, emission class, body, colours, upholstery, previous owners, accident and damage state, service history, inspections, and for non-car types the dimensions, weights, axles, beds and capacities under vehicle.specs), the vehicle_type, grouped equipment, description, all images, location with coordinates, and the seller with phones, opening hours and dealer ratings.
+
+### `autoscout24_makes`
+
+List AutoScout24 makes. Returns every make AutoScout24's search offers for a vehicle type (cars about 300, motorbikes about 450, caravans about 200, transporters about 80, trailers about 140) with its make id, label and whether the storefront lists it as a top make. Use the id as the make filter of /autoscout24/search and /autoscout24/models.
+
+### `autoscout24_models`
+
+List an AutoScout24 make's models. Returns one make's models (model ids for the search model filter), model groups (category ids such as ma13gr100039 for the search category filter) and model lines (ids for the search model_line filter), with storefront labels.
+
+### `autoscout24_search`
+
+Search AutoScout24 used and new vehicles. Searches AutoScout24's listings on any country storefront for cars or, with vehicle_type, motorbikes, caravans and motorhomes, transporters (vans and trucks) or trailers, with every filter the search page offers (make/model/version or taxonomy category, listing country, postal code or coordinates with radius, price, first registration, mileage, power in kW, engine size, electric range, fuel, gearbox, drivetrain, cylinders, body type, doors, seats, colours, paint, upholstery, emission class and sticker, seller type or dealer, offer type new/used/demo/pre-registered/classic/employee, damage, equipment, manufacturer seals, price rating, previous owners, days online, VAT, leasing and financing, plus sleeping places, axles, gross weight, wheelbase and length where the vehicle type offers them) and returns 20 listings per page with price, price rating, mileage, registration, specs, location, seller and images. AutoScout24 serves at most 200 pages per query. Codes and their labels come from /autoscout24/filters, make and model ids from /autoscout24/makes and /autoscout24/models (each for the same vehicle_type), categories from /autoscout24/suggest. Filters a vehicle type does not offer are rejected with 400.
+
+### `autoscout24_similar`
+
+Get listings similar to an AutoScout24 listing. Returns the listings AutoScout24's listing page recommends as similar to one listing (any vehicle type), up to 20, each with its similarity score, price and price rating, make/model/generation/variant taxonomy, first registration, mileage, power, fuel and consumption, body, colour, beds/axles/gross weight/length where present, location, seller id and type, leasing offer, ad tier and one image. An unknown id returns an empty list.
+
+### `autoscout24_suggest`
+
+Suggest AutoScout24 make and model categories. Resolves free text (a make, model, generation, body variant or engine such as "golf gti" or "model 3") into AutoScout24 taxonomy categories with listing counts, the way the search page's make/model box does. Pass a suggestion's category to /autoscout24/search; pass a make category such as ma13 as category to list that make's model families and variants. An unknown term returns an empty list.
 
 ### `autotrader_dealer`
 
@@ -1448,6 +1540,14 @@ Search Booking.com hotels. Searches Booking.com hotels for a destination 'query'
 
 Get one Booksy business's detail record. Returns one Booksy (booksy.com) business: name, slug, description, the website's own listing path token ('<businessId>_<slug>_<categorySlug>_<cityId>_<citySlug>', served by the app and usable to join the two surfaces), every category with its web slug, the geographic chain from country down to zip with numeric ids, address and coordinates, cover and logo images, the complete partner-defined service menu with prices and durations, opening hours, amenities, booking policy text, public contact links and aggregate review scores. This is the Android app's JSON detail route ('/core/v2/customer_api/businesses/{id}/'), so one business costs a few tens of kilobytes instead of a rendered page. An unknown id is a 404. Review text, reviewer identities, staff identities, client records and any availability, booking or payment data are never returned.
 
+### `booksy_business_review_photos`
+
+List the customer photos attached to a Booksy business's reviews. Returns one page of the customer photos attached to a Booksy (booksy.com) business's reviews, from the app's own '/core/v2/customer_api/businesses/{id}/review_photos/' route: each photo's id and URL with the review it belongs to (review id, date, text, star rating, verified flag, the reviewer's id, first name, last name and avatar as Booksy publishes them, the services and the staff). total is the business's photo count. Offset paging: page from 1 to 1000 and page_size from 1 to 100 (default 20; Booksy rejects more than 100); a page past the end is an empty list. An unknown business id is a 404.
+
+### `booksy_business_reviews`
+
+List one Booksy business's reviews. Returns one page of a Booksy (booksy.com) business's published reviews from the Android customer app's own JSON API ('/core/v2/customer_api/businesses/{id}/reviews/'): each review's id, star rating, title and text, created/updated/appointment dates, the verified and anonymized flags, the import source when there is one, the reviewer as Booksy publishes them (user id, first name, last-name initial, avatar), the services the appointment included (with treatment and variant ids), the staff the review names (with the ids staffer_ids takes), attached photos, helpfulness votes and the owner's public reply with its date. The page also carries the business summary, the total review count, average rank and stars, per-star counts and the filtered count. Filters are the ones the app's review screen sends: sort (newest default, oldest, highest_rated, lowest_rated), rating (comma-separated stars 1 to 5) and staffer_ids (comma-separated staff ids from a previous page). Offset paging: page from 1 to 1000 and page_size from 1 to 100 (default 20); a page past the end is an honest empty list with the counts intact, and has_more reports a further page. An unknown business id is a 404. Use booksy-business-review-photos for the photo gallery across all reviews.
+
 ### `booksy_businesses`
 
 List and filter Booksy businesses in one market. Returns one page of Booksy's (booksy.com) salon and barber marketplace for a country, filtered by a top-level category, a treatment id or a free-text query, and optionally scoped to a location. This reads the Android customer app's own JSON API ('https://{country}.booksy.com/core/v2/customer_api/businesses/'), which is offset-paginated: page_size is honoured up to 100 (larger values are silently clamped, so they are rejected here) and total is the marketplace's own match count. total saturates at 10000, and total_capped reports when the number is a ceiling rather than an exact count. category and treatment are INTEGER ids — a slug is rejected upstream — taken from booksy-categories and booksy-treatment-hints respectively; they may be combined. The listing filters the app's own client sends are supported as well: sort_order (distance, score, top_rated, by_ids — by_ids requires business_ids and returns the businesses in the order supplied; score is the default ranking and returns the same order as no sort_order), gender (M, F, R — it reorders the page for a stated client gender but does not filter it, so total is unchanged, and an unrecognised value is rejected here because Booksy silently ignores it), open_now and has_special_offers (booleans that restrict the page to businesses open now or running an offer; open_now is sent upstream as 1/0 because Booksy rejects true/false on it), and business_ids (a comma-separated bulk lookup of at most 100 ids, which also satisfies the requirement for one of category, treatment or query). location_id and location_name are alternatives, and an unknown location_name is not an error: the server silently falls back to the whole country, so read the response's location node instead of assuming the name was applied. A page past the end is an honest empty businesses array with total intact; page 0 is rejected. Records carry catalogue metadata, geo, promotion flags and aggregate review scores only — never reviews, reviewer identities, staff or availability.
@@ -1570,7 +1670,7 @@ Search Brave news results. Returns Brave news search results for a query string.
 
 ### `brave_search`
 
-Search Brave. Returns web search results from Brave Search for a query string, along with offset-based pagination, related queries, discussions, videos, and the right-side knowledge card when Brave includes one. Use time_range for preset ranges or date_from/date_to for a custom YYYY-MM-DD range. Locale defaults to country=us and lang=en-us.
+Search Brave. Returns web search results from Brave Search for a query string, along with offset-based pagination, related queries, discussions, videos, and the right-side knowledge card when Brave includes one. Use time_range for preset ranges or date_from/date_to for a custom YYYY-MM-DD range. Brave cloaks result and discussion links behind search.brave.com/go/v1/ since 2026-11-25; each link is resolved to its destination URL in parallel (cloaked_url keeps Brave's link, url_cloaked marks the rare link that could not be resolved). Locale defaults to country=us and lang=en-us.
 
 ### `brave_suggest`
 
@@ -1924,6 +2024,110 @@ Get CBS Sports top stories. Returns the current CBS Sports headlines across ever
 
 Get CBS Sports sections. Lists the 21 CBS Sports per-sport sections accepted by 'cbssports-headlines', from 'nfl', 'nba' and 'soccer' to 'betting', 'prediction' and 'general'. Each has a 'slug', a display 'name' and the feed 'url'. A feed can include a story from a neighbouring sport, and off-season ones such as 'olympics' can be weeks or months old.
 
+### `chesscom_club_matches`
+
+List one club’s team matches. Returns the registered, in-progress and finished team matches for one caller-selected public club. This standalone service is not affiliated with Chess.com. Do not use these results for AI model training or dataset creation.
+
+### `chesscom_club_members`
+
+List one club’s members. Returns the source member groups for one caller-selected public club; it does not discover other clubs. This standalone service is not affiliated with Chess.com. Do not use these results for AI model training or dataset creation.
+
+### `chesscom_club_profile`
+
+Get a Chess.com club profile. Returns the public profile data for one caller-selected club URL ID. This standalone service is not affiliated with Chess.com. Do not use these results for AI model training or dataset creation.
+
+### `chesscom_country`
+
+Get Chess.com country metadata. Returns the Published-Data API country profile fields only: self URL, country name, and code. Player and club indexes are not requested. This independent service is not affiliated with Chess.com.
+
+### `chesscom_match`
+
+Get a Chess.com team match. Returns the public source details for one caller-selected team match ID. This standalone service is not affiliated with Chess.com. Do not use these results for AI model training or dataset creation.
+
+### `chesscom_match_board`
+
+Get a team match board. Returns source game and score data for one board of a caller-selected team match. This standalone service is not affiliated with Chess.com. Do not use these results for AI model training or dataset creation.
+
+### `chesscom_match_live`
+
+Get a live Chess.com team match. Returns the public source details for one caller-selected live team match ID. This standalone service is not affiliated with Chess.com. Do not use these results for AI model training or dataset creation.
+
+### `chesscom_match_live_board`
+
+Get a live team match board. Returns source game and score data for one board of a caller-selected live team match. This standalone service is not affiliated with Chess.com. Do not use these results for AI model training or dataset creation.
+
+### `chesscom_player_clubs`
+
+Get a player’s public clubs. Returns the public club records Chess.com lists for one caller-selected player. This standalone service is not affiliated with Chess.com. Do not use these results for AI model training or dataset creation.
+
+### `chesscom_player_game_archives`
+
+List a player’s monthly game archives. Returns the monthly archive URLs Chess.com publishes for one caller-selected player. The route does not follow or collect those archives. This standalone service is not affiliated with Chess.com. Do not use these results for AI model training or dataset creation.
+
+### `chesscom_player_game_month`
+
+Get a monthly player game archive. Returns one source-native archive for the caller-selected player, year and month. This standalone service is not affiliated with Chess.com. Do not use these results for AI model training or dataset creation.
+
+### `chesscom_player_game_month_pgn`
+
+Get a monthly PGN game archive. Returns one source-native PGN download for a caller-selected player, year and month. It does not walk other archive months. This standalone service is not affiliated with Chess.com. Do not use these results for AI model training or dataset creation.
+
+### `chesscom_player_games`
+
+Get a player’s current Daily Chess games. Returns the source list of current Daily Chess games for one caller-selected player. This standalone service is not affiliated with Chess.com. Do not use these results for AI model training or dataset creation.
+
+### `chesscom_player_games_to_move`
+
+Get a player’s Daily Chess games to move. Returns the source list of Daily Chess games where one caller-selected player is expected to move. This standalone service is not affiliated with Chess.com. Do not use these results for AI model training or dataset creation.
+
+### `chesscom_player_is_online`
+
+Get Chess.com player online status. Returns the documented five-minute online-status value for one caller-selected player; it is a point-in-time source value, not history. This standalone service is not affiliated with Chess.com. Do not use these results for AI model training or dataset creation.
+
+### `chesscom_player_live_games`
+
+Get live games by time control. Returns one source-native finished live-game archive for the caller-selected player and base-time/increment pair. This standalone service is not affiliated with Chess.com. Do not use these results for AI model training or dataset creation.
+
+### `chesscom_player_live_games_base_time`
+
+Get live games by base time. Returns one source-native finished live-game archive using the documented path variant where increment is omitted. This standalone service is not affiliated with Chess.com. Do not use these results for AI model training or dataset creation.
+
+### `chesscom_player_matches`
+
+Get a player’s team-match records. Returns finished, in-progress and registered team-match records for one caller-selected player. This standalone service is not affiliated with Chess.com. Do not use these results for AI model training or dataset creation.
+
+### `chesscom_player_profile`
+
+Get a public Chess.com player profile. Returns one caller-selected player profile from Chess.com’s documented Published-Data API, including the public fields published for that username. This standalone service is not affiliated with Chess.com. Do not use these results for AI model training or dataset creation.
+
+### `chesscom_player_stats`
+
+Get Chess.com player statistics. Returns ratings, records, tactics, lessons and Puzzle Rush statistics published for one caller-selected player. This standalone service is not affiliated with Chess.com. Do not use these results for AI model training or dataset creation.
+
+### `chesscom_player_tournaments`
+
+Get a player’s tournament records. Returns finished, in-progress and registered tournament records for one caller-selected player. This standalone service is not affiliated with Chess.com. Do not use these results for AI model training or dataset creation.
+
+### `chesscom_puzzle`
+
+Chess.com daily puzzle. Returns the current public Chess.com puzzle, including its source page link, publish time, FEN and the source PGN including its header tags. It uses the read-only Published-Data API and does not request player/account data. This independent service is not affiliated with Chess.com.
+
+### `chesscom_puzzle_random`
+
+Chess.com random daily puzzle. Returns one random public Chess.com daily puzzle using the upstream /pub/puzzle/random resource. The upstream may cache its random choice briefly. No player/account data is requested. This independent service is not affiliated with Chess.com.
+
+### `chesscom_tournament`
+
+Get a Chess.com tournament. Returns source tournament details, settings, participants and round URLs for one caller-selected tournament URL ID. This standalone service is not affiliated with Chess.com. Do not use these results for AI model training or dataset creation.
+
+### `chesscom_tournament_round`
+
+Get a tournament round. Returns source participant and group data for one caller-selected tournament round. This standalone service is not affiliated with Chess.com. Do not use these results for AI model training or dataset creation.
+
+### `chesscom_tournament_round_group`
+
+Get a tournament round group. Returns source game and standings data for one caller-selected tournament round group. This standalone service is not affiliated with Chess.com. Do not use these results for AI model training or dataset creation.
+
 ### `chewy_brands`
 
 List Chewy's brand directory. Returns one page of Chewy's full brand directory -- roughly 7,600 brands -- with each brand's id, name, Chewy's own written description, image, parent-catalog group, and its child brands where a brand umbrellas others (Purina lists 27). This is the whole catalog of brands, unlike chewy_facets, which only reports the brands present in one category's listing. Pass name to look up a single brand by exact name, case-insensitive; it is an exact match upstream, not a search, so "Purina" matches while "purina pro" does not. To filter products by a brand, pass the brand's NAME to chewy_category or chewy_search as filter=brand_facet:<name> -- facet_id is the join key onto chewy_facets' own option ids and is not accepted by the filter parameter.
@@ -2147,6 +2351,50 @@ Search Chrono24 watch listings. Searches Chrono24's luxury-watch marketplace by 
 ### `clevelandcom_news`
 
 Get Cleveland.com top stories. Returns Cleveland.com's 50-item public top-stories RSS feed. Summaries and encoded content are publisher teasers; this endpoint does not claim to return full article text. Editorial section inventory and article pages could not be reliably verified due to upstream DataDome blocking.
+
+### `clinicaltrials_stats_field_sizes`
+
+Get ClinicalTrials.gov list-field size statistics. Returns, for list fields such as Phase, Condition or locations, how many items studies hold: min and max size and the study count per size. Omit fields for all 71 list fields.
+
+### `clinicaltrials_stats_field_values`
+
+Get ClinicalTrials.gov field value statistics. Returns value statistics across all studies for the requested fields or field types: top values with study counts for enum and text fields (for example the most common conditions, sponsors or countries), min/max/avg for numbers and dates, true/false counts for booleans and missing-study counts. Needs fields or types.
+
+### `clinicaltrials_stats_size`
+
+Get ClinicalTrials.gov registry size statistics. Returns the total number of studies in ClinicalTrials.gov, the average study JSON size, size percentiles, size buckets with study counts and the largest study records.
+
+### `clinicaltrials_studies`
+
+Search ClinicalTrials.gov studies. Searches the ClinicalTrials.gov registry (official API v2) by condition, intervention, sponsor, location, title, outcome, IDs or free text, with status, distance, Essie, synonym, search-page (agg_filters), location, date-range and age filters, field selection, sorting and cursor paging. Each study is the unmodified upstream record plus nct_id, brief_title, overall_status, has_results and url. Every response carries source, data_timestamp and source_url for the required ClinicalTrials.gov attribution.
+
+### `clinicaltrials_studies_enums`
+
+List ClinicalTrials.gov enum types and filter values. Returns every enumeration type of the study data model (41 types such as Status, Phase, StudyType, InterventionType, Sex, StandardAge, DesignAllocation and PrimaryPurpose) with the pieces that use it and every value with its legacy label, plus the agg_filters ids and keys. Use it for overall_status values and enum values in Essie expressions.
+
+### `clinicaltrials_studies_facets`
+
+Get ClinicalTrials.gov search facet counts and synonyms. Returns the ClinicalTrials.gov search page's filter panel for a search: the total, every aggregation filter (status, sex, ages, healthy, phase, studyType, results, funderType, docs, violation, ressub) with live per-option study counts, and the synonyms the engine matched for each query term with the area:id values the synonyms filter accepts. Takes the same query and filter parameters as /clinicaltrials/studies.
+
+### `clinicaltrials_studies_metadata`
+
+List the ClinicalTrials.gov study data model fields. Returns the study data model: a flat list of every piece name with its JSON path, title, source type, list and enum flags and whether it can be used in sort, plus the upstream field tree. Use piece names in fields and sort and in AREA[...] Essie expressions.
+
+### `clinicaltrials_studies_search_areas`
+
+List ClinicalTrials.gov search areas. Returns every ClinicalTrials.gov search area with the data pieces it searches and, for the ten query areas, the parameter name (cond, term, locn, titles, intr, outc, spons, id, patient). Areas without a parameter are usable inside AREA[...] in advanced.
+
+### `clinicaltrials_study`
+
+Get one ClinicalTrials.gov study. Returns one study record by NCT number: protocol (identification, status, sponsors, description, conditions, design, arms and interventions, outcomes, eligibility, contacts and locations, references), results, annotations, documents and derived MeSH data, exactly as the official API returns it, plus summary fields. An obsolete NCT alias is followed to the current study (alias_redirected). Large studies with results can exceed 2 MB; use fields to trim.
+
+### `clinicaltrials_suggest`
+
+Autocomplete ClinicalTrials.gov conditions, interventions, sponsors and facilities. Returns the ClinicalTrials.gov search page's autocomplete suggestions for a prefix in one dictionary: conditions, intervention names, lead sponsors or location facilities. Use it to find exact values for cond, intr, lead and locn.
+
+### `clinicaltrials_version`
+
+Get the ClinicalTrials.gov API and data version. Returns the ClinicalTrials.gov API version and the data timestamp (UTC), the date the registry data were last processed, which ClinicalTrials.gov asks redistributors to display.
 
 ### `cna_article`
 
@@ -2388,6 +2636,34 @@ Fetch and parse a congressional disclosure report. Returns one US Senate disclos
 
 Search congressional stock-disclosure filings. Searches congressional stock-disclosure filings for the House (default) or the Senate via 'chamber'. House needs 'member'; Senate takes 'first_name', 'last_name', 'filer_type', state and 'report_type' filters, and 'from'/'to' dates. Each result has member, office, filing year, filing type and 'filing_url'. Paged by 'page' and 'limit' (default 50, max 500).
 
+### `copart_auctions`
+
+List upcoming Copart auctions. Returns Copart's upcoming sales calendar: every scheduled auction with its date, start time, time zone and participating yards.
+
+### `copart_filters`
+
+List Copart search filters and values. Lists all 21 Copart facet groups with every selectable value, its label and the live lot count, plus the copart-search parameter that takes it. Accepts the same filters as copart-search to scope the values (for example make=TOYOTA to list Toyota models).
+
+### `copart_locations`
+
+List Copart yards. Lists every Copart yard that currently has inventory, with its yard number, name and location page.
+
+### `copart_lot`
+
+Get a Copart lot. Returns one Copart lot's public details: vehicle, masked VIN, odometer, damage, title, estimated retail value, repair cost, current bid, buy-it-now price, sale date and yard. Sold lots return 'sold: true' without a price.
+
+### `copart_lot_images`
+
+List Copart lot photos. Returns the photo links (thumbnail, full and high-resolution URLs on Copart's image CDN) for one lot.
+
+### `copart_search`
+
+Search Copart salvage-auction lots. Returns one page of live Copart US/Canada lots using the same filters as copart.com's lot search: free text, every facet group (make, model, model group, year, engine, transmission, fuel, drive, cylinders, body style, yard, auction name, sale date, featured, title, damage, vehicle type, source, mileage band, newly added, wholesale), year/odometer/sale-date/AutoGrade ranges, sale lights and search-near radius. Pass facet values exactly as copart-filters returns them. List filters repeat ('make=TOYOTA&make=HONDA') and are OR-ed within a filter. VINs stay masked; sale prices of sold lots are not public.
+
+### `copart_suggest`
+
+Suggest Copart searches. Returns Copart's search autocomplete suggestions (make/model terms) for partial text.
+
 ### `costco_categories`
 
 Get Costco category facets. Returns Costco category slugs and product counts relevant to an optional search term, each slug usable directly with GET /costco/search's category filter. Public data sourced from Costco's own search backend.
@@ -2418,11 +2694,155 @@ Browse CourtListener courts. Lists CourtListener's anonymous public court direct
 
 ### `courtlistener_people`
 
-Browse CourtListener judicial people. Lists CourtListener's anonymous public judicial-person directory. Provide person_id to retrieve one public person record. The response contains only public directory and position-summary metadata; sensitive biographical fields are excluded.
+Browse CourtListener judicial people. Lists CourtListener's anonymous public judicial-person directory, 20 people per page, with a cursor for the next page. Provide person_id to retrieve one public person record, which also carries position_count (the judicial and non-judicial positions on the person's public profile); directory listings omit position_count because the directory does not show positions. Sensitive biographical fields are excluded.
 
 ### `courtlistener_search`
 
-Search CourtListener opinions. Searches CourtListener's opinion-search index by text and returns opinion-result metadata with a cursor for the next page. The endpoint does not return opinion detail, dockets, judges, alerts, or account data.
+Search CourtListener opinions. Searches CourtListener's public opinion search by text and returns one page of up to 20 opinion results (case name, court, date filed, docket number, citations, snippet and opinion URL) with a cursor for the next page. Each result's court is the short court name CourtListener shows next to the case; court_id is not returned. The endpoint does not return opinion text, dockets, judges, alerts, or account data.
+
+### `courtyard_activity`
+
+List public Courtyard transactions. List public transactions with native asset IDs, chain, payments, and wallet addresses. Filter by transaction type and include or exclude transactions involving a public wallet.
+
+### `courtyard_asset`
+
+Get a Courtyard asset. Get one graded collectible by proof-of-integrity ID. Choose the Product JSON-LD view or the native asset record with attributes, FMV estimates, listings, and offers when available.
+
+### `courtyard_asset_estimate`
+
+Get the value estimate for a Courtyard asset. Read the native value estimate and confidence for one asset using its hexadecimal proof ID.
+
+### `courtyard_asset_transactions`
+
+Get the public transactions for a Courtyard asset. List the source's public transactions for one asset proof. The response preserves the native order and explicit null for an unknown asset.
+
+### `courtyard_collection_attributes`
+
+Get a Courtyard collection's attribute values. Get the native attribute catalog for a single collection, including published categories, grades, sets and collection-specific fields. Use the exact collection name from the native asset response. The response uses that name as its top-level key and preserves the source value arrays.
+
+### `courtyard_event`
+
+Get a public Courtyard event. Get the native record for a published event. Use a slug from courtyard_events. The response preserves prize tags for raffles and bounty data for hunts when available.
+
+### `courtyard_events`
+
+List public Courtyard events. List the events published by Courtyard. The directory includes each event’s type, status, slug, schedule, and prize data when available. Use a slug with courtyard_event.
+
+### `courtyard_leaderboard`
+
+Get the Courtyard points leaderboard. Get the current points leaderboard or a published monthly archive. Supply year and month together for an archive. Use limit to choose up to 1,000 entries. Returns the source ranks, user IDs, balances, and total.
+
+### `courtyard_market`
+
+Get the Courtyard marketplace snapshot. Get the default marketplace listing page with public asset proofs, exact category and other available facet labels, counts and numeric ranges. Read search_controls for marketplace sorts, page sizes, facet names and price range inputs. Use the returned proofs for asset details.
+
+### `courtyard_market_facet_values`
+
+Discover Courtyard marketplace facet values. Enumerate exact labels for one marketplace facet without the label cap on a listing response. Optional filters scope the returned counts. Use search_controls.facet_names from courtyard-market for the accepted facets.
+
+### `courtyard_market_search`
+
+Search Courtyard marketplace listings. Read marketplace listings with the source's searchable facets, buy-now price and fair market value ranges, sort, and pagination. Use courtyard-market to discover exact category labels. Filtered searches return facets and numeric ranges for their selection.
+
+### `courtyard_ownership`
+
+List an owner's public Courtyard assets. List native assets for a published Courtyard account UUID, username, or wallet address. Filter by internal or external wallet and page using offset and limit.
+
+### `courtyard_pack`
+
+Get a Courtyard vending-machine pack. Get the published Product record for one pack or select the native pack record with stock, sale details, odds, and inventory when available.
+
+### `courtyard_pack_catalog`
+
+List the live Courtyard pack catalog. List the native vending-machine catalog with category, tier, stock, odds, and sale details. Use sort=pulls24h to order by 24-hour pulls or view=card for the source card projection.
+
+### `courtyard_pack_pulls`
+
+List live pulls for one Courtyard pack. Read one published pack's live pull feed with asset proofs, reveal state, media, pullers, and value estimates. Unknown pack IDs return an empty feed.
+
+### `courtyard_pack_stock`
+
+Get stock for a Courtyard pack. Get the source stock flags for a published pack. Use a vending-machine slug from courtyard_pack_catalog or courtyard_packs.
+
+### `courtyard_packs`
+
+List Courtyard vending-machine packs. List the pack slugs and URLs published in the Courtyard sitemap. Use a returned slug to fetch the Product record and current offer through courtyard_pack.
+
+### `courtyard_price_card`
+
+Get a Courtyard card's public pricing preview. Get a card's selected-grade valuation, grader groups, grade choices, facts, and signed-out sales preview. Use values from its Price Guide card URL.
+
+### `courtyard_price_categories`
+
+Discover Courtyard Price Guide categories. List the source category groups, exact category values, public links and published counts. Use the values when searching or browsing the Price Guide.
+
+### `courtyard_price_category`
+
+Browse a Courtyard Price Guide category. Get the native category pricing table, available grader and sort controls, and its continuation link. Discover category values with courtyard-price-categories.
+
+### `courtyard_price_guide`
+
+Get the Courtyard Price Guide overview. Read the public Price Guide homepage, including recent sales, most-traded cards, popular sets, search suggestions, category groups and the pricing methodology.
+
+### `courtyard_price_search`
+
+Search the Courtyard Price Guide. Search the public card price guide. Preserve its visible rows, grade and price columns, card and set links, grader choices, and continuation link. Refine adds terms to the search, and grader selects the price columns.
+
+### `courtyard_price_set`
+
+Browse a Courtyard Price Guide set. Get a set's pricing table, grader and sort controls, set value label and continuation. Discover the set value with courtyard-price-sets.
+
+### `courtyard_price_sets`
+
+Discover Courtyard Price Guide sets. List published set values, original card-count labels and the native pagination controls for a Price Guide category.
+
+### `courtyard_recent_pulls`
+
+List recent public Courtyard pulls. List recent pull assets with optional vending machine IDs from the pack catalog. Preserves the source total and asset fields.
+
+### `courtyard_recently_listed`
+
+List recently listed Courtyard assets. Get the native recent-listings feed with asset proofs, listing and offer data, image fields, and the reported total.
+
+### `courtyard_transaction`
+
+Look up Courtyard marketplace records by transaction hash. Return every native record associated with the supplied public transaction hash.
+
+### `craigslist_areas`
+
+List Craigslist areas. Lists every Craigslist regional site (about 700) from the worldwide sites page with its slug, name, state or country heading and geographic group (US, Canada, Europe, Asia/Pacific/Middle East, Oceania, Latin America, Africa). The slug is the area value craigslist_search and craigslist_category_filters take. Filter by group, heading or name text.
+
+### `craigslist_categories`
+
+List Craigslist categories. Lists the Craigslist section and category taxonomy read live from an area's home page: seven sections (community, services, housing, for sale, jobs, gigs, resumes) holding 131 leaf categories, each with the id craigslist_search takes as category. The discussion-forums link is reported under excluded because it is a separate site.
+
+### `craigslist_category_counts`
+
+Count Craigslist matches per category. Returns how many postings match a query in each Craigslist section and category of an area, the same per-category counts the site shows beside its search box. Use it to see where a query has results before calling craigslist_search with a category. Optionally count around a postal code or lat and lon with a radius, or within one subarea.
+
+### `craigslist_category_filters`
+
+List a Craigslist category's filters. Returns the complete filter schema of one Craigslist category or hub exactly as its search page declares it: every filter with its request parameter name, label, type (select, multi, boolean, range, text or group), every option value, the two parameter names of range filters (such as min_bedrooms and max_bedrooms), nested group members, the sort options and the category's hub names (sub-category pages such as e-bikes, which are also valid category values). Use the names and values it returns as extra query parameters of craigslist_search. Subarea options differ by area.
+
+### `craigslist_likely_categories`
+
+Find likely Craigslist categories for a query. Returns the category ids the Craigslist search box proposes for a query in an area, for example sss for a bicycle query. The ids are values of the category parameter of craigslist_search and appear in craigslist_categories. An empty list is a valid answer.
+
+### `craigslist_locations`
+
+Resolve a point to a Craigslist area. Resolves a latitude and longitude to the Craigslist area and subarea that serve it, with the nearest city, state or country code, postal code and search radius. The area_slug is the area value of craigslist_search and the other Craigslist tools.
+
+### `craigslist_posting`
+
+Get a Craigslist posting. Returns one Craigslist posting by URL (or slug and uuid) as returned by craigslist_search: id, title, price and currency, location, street address when shown, posted and updated times, coordinates, description, images, the attribute rows (condition, odometer, bedrooms and so on, each with its filter name and filter value) and breadcrumbs. Reply, contact and email-relay details are never read or returned. An expired or removed posting is a 404.
+
+### `craigslist_search`
+
+Search Craigslist. Searches one Craigslist area and category (or hub) and returns the first window of up to 360 matching postings with total_result_count, title, URL, posted time, price, location, coordinates and images, plus category-specific fields where the site serves them (job compensation and employer, car odometer). Filter by text, price range, images, posted today, title only, sort order, postal or lat and lon with a radius, and any category filter listed by craigslist_category_filters, which are passed as extra query parameters (for example bicycle_type=10 or purveyor=owner). applied_params shows which filters the site applied and ignored_params those it dropped. The site serves no cursor beyond the first 360 matches, so narrow a large result with filters.
+
+### `craigslist_suggest`
+
+Complete a Craigslist search term, vehicle or place. Completes a partial text with the Craigslist suggest API. type search returns search-box completions (optionally biased by area and category), type makemodel returns vehicle make and model completions (use with the auto_make_model filter of the vehicle categories), and type location returns places with their Craigslist area slug, city, region and postal code. Any other type is rejected.
 
 ### `cricbuzz_archives`
 
@@ -2488,6 +2908,10 @@ Discover Cricbuzz unauctioned-player filters. Returns the edition-specific Count
 
 Get an edition's Cricbuzz Auction Videos cards. Returns only the selected edition's Auction Videos cards with video IDs, page URLs, titles, durations and thumbnail metadata. The global Featured Videos sidebar is excluded. If Cricbuzz displays No Videos Available, items is an explicit empty array with empty_state=no_videos. Discover tournament/year from cricbuzz/auction/seasons.
 
+### `cricbuzz_commentary`
+
+Ball-by-ball match commentary. Returns one innings of a match's ball-by-ball commentary from Cricbuzz's Full Commentary tab: every delivery with its over.ball marker, cumulative legal-ball number, runs off the bat and in total, team score, event tags (four, six, wicket, dropped catch, milestones, reviews and over breaks), the striker's and bowler's figures after the ball and the short per-ball commentary line, plus end-of-over summaries and the match header. Pass match_url from /cricbuzz/matches. innings_id defaults to 1; the response's innings list gives every played innings ID. Pre-match, interval and post-match narrative and reader comments are not returned. A match that has not started returns empty_state=not_started; an innings ID the match has not played is rejected with the available IDs.
+
 ### `cricbuzz_match_facts`
 
 Get Cricbuzz match information and squads. Returns the public Info-tab match title, toss, venue guide, umpires, third umpire, referee, both team squads, bench players, and support staff. Use the canonical match URL returned by /cricbuzz/matches. Squad member links are preserved where Cricbuzz publishes them.
@@ -2516,6 +2940,10 @@ Get a public Cricbuzz NewsArticle and its tags. Fetches one public canonical Cri
 
 Discover Cricbuzz News sections and topics. Returns the current public News navigation sections and all topic cards linked from the Topics page, including IDs, slugs, titles, descriptions, and canonical URLs. Topic coverage is dynamic and is discovered from Cricbuzz at request time. The response contains topic metadata only, not story bodies; the Premium Editorials navigation entry is marked premium.
 
+### `cricbuzz_player`
+
+Player profile. Returns a public Cricbuzz player profile: name, full name, role, batting and bowling style, birth place, date of birth, international team and every team represented; current and best ICC rankings by category and format; the career batting and bowling tables by format; debut and last-played records; and recent batting and bowling form with match URLs. Pass player_url, the profile_url returned by /cricbuzz/series/squads, /cricbuzz/team/players or /cricbuzz/commentary. The editorial biography and related news are not returned.
+
 ### `cricbuzz_rankings`
 
 Get an ICC ranking table from Cricbuzz. Returns Men or Women rankings for Batting, Bowling, All rounder, or Teams. The format list is discovered from the selected category page; Men currently expose Test, ODI, and T20, while Women expose ODI and T20. Ranking rows are parsed from the page's embedded data, and empty ranking tables are reported explicitly.
@@ -2536,9 +2964,17 @@ Get a Cricbuzz match scorecard. Returns match header, toss/result, teams/venue, 
 
 Discover Cricbuzz current and future series. Returns current and future series grouped by month, with series IDs, dates, and canonical URLs. Filter by the live route-backed category, the Live Streaming flag, or a local case-insensitive series-name substring. Live Streaming may validly return an empty result set when Cricbuzz has no matching entries at the time of the request.
 
+### `cricbuzz_series_squads`
+
+Series squads and squad players. Returns every squad listed on a series' Squads tab (squad ID, format heading, team ID and name). Add squad_id from that list to also return the squad's players under Cricbuzz's role headings, with role, batting and bowling style, captain and keeper flags and a profile_url for /cricbuzz/player. Pass series_url from /cricbuzz/series. squad_id values from another series are rejected. A series without published squads returns empty_state=no_squads.
+
 ### `cricbuzz_series_stats`
 
 Discover Cricbuzz series statistics. Returns all Batting/Bowling statistic topics and format values for a series, its selected filter state, and selected stats table. 'stat' and 'format' are validated against the page's dynamic option lists and fetched via the first-party series-stats route. Team/Season filter values are not accepted because their complete option sets have not been confirmed.
+
+### `cricbuzz_team_players`
+
+Team player roster. Returns the players listed on a team profile's Players tab, grouped under Cricbuzz's role headings, with player ID, name, image ID and profile_url for /cricbuzz/player. Discover category and team_id from /cricbuzz/teams. A team whose page shows no players returns empty_state=no_players.
 
 ### `cricbuzz_team_stats`
 
@@ -2564,6 +3000,10 @@ Discover Cricbuzz video playlists. Returns every playlist card currently linked 
 
 Get Cricbuzz World Test Championship standings. Returns the current public WTC points table and every season value in the page's dropdown. The dropdown selection effect has not been verified, so the endpoint exposes options but does not accept a season_id parameter.
 
+### `cricinfo_ball_by_ball`
+
+Get a bounded Cricinfo ball-by-ball window. Returns the structured deliveries that Cricinfo's public ball-by-ball commentary page includes in its first load: the most recent overs (usually two to four, about 12 to 20 balls) of the current innings, or of the final innings once the match is over. It is not the full match, and repeating the call returns the same latest window. 'window' states exactly what was returned: the 'inning', 'first_over' and 'last_over' (1-based over numbers), 'over_count' and 'ball_count'; 'has_older_balls' is true when the innings has earlier balls that this endpoint cannot return, 'next_older_over' names the newest over left out, 'covers_full_innings' is true only when the window starts at over 1 with nothing older, and 'paging_supported' is always false. 'innings' lists every innings with 'in_window' marking the one covered. Each ball carries batter, non-striker and bowler identities, runs and extras, boundary and wicket flags with dismissal text, pitch line and length, shot type and control, wagon-wheel coordinates, cleaned commentary text and an end-of-over summary on an over's last ball. Before a match starts the window is empty. Use '/cricinfo/commentary' for the live-score page's mixed ball and editorial commentary feed, and '/cricinfo/match-statistics' for over-by-over totals of every innings.
+
 ### `cricinfo_calendar`
 
 Get the Cricinfo international calendar. Returns the dated international cricket calendar that Cricinfo currently publishes, with no parameters. Each event has its ISO date, the match name such as a fixture and venue, and any series labels for that day. The response also gives the event count.
@@ -2583,6 +3023,14 @@ Get Cricinfo live matches. Returns Cricinfo's current live-score list with no pa
 ### `cricinfo_match`
 
 Get a Cricinfo match scorecard. Returns a public Cricinfo match scorecard with match state, team scores, and available innings totals and batter/bowler lines. Upcoming matches return an empty innings list. 'url' must be a canonical 'https://www.cricinfo.com/series/.../(full-scorecard|live-cricket-score)' URL; live-score URLs are normalized to the paired scorecard.
+
+### `cricinfo_match_impact_player`
+
+Get Cricinfo match impact-player ratings. Returns Cricinfo's Impact Player table for one match: every player's total, batting and bowling impact scores with the raw runs, balls faced, wickets and runs conceded and Cricinfo's context-adjusted smart runs and smart wickets, plus the most valued player. 'batted', 'bowled' and 'fielded' are 'yes' or 'dnb' (did not bat or bowl). Cricinfo publishes this table only for some matches (on 2026-11-16 one of six sampled matches had it); for any other match the endpoint returns 404. 'url' may be any canonical Cricinfo match URL (scorecard, live score or a match tab).
+
+### `cricinfo_match_statistics`
+
+Get Cricinfo match statistics. Returns the public Stats tab of one Cricinfo match: the featured batting performances (runs, balls, strike rate, shot control, best scoring shot and runs per wagon-wheel zone) and bowling performances (dots, economy and pitch-map cells), and for every innings the totals and extras, partnerships, fall of wickets, phase splits, over-by-over runs with running totals and run rates, and DRS reviews. Phase 'type' is 'powerplay', 'middle_overs' or 'final_overs'. Before a match starts the innings and performance lists are empty and 'head_to_head' lists the teams' previous meetings. Over-by-over rows, phases and DRS reviews are empty when Cricinfo has not published them for an innings, for example during a live multi-day match. 'url' may be any canonical Cricinfo match URL (scorecard, live score or a match tab).
 
 ### `cricinfo_news`
 
@@ -2651,6 +3099,126 @@ Get matches at a Cricinfo venue. Returns upcoming fixtures and recent results li
 ### `cricinfo_videos`
 
 Get Cricinfo videos. Returns a bounded snapshot of Cricinfo's public video hub, including curated, trending, and genre-associated video metadata. Media files are not downloaded by the endpoint.
+
+### `crunchyroll_browse`
+
+Browse the Crunchyroll catalogue. Returns one page of the Crunchyroll catalogue with every filter the site's browse pages send: sort order, content type, categories and sub-categories, simulcast season, sub/dub flags, audio and subtitle language and a title match. total is the full count for the filters; page with start and n.
+
+### `crunchyroll_browse_index`
+
+Get the Crunchyroll A-Z index. Returns the A-Z index the site's alphabetical browse page uses to jump to a letter: for each letter (and # for digits and symbols) the number of titles, the first title and the start offset to pass to crunchyroll-browse with sort_by=alphabetical. Accepts the same type, category and sub/dub filters as crunchyroll-browse.
+
+### `crunchyroll_categories`
+
+List Crunchyroll categories. Returns every top-level Crunchyroll category (the browse genre list: action, adventure, comedy, drama, fantasy, music, romance, sci-fi, seinen, shojo, shonen, slice of life, sports, supernatural, thriller and villains on 2026-11-24) with its localized name, description and background artwork. These ids are the categories values for crunchyroll-browse and the parents for crunchyroll-sub-categories.
+
+### `crunchyroll_collection`
+
+List the titles of a Crunchyroll home-feed collection. Returns the titles of one Crunchyroll home-feed collection (Trending, a simulcast season, an editorial list or a mood row), each with its metadata, in the collection's order: the request the home page makes for each collection row.
+
+### `crunchyroll_episode`
+
+Get one Crunchyroll episode. Returns one Crunchyroll episode with the same fields as crunchyroll-episodes: series and season ids and titles, numbers, description, dates, duration, ad breaks, premium flag, audio versions, subtitle locales and thumbnails, plus the next episode's id and title. Ids come from crunchyroll-episodes or a crunchyroll.com/watch/<id>/ URL.
+
+### `crunchyroll_episodes`
+
+List a Crunchyroll season's episodes. Returns every episode of one Crunchyroll season: id, title, episode number and sequence, description, air, upload, availability, free and premium dates, duration, ad-break offsets, premium-only flag, maturity ratings, sub/dub flags, audio locale and every audio version, subtitle locales, closed captions and thumbnails. filtered_audio_locale returns each episode's version in that audio language.
+
+### `crunchyroll_home_feed`
+
+Get the Crunchyroll home feed. Returns the Crunchyroll home page's module tree for the catalogue region: hero cards and every collection row (Trending, the current simulcast season, editorial lists, mood rows) with its title, description and collection id. collection_ids lists every row's id for crunchyroll-collection.
+
+### `crunchyroll_languages`
+
+List Crunchyroll audio and subtitle languages. Returns every audio language and subtitle language Crunchyroll's language filters accept, read from the site's own configuration, plus the interface locales the locale parameter accepts. Audio languages are the values of filtered_audio_locale, force_locale and preferred_audio_language; subtitle languages are the values of filtered_text_locale.
+
+### `crunchyroll_music_artist_concerts`
+
+List a Crunchyroll Music artist's concerts. Returns every full-length concert of a Crunchyroll Music artist with title, artists, genres, duration, release dates, availability, licensor and thumbnails. Artists without concerts return an empty list.
+
+### `crunchyroll_music_artist_videos`
+
+List a Crunchyroll Music artist's music videos. Returns every music video of a Crunchyroll Music artist with title, artists, genres, duration, release dates, availability and thumbnails.
+
+### `crunchyroll_music_artists`
+
+Get Crunchyroll Music artists. Returns Crunchyroll Music artist documents: name, description, genres, artwork, publish dates, and the ids of every music video and concert of the artist with their total durations.
+
+### `crunchyroll_music_concerts`
+
+Look up Crunchyroll concerts. Looks up Crunchyroll Music concerts by id and returns each with title, description, artists, genres, duration, release and publish dates, availability, premium flag, licensor, copyright and thumbnails.
+
+### `crunchyroll_music_featured`
+
+List a Crunchyroll series' music videos. Returns the music videos featured on a Crunchyroll series page (its openings and endings), each with title, artists, genres, duration, release dates, availability and thumbnails.
+
+### `crunchyroll_music_feed`
+
+Get the Crunchyroll Music landing feed. Returns the rows of the Crunchyroll Music landing page: the hero carousel, featured artists, banners and curated collections of music videos, concerts and artists, with each collection's item ids.
+
+### `crunchyroll_music_videos`
+
+Look up Crunchyroll music videos. Looks up Crunchyroll music videos by id and returns each with title, description, artists and roles, genres, duration, release and publish dates, availability, premium flag, licensor, copyright and thumbnails.
+
+### `crunchyroll_news`
+
+Get Crunchyroll News stories. Returns Crunchyroll News' top stories and latest stories with title, link, image, author, publish date and summary, the feed behind the site's news menu. de-DE, fr-FR, es-419, es-ES, pt-BR, pt-PT, it-IT and ar-SA have their own editions; other locales return the English edition.
+
+### `crunchyroll_objects`
+
+Look up Crunchyroll titles and episodes by id. Looks up up to 100 Crunchyroll ids in one call, the batch request the site uses for its cards: each series, movie or episode comes back as a catalogue panel with its metadata block and star rating. Ids the catalogue does not have are listed in missing instead of failing the call.
+
+### `crunchyroll_previous_episode`
+
+Get the Crunchyroll episode before an episode. Returns the episode before a Crunchyroll episode, as a panel with full episode metadata, the request behind the player's previous-episode button. A first episode has no previous episode and returns 404.
+
+### `crunchyroll_rating`
+
+Get a Crunchyroll content rating. Returns the public rating of a Crunchyroll series, movie or episode: for series and movies the 1-5 star histogram (displayed count, unit and percentage per star), the average and the vote total; for episodes the up and down vote counts and the total.
+
+### `crunchyroll_release_calendar`
+
+List Crunchyroll episode releases in a date window. Lists the episodes Crunchyroll published in a time window, the request the site's release calendar makes: every episode panel with its series, season, episode number, air and availability dates, audio language and premium flag. The window may be up to 30 days; filtered_audio_locale=en-US keeps dub releases only, as the calendar's own audio filter does.
+
+### `crunchyroll_search`
+
+Search Crunchyroll. Runs the site's own search and returns its result groups: top_results, series, movie_listing, episode and music, each with its total count and items. Catalogue groups carry panels with series or episode metadata; the music group carries music videos and concerts in music_items. type selects groups; n and start page within each group.
+
+### `crunchyroll_seasonal_tags`
+
+List Crunchyroll simulcast seasons. Returns every Crunchyroll simulcast season, newest first, with its localized name: 72 seasons from fall-2026 back to winter-2009 on 2026-11-24. These ids are the seasonal_tag values of crunchyroll-browse.
+
+### `crunchyroll_seasons`
+
+List a Crunchyroll series' seasons. Returns every season of a Crunchyroll series: id, title, season number and display number, episode count, description, artwork, maturity ratings, sub/dub flags, audio and subtitle locales and the season's audio versions (each version's own season id). force_locale returns the season ids of one audio version, e.g. en-US for the English dub; the default is the original-language versions.
+
+### `crunchyroll_series`
+
+Get one Crunchyroll series. Returns one Crunchyroll (crunchyroll.com) series as the site's own content API serves it: title, slugs, description and extended description, keywords, simulcast season tags, poster and localized artwork, season, episode and media counts, maturity ratings and content descriptors, sub/dub flags, audio and subtitle locales, availability, launch year and awards. Ids come from crunchyroll-search, crunchyroll-browse or a crunchyroll.com/series/<id>/ URL. Every response reports the catalogue country of the anonymous token (US).
+
+### `crunchyroll_series_mapping`
+
+Get a Crunchyroll series' manga and store links. Returns the mapping the Crunchyroll series page uses for its Read the manga and Shop links: the anime entry, the Crunchyroll Manga title with its chapters, and the Crunchyroll Store links, each as the source's own object.
+
+### `crunchyroll_similar`
+
+List titles similar to a Crunchyroll series. Returns the More Like This titles the site shows for a Crunchyroll series or movie, each with its metadata and star rating, in the source's order. Episode ids have no similar titles.
+
+### `crunchyroll_sitemap_urls`
+
+List the URLs of one Crunchyroll sitemap. Returns every URL of one Crunchyroll child sitemap with its change frequency and localized alternates, and for series, episode and artist pages the content id ready for crunchyroll-series, crunchyroll-episode or crunchyroll-music-artists. Episode sitemaps hold up to 1,000 URLs each.
+
+### `crunchyroll_sitemaps`
+
+List Crunchyroll sitemaps. Returns every child sitemap of Crunchyroll's sitemap index, classified by section: series and episode pages by first letter and page, simulcasts, category and video pages, extras and static routes, and the news site's per-locale latest, categories, movies, manga, games, quizzes and features. Pass a url to crunchyroll-sitemap-urls to list its pages; this is the complete catalogue enumeration path.
+
+### `crunchyroll_sub_categories`
+
+List one Crunchyroll category's sub-categories. Returns the sub-categories of one Crunchyroll category with localized names and descriptions, e.g. action has adventure, comedy, drama, fantasy, historical, post-apocalyptic, sci-fi, supernatural and thriller. Several are only sub-categories (isekai, mecha, mystery, harem, idols, magical girls, historical, post-apocalyptic and the villains collections). Browse one as categories=<parent>,<sub>.
+
+### `crunchyroll_up_next`
+
+Get the Crunchyroll episode to watch next. Returns the episode the site plays for a Crunchyroll series (its first episode for a viewer without history) or after an episode, as a panel with full episode metadata. preferred_audio_language picks that episode's version in an audio language, e.g. en-US for the dub.
 
 ### `ctvnews_article`
 
@@ -3170,7 +3738,7 @@ Search the Instagram users dataset. Searches public Instagram user profiles stor
 
 ### `datasets_jobs_companies`
 
-Find which companies are hiring. Searches the discovered company board registry — which companies are hiring, on which ATS (or, for the 5 single-company big-tech providers, which platform), with how many open roles. Set sponsors_visa=true to keep companies with certified employer filings in recent public U.S. Department of Labor LCA disclosure data. This is company-level historical evidence, not a guarantee for a specific role or candidate. provider enum: 'greenhouse', 'lever', 'ashby', 'workday', 'smartrecruiters', 'workable', 'recruitee', 'rippling', 'personio', 'teamtailor', 'oracle', 'ukg', 'icims', 'eightfold', 'gem', 'pinpoint', 'amazon-jobs', 'apple-jobs', 'google-jobs', 'meta-jobs', 'tesla-jobs'. status enum: 'active', 'empty', 'gone', 'blocked', 'pending', 'invalid'. sort enum: 'open_desc', 'company_asc', 'crawled_desc'. Billing: this endpoint costs 1 credit per 10 records returned, rounded up, with a minimum of 1 (up to 10 records cost 1, a full page of 100 costs 10).
+Find which companies are hiring. Searches the discovered company board registry — which companies are hiring, on which ATS (or, for the 6 single-company big-tech providers, which platform), with how many open roles. Set sponsors_visa=true to keep companies with certified employer filings in recent public U.S. Department of Labor LCA disclosure data. This is company-level historical evidence, not a guarantee for a specific role or candidate. provider enum: 'greenhouse', 'lever', 'ashby', 'workday', 'smartrecruiters', 'workable', 'recruitee', 'rippling', 'personio', 'teamtailor', 'oracle', 'ukg', 'icims', 'eightfold', 'gem', 'pinpoint', 'amazon-jobs', 'apple-jobs', 'google-jobs', 'meta-jobs', 'tesla-jobs', 'breezy', 'jazzhr', 'phenom', 'ibm-jobs', 'adp', 'successfactors', 'talentbrew'. status enum: 'active', 'empty', 'gone', 'blocked', 'pending', 'invalid'. sort enum: 'open_desc', 'company_asc', 'crawled_desc'. Billing: this endpoint costs 1 credit per 10 records returned, rounded up, with a minimum of 1 (up to 10 records cost 1, a full page of 100 costs 10).
 
 ### `datasets_jobs_company_item`
 
@@ -3186,11 +3754,11 @@ Get a single posting from the jobs dataset. Returns one crawled job posting by i
 
 ### `datasets_jobs_nearby`
 
-Find postings near a coordinate. Finds crawled job postings within 'radius_km' of a 'lat'/'lon', nearest first. Only geocoded postings participate (the geo-enrich worker back-fills coordinates from each posting's location). Open roles only by default. provider enum: 'greenhouse', 'lever', 'ashby', 'workday', 'smartrecruiters', 'workable', 'recruitee', 'rippling', 'personio', 'teamtailor', 'oracle', 'ukg', 'icims', 'eightfold', 'gem', 'pinpoint', 'amazon-jobs', 'apple-jobs', 'google-jobs', 'meta-jobs', 'tesla-jobs'. Billing: this endpoint costs 1 credit per 10 records returned, rounded up, with a minimum of 1 (up to 10 records cost 1, a full page of 100 costs 10).
+Find postings near a coordinate. Finds crawled job postings within 'radius_km' of a 'lat'/'lon', nearest first. Only geocoded postings participate (the geo-enrich worker back-fills coordinates from each posting's location). Open roles only by default. provider enum: 'greenhouse', 'lever', 'ashby', 'workday', 'smartrecruiters', 'workable', 'recruitee', 'rippling', 'personio', 'teamtailor', 'oracle', 'ukg', 'icims', 'eightfold', 'gem', 'pinpoint', 'amazon-jobs', 'apple-jobs', 'google-jobs', 'meta-jobs', 'tesla-jobs', 'breezy', 'jazzhr', 'phenom', 'ibm-jobs', 'adp', 'successfactors', 'talentbrew'. Billing: this endpoint costs 1 credit per 10 records returned, rounded up, with a minimum of 1 (up to 10 records cost 1, a full page of 100 costs 10).
 
 ### `datasets_jobs_search`
 
-Search the jobs dataset (all companies' live postings). Full-text + faceted search over every job posting crawled from every discovered company ATS board (Greenhouse, Lever, Ashby, Workday, SmartRecruiters, Workable, Recruitee, Rippling, Personio, Teamtailor, Oracle, UKG, iCIMS, Eightfold, Gem, Pinpoint) plus 5 single-company big-tech careers platforms (Amazon, Apple, Google, Meta, Tesla). Open roles only by default (set include_closed=true for historical/filled roles). Salary is parsed from a structured field when the provider has one, or from an explicit pay figure stated in the description otherwise, so coverage varies by posting rather than by provider; min_salary/max_salary filter on it and require salary_currency, since comparing raw compensation numbers across currencies is meaningless. Location is also exposed as structured city/state/country fields alongside the free-text location string, so city/state/country filter on an exact match of those parsed components rather than substring-matching the display string. job_family is an exact level-2 ISCO family label assigned from ESCO occupation evidence; ambiguous postings remain unclassified and do not match that filter. employment_type is never populated for google-jobs/meta-jobs, and posted_at (so sort=posted_desc) is never populated for meta-jobs/tesla-jobs -- their upstream APIs expose no such field. provider enum: 'greenhouse', 'lever', 'ashby', 'workday', 'smartrecruiters', 'workable', 'recruitee', 'rippling', 'personio', 'teamtailor', 'oracle', 'ukg', 'icims', 'eightfold', 'gem', 'pinpoint', 'amazon-jobs', 'apple-jobs', 'google-jobs', 'meta-jobs', 'tesla-jobs'. workplace_type enum: 'onsite', 'hybrid', 'remote'. sort enum: 'relevance', 'posted_desc', 'company_asc'. Billing: this search costs 1 credit per 10 records returned, rounded up, with a minimum of 1 (up to 10 records cost 1, a full page of 100 costs 10).
+Search the jobs dataset (all companies' live postings). Full-text + faceted search over every job posting crawled from every discovered company ATS board (Greenhouse, Lever, Ashby, Workday, SmartRecruiters, Workable, Recruitee, Rippling, Personio, Teamtailor, Oracle, UKG, iCIMS, Eightfold, Gem, Pinpoint, Breezy, JazzHR, Phenom, ADP, SuccessFactors, TalentBrew) plus 6 single-company big-tech careers platforms (Amazon, Apple, Google, Meta, Tesla, IBM). Open roles only by default (set include_closed=true for historical/filled roles). Salary is parsed from a structured field when the provider has one, or from an explicit pay figure stated in the description otherwise, so coverage varies by posting rather than by provider; min_salary/max_salary filter on it and require salary_currency, since comparing raw compensation numbers across currencies is meaningless. Location is also exposed as structured city/state/country fields alongside the free-text location string, so city/state/country filter on an exact match of those parsed components rather than substring-matching the display string. job_family is an exact level-2 ISCO family label assigned from ESCO occupation evidence; ambiguous postings remain unclassified and do not match that filter. employment_type is never populated for google-jobs/meta-jobs, and posted_at (so sort=posted_desc) is never populated for meta-jobs/tesla-jobs -- their upstream APIs expose no such field. provider enum: 'greenhouse', 'lever', 'ashby', 'workday', 'smartrecruiters', 'workable', 'recruitee', 'rippling', 'personio', 'teamtailor', 'oracle', 'ukg', 'icims', 'eightfold', 'gem', 'pinpoint', 'amazon-jobs', 'apple-jobs', 'google-jobs', 'meta-jobs', 'tesla-jobs', 'breezy', 'jazzhr', 'phenom', 'ibm-jobs', 'adp', 'successfactors', 'talentbrew'. workplace_type enum: 'onsite', 'hybrid', 'remote'. sort enum: 'relevance', 'posted_desc', 'company_asc'. Billing: this search costs 1 credit per 10 records returned, rounded up, with a minimum of 1 (up to 10 records cost 1, a full page of 100 costs 10).
 
 ### `datasets_journalists_facets`
 
@@ -3720,6 +4288,38 @@ Get a Discogs release. Returns a Discogs release: artists, labels, formats, trac
 
 Search the Discogs database. Searches the Discogs database for releases, masters, artists and labels, optionally filtered to one 'type', with 'page' and 'per_page' (max 100). Release and master results carry country, year, formats, labels, genres, styles, catalog number and barcodes; artist and label results carry id, title and thumbnail.
 
+### `discord_app`
+
+Get one Discord App Directory listing. Returns the full public App Directory listing of one Discord application: name, slug, descriptions, icon and cover image, verified, monetized and discoverable flags, tags, categories, bot account, support server with member counts, install parameters and links, terms and privacy links, premium SKU, activity configuration and the directory entry (server count, detailed description, supported locales, external links, media carousel and up to 5 popular commands). Apps that are not listed in the directory return 404; use discord-app-rpc for those.
+
+### `discord_app_categories`
+
+List the Discord App Directory categories. Returns every App Directory category id usable as discord-apps category_id (1-10) with Discord's localized name for the five listed categories (4 Entertainment, 6 Games, 8 Moderation and Tools, 9 Social, 10 Utilities), whether Discord lists it, and its live app count. Ids 1, 2, 3, 5 and 7 are not named by Discord but filter live.
+
+### `discord_app_rpc`
+
+Get public metadata of any Discord application. Returns the public RPC metadata Discord serves for any application id, including apps that are not listed in the App Directory: name, description, icon and cover image, verified, monetized and discoverable flags, tags, bot account, support server id, install parameters and links, terms and privacy links and flags.
+
+### `discord_app_similar`
+
+List apps similar to a Discord App Directory app. Returns one page (7 apps) of the App Directory's similar apps for a listed application, each with the same fields as discord-apps. Apps that are not listed return an empty list.
+
+### `discord_apps`
+
+Search or browse the Discord App Directory. Returns one page of Discord's public App Directory (bots and apps) for optional search text and category, mirroring the discord.com directory search: each app's name, description, icon, verified and monetized flags, tags, categories, bot account, support server with member counts, install links, terms and privacy links, and its directory listing (server count, detailed description, supported locales, external links, media carousel and popular commands). Also returns the total, page count and per-category totals. Optional filters: minimum user-install command count, excluding apps with a custom install link, and (browse only) embedded apps (Activities). Most listings stop near the first 1000 results.
+
+### `discord_invite`
+
+Look up a Discord invite. Returns public server metadata for a Discord invite code or link: server name, description, icon/banner/splash links, features, verification and NSFW level, boost tier and count, vanity code, server tag, approximate member and online counts, target channel and expiry. Mirrors the discord.com invite page request. Only server invites are returned; inviter and user data are never included.
+
+### `discord_server`
+
+Get a Discord server directory page. Returns the public Server Directory page of one Discord server: about text, keywords, category ids and primary category, preferred locale, creation date, social links, reasons to join, member and online counts and image links.
+
+### `discord_servers`
+
+Browse the Discord Server Directory. Returns one page (12 servers) of Discord's public Server Directory (discord.com/servers) for a category and optional search text: server id, name, description, icon, member and online counts and directory link. Follow 'next_offset' for more.
+
 ### `dollartree_blog_article`
 
 Get a Dollar Tree Value Seekers Blog article. Returns the public DTBlogPost record for one article URL, including the HTML body and parent category metadata.
@@ -4220,6 +4820,14 @@ Get Epic Games Store free promotions. Returns the store's current and upcoming p
 
 ESPN athlete. Returns one athlete's bio/overview (name, position, jersey, physicals, current team). The 'sport' enum accepts 'football', 'basketball', 'baseball', 'hockey', and 'soccer'. The 'league' enum accepts 'nfl', 'college-football', 'nba', 'wnba', 'mens-college-basketball', 'womens-college-basketball', 'mlb', 'nhl', 'eng.1', 'esp.1', 'ita.1', 'ger.1', 'fra.1', 'usa.1', and 'uefa.champions'; it must be valid for the chosen sport.
 
+### `espn_athlete_gamelog`
+
+ESPN athlete game log. Returns one athlete's game-by-game log for a season, grouped by season type (regular season, postseason, preseason) and by ESPN's blocks within it, such as months. Each game carries the event id, date, home or away, opponent, score, result and the athlete's 'stats' map keyed by the column 'name' in 'columns', plus block totals and season-type totals or averages. A season the athlete did not play returns an empty 'season_types' list. The 'sport' enum accepts 'football', 'basketball', 'baseball', 'hockey', and 'soccer'. The 'league' enum accepts 'nfl', 'college-football', 'nba', 'wnba', 'mens-college-basketball', 'womens-college-basketball', 'mlb', 'nhl', 'eng.1', 'esp.1', 'ita.1', 'ger.1', 'fra.1', 'usa.1', and 'uefa.champions'; it must be valid for the chosen sport. The optional 'category' enum accepts 'batting' and 'pitching' and only for baseball. The response lists the seasons ESPN offers for the athlete in 'available_seasons'.
+
+### `espn_athlete_splits`
+
+ESPN athlete season splits. Returns one athlete's season splits table as ESPN's player Splits page shows it: the same stat columns broken down by home and away, wins and losses, month, opponent, half or quarter and more (the split families depend on the sport). Each row carries a 'stats' map keyed by the column 'name' in 'columns'. The 'sport' enum accepts 'football', 'basketball', 'baseball', and 'hockey'; ESPN publishes no soccer splits. The 'league' enum accepts 'nfl', 'college-football', 'nba', 'wnba', 'mens-college-basketball', 'womens-college-basketball', 'mlb', and 'nhl'; it must be valid for the chosen sport. The optional 'category' enum accepts 'batting' and 'pitching' for baseball, and 'per_game', 'total', and 'per_48' for basketball; it is rejected for football and hockey. The response lists the seasons and categories ESPN offers for the athlete in 'available_seasons' and 'available_categories'.
+
 ### `espn_game_summary`
 
 ESPN game summary. Returns one game's matchup, betting odds, and boxscore stat totals. The 'sport' enum accepts 'football', 'basketball', 'baseball', 'hockey', and 'soccer'. The 'league' enum accepts 'nfl', 'college-football', 'nba', 'wnba', 'mens-college-basketball', 'womens-college-basketball', 'mlb', 'nhl', 'eng.1', 'esp.1', 'ita.1', 'ger.1', 'fra.1', 'usa.1', and 'uefa.champions'; it must be valid for the chosen sport. Get an 'event' id from the scoreboard endpoint.
@@ -4248,9 +4856,21 @@ ESPN team detail. Returns one team's detail (identity, colors, record, standing 
 
 ESPN team roster. Returns a team's roster (players with position, jersey, age, and experience) plus head coach. The 'sport' enum accepts 'football', 'basketball', 'baseball', 'hockey', and 'soccer'. The 'league' enum accepts 'nfl', 'college-football', 'nba', 'wnba', 'mens-college-basketball', 'womens-college-basketball', 'mlb', 'nhl', 'eng.1', 'esp.1', 'ita.1', 'ger.1', 'fra.1', 'usa.1', and 'uefa.champions'; it must be valid for the chosen sport.
 
+### `espn_team_schedule`
+
+ESPN team schedule. Returns one team's schedule for a season: every game with its event id, date, week, status, venue, TV networks and both sides with scores and records once played, plus the team's record, standing summary and, for football, bye week. A season type with no games returns an empty 'games' list. The 'sport' enum accepts 'football', 'basketball', 'baseball', 'hockey', and 'soccer'. The 'league' enum accepts 'nfl', 'college-football', 'nba', 'wnba', 'mens-college-basketball', 'womens-college-basketball', 'mlb', 'nhl', 'eng.1', 'esp.1', 'ita.1', 'ger.1', 'fra.1', 'usa.1', and 'uefa.champions'; it must be valid for the chosen sport. The 'seasontype' enum accepts '1' (preseason), '2' (regular season), '3' (postseason), and '4' (offseason). For soccer, 'fixture=true' returns upcoming fixtures instead of played results; it is rejected for other sports.
+
+### `espn_team_stats`
+
+ESPN team season statistics. Returns one team's season statistics grouped into categories such as passing, rushing and defense or batting, pitching and fielding. Each statistic has its key, name, value, display value and, where ESPN gives them, per-game values and league ranks. Football responses add the opponents' totals against the team in 'opponent'; baseball responses add splits such as home, away and by opponent in 'splits'. The 'sport' enum accepts 'football', 'basketball', 'baseball', and 'hockey'; ESPN publishes no soccer team statistics. The 'league' enum accepts 'nfl', 'college-football', 'nba', 'wnba', 'mens-college-basketball', 'womens-college-basketball', 'mlb', and 'nhl'; it must be valid for the chosen sport. The 'seasontype' enum accepts '1' (preseason), '2' (regular season), '3' (postseason), and '4' (offseason). A team and season without statistics returns not found.
+
 ### `espn_teams`
 
 ESPN team list. Returns the full team list for a sport and league. The 'sport' enum accepts 'football', 'basketball', 'baseball', 'hockey', and 'soccer'. The 'league' enum accepts 'nfl', 'college-football', 'nba', 'wnba', 'mens-college-basketball', 'womens-college-basketball', 'mlb', 'nhl', 'eng.1', 'esp.1', 'ita.1', 'ger.1', 'fra.1', 'usa.1', and 'uefa.champions'; it must be valid for the chosen sport.
+
+### `espn_transactions`
+
+ESPN league transactions. Returns one page of a league's transaction wire, newest first: signings, releases, trades, practice-squad and injured-list moves, each with its date, ESPN's description and the team. Pass 'team' to return only one team's moves. Paging follows ESPN: 'page' starts at 1, 'limit' sets the page size (1 to 100, default 25), and 'total' and 'page_count' describe the full list; a page past the end returns an empty list. Leagues ESPN keeps no wire for, such as the soccer leagues, return an empty list. The 'sport' enum accepts 'football', 'basketball', 'baseball', 'hockey', and 'soccer'. The 'league' enum accepts 'nfl', 'college-football', 'nba', 'wnba', 'mens-college-basketball', 'womens-college-basketball', 'mlb', 'nhl', 'eng.1', 'esp.1', 'ita.1', 'ger.1', 'fra.1', 'usa.1', and 'uefa.champions'; it must be valid for the chosen sport.
 
 ### `etsy_listing`
 
@@ -4262,7 +4882,7 @@ Get Etsy listing reviews. Returns buyer reviews for an Etsy listing, identified 
 
 ### `etsy_search`
 
-Search Etsy listings. Searches Etsy listings across shops for the required keywords 'q', in Etsy's default relevance order. Page with 'offset' (default 0) and 'limit' (default 36, max 100). The response gives the total match 'count', and each result has listing id, title, URL, image, price, shop name and rating, quantity and sold-out flag. Read 'currency', since it is not fixed to USD.
+Search Etsy listings. Searches Etsy listings across shops for the required keywords 'q', in Etsy's default relevance order. Page with 'offset' (default 0) and 'limit' (default 36, max 100). The response gives the total match 'count', and each result has listing id, title, URL, image, the formatted price string, shop id, and the listing's own rating and review count. Search cards do not carry price_int, currency, shop_name, quantity or sold-out state, because Etsy's search response has no such fields.
 
 ### `etsy_shop`
 
@@ -4422,7 +5042,7 @@ Search Facebook Marketplace. Fetches Facebook Marketplace search or browse resul
 
 ### `facebook_page`
 
-Get Facebook page details. Fetches public data about a Facebook Page given its page ID, vanity name, or full page URL: name, follower/like counts, intro, category, business hours/price range, review count, and any public contact details (email, phone, address, website, WhatsApp number) exposed on the Page's About tab.
+Get Facebook page details. Fetches public data about a Facebook Page given its page ID, vanity name, or full page URL: name, follower/like counts, intro, category, business hours/price range, review count, stable numeric page id, and any public contact details (email, phone, address, website, WhatsApp number) exposed on the Page's About tab. Also returns the Page's most recent public timeline entries (up to 5) with per-post message, publish time, attachment type, image and reaction/comment/share counts, plus its verified badge, when Facebook's public page-embed widget carries them for that Page.
 
 ### `faceit_ban_reasons`
 
@@ -5088,6 +5708,34 @@ Get Fast Company top stories. Returns the current Fast Company top stories. Each
 
 Get Fast Company sections. Returns the Fast Company section/topic inventory: the site's six primary verticals (Tech, Work Life, News, Design, Leadership, Impact) plus every topic tag accepted by GET /fastcompany/headlines (78 values total, too many to enumerate inline -- see that endpoint for the full, current, live-verified list), each linking to its public RSS feed.
 
+### `fdroid_anti_features`
+
+List F-Droid anti-features. Lists every anti-feature F-Droid flags (10 on 2026-11-16: Ads, DisabledAlgorithm, KnownVuln, NoSourceSince, NonFreeAdd, NonFreeAssets, NonFreeDep, NonFreeNet, TetheredNet, Tracking) with its localized name and description, icon, the number of apps whose suggested version carries it and the number of versions that do.
+
+### `fdroid_app`
+
+Get an F-Droid app. Returns one F-Droid app by package name: localized name, summary and description, categories, license, author, source/issue/changelog/translation links, donation links, icon and screenshots, and every version in the repository with its version name and code, release channel, SDK levels, APK size and SHA-256, signer certificates, native code, requested permissions, hardware features, anti-features with F-Droid's reasons, and release notes. 'suggested' marks the version the F-Droid client offers (the highest stable version code). 'repo=archive' returns the app's archived older versions instead (404 when the archive has none). The published author name and e-mail are returned; APK download links and crypto donation addresses are not.
+
+### `fdroid_apps`
+
+Browse and filter F-Droid apps. Lists apps from the F-Droid main repository index, filtered by category, license, anti-features and added/updated dates and ordered by last update, date added or name: the same views the F-Droid client builds (Latest, New, categories). Anti-feature filters apply to each app's suggested version (the highest stable version code). Get category ids from fdroid-categories and license ids from fdroid-licenses. 'anti_feature' and 'exclude_anti_feature' repeat or take comma-separated values; 'exclude_anti_feature=any' keeps only apps with no anti-feature. 'repo=archive' lists the F-Droid archive instead: older versions moved out of the main repository, where the suggested version is the newest archived one.
+
+### `fdroid_build_status`
+
+Get F-Droid build-server status. Returns one status file the F-Droid build and publish servers publish after each run, with every field: 'build' (the last finished build cycle: failed and successful package versions, host, source checkouts), 'running' (the cycle in progress), 'update' (the last index update: apps that need an update, apps without update checks, apps with no package, disabled apps, apps that keep no archive, anti-feature lists and stage timings), 'deploy', 'publish' (signed APKs and newly generated signing keys), 'gpgsign' and 'signindex' (signed index files). Pass 'package' to keep only one app's entries in every package list, which answers why an app has or has not updated on F-Droid; 'totals' keeps the unfiltered counts. Lists a kind does not publish are empty; 'upstream_keys' names the keys the file carried and 'other' passes through any key not modeled yet.
+
+### `fdroid_categories`
+
+List F-Droid categories. Lists every category in the F-Droid repository index (116 on 2026-11-16) with its localized name and description, icon and app count. Pass 'id' as the fdroid-apps 'category'.
+
+### `fdroid_licenses`
+
+List F-Droid app licenses. Lists every license id used by an app in the F-Droid repository index (34 SPDX-style ids on 2026-11-16) with its app count, most used first. Pass 'id' as the fdroid-apps 'license'.
+
+### `fdroid_search`
+
+Search F-Droid apps. Searches the F-Droid main repository with F-Droid's own search (search.f-droid.org, its relevance order, 20 results per page) and joins every hit to the cached repository index, so results carry license, categories, anti-features, author and the suggested version. Queries can be in any language. A page past the last returns an empty 'results' list. 'lang' only selects the locale of each name and summary; it does not change matching or ranking. Results missing from the cached index have 'in_index: false'.
+
 ### `fever_cities`
 
 Search Fever cities by name. Searches Fever's (feverup.com) city index and returns the matching city records grouped by the upstream's own suggestion type: city id, city code (pass it to fever-plans and fever-filters), name, country, region, slug, language, centre coordinates and thumbnail. Matching is Fever's own fuzzy name match, so search by name (new york, london) rather than by a bare city code: a three-letter code query that matches nothing falls back to the whole top-city list instead of reporting no results. No public route enumerates every Fever city; fever-top-cities is a fixed 25-city seed and this search is the way to reach the rest.
@@ -5104,9 +5752,17 @@ List one city's complete Fever category and date filter value space. Returns the
 
 Get one Fever plan's detail record. Returns one Fever (feverup.com) plan: name, description, canonical page, city, category labels, advertised from-price, every place it happens at with coordinates, gallery images, the first and last session dates, translation languages and the plan's own session flags. This reads Fever's JSON plan route rather than the Angular page that carries the same record, so one plan costs a few kilobytes instead of a few hundred. An unknown plan id is a 404. The price is the advertised starting price and is volatile; it is never a final or purchasable price, and no ticket, session-availability or checkout data is returned.
 
+### `fever_plan_places`
+
+List the venue cards for one Fever plan. Returns the venue cards Fever (feverup.com) shows for one plan: each venue's Fever venue id (the same id space as fever-plans' venue_ids), name, the venue's own description and its images. The venue description and images are not part of fever-plan, which carries each place's address and coordinates instead. Many plans have venue cards; a real plan without them returns an empty places list, while an unknown plan_id is a 404 (checked against the plan-detail route only when the list comes back empty).
+
+### `fever_plan_similar`
+
+List the plans Fever relates to one plan, in one city. Returns Fever's (feverup.com) related-plans rail for one plan: the ten plans Fever recommends alongside it, scoped to a city. Each card carries the plan id (pass it to fever-plan), name, canonical page, cover image, advertised from-price with any promotional strike-through and discount, rating and rating count, the promotional label, the venue name and type, translation languages and the active session window. city_code is required and is a real scope: the same plan with LON returns London plans. An unknown city_code is a 400; an unknown plan_id is a 404 (checked against the plan-detail route only when the rail comes back empty). The rail has a fixed length and no paging. Prices are advertised display prices, never final, and has_available_tickets is a card display flag, not ticket or session availability.
+
 ### `fever_plans`
 
-List and filter Fever plans for a city. Returns one page of Fever's (feverup.com) plan catalogue for a city, optionally filtered by category and session-date window and ordered by one of Fever's own sort values. This is the category and date browse Fever's own website refuses (its listing API is a 403), served from the public search endpoint the site and its app already use. page_size is capped at 100: the upstream silently truncates larger values to 100 rows, so anything above 100 is rejected. date_start and date_end are epoch SECONDS; date_start is required whenever a window is given, and a millisecond value is rejected because the upstream silently answers an empty window for one. Category ids come from fever-filters. Latitudes/longitudes default to the city's own centre from fever-top-cities; a city outside that list needs an explicit pair. count is the search index's own match count and is not the website's total_plans, so the two can differ materially.
+List and filter Fever plans for a city. Returns one page of Fever's (feverup.com) plan catalogue for a city, optionally filtered by category and session-date window and ordered by one of Fever's own sort values. This is the category and date browse Fever's own website refuses (its listing API is a 403), served from the public search endpoint the site and its app already use. page_size is capped at 100: the upstream silently truncates larger values to 100 rows, so anything above 100 is rejected. date_start and date_end are epoch SECONDS; date_start is required whenever a window is given, and a millisecond value is rejected because the upstream silently answers an empty window for one. Category ids come from fever-filters. Latitudes/longitudes default to the city's own centre from fever-top-cities; a city outside that list needs an explicit pair. city_code alone does not lock results to the city (larger pages mix in nearby cities); a map bounding box (ne_lat, ne_lng, sw_lat, sw_lng, all four together) is Fever's own map-mode scope and restricts plans to that area, overriding city_code, and its centre becomes the default search centre. sort_type=distance also fills each plan's distance_km. count is the search index's own match count (for the box, when one is sent) and is not the website's total_plans, so the two can differ materially.
 
 ### `fever_top_cities`
 
@@ -5538,7 +6194,7 @@ The Formula 1 driver grid the site currently shows. Returns the current race gri
 
 ### `formula1_driver_season_results`
 
-One Formula 1 driver's race-by-race results for a season. Returns one driver's per-round results for a season: round, Grand Prix name, weekend date, the constructor the driver raced for in that round, finishing position or a non-numeric classification such as DNF, NC or DSQ, and the points scored. The page lists the rounds the driver appears in, not every round of the championship. The driver code is the page's real key; the slug only builds the URL and a wrong slug still serves the driver.
+One Formula 1 driver's race-by-race results for a season. Returns one driver's per-round results for a season: round, Grand Prix name, weekend date, the constructor the driver raced for in that round, finishing position or a non-numeric classification such as DNF, NC or DSQ, and the points scored. The page lists the rounds the driver appears in, not every round of the championship; each row's round is the championship round of its meeting, joined by meeting id from the season's results archive table, and is omitted when that meeting cannot be matched. The driver code is the page's real key; the slug only builds the URL and a wrong slug still serves the driver.
 
 ### `formula1_driver_standings`
 
@@ -5634,11 +6290,79 @@ The Formula 1 team grid the site currently shows. Returns the current team grid:
 
 ### `formula1_team_season_results`
 
-One Formula 1 team's race-by-race points for a season. Returns one team's per-round points for a season: round, Grand Prix name, weekend date and the points the team scored in that round. The page lists the rounds the team appears in. The team value comes from formula1-team-standings and the upstream page matches it case-insensitively, so Mercedes and mercedes both serve the same team.
+One Formula 1 team's race-by-race points for a season. Returns one team's per-round points for a season: round, Grand Prix name, weekend date and the points the team scored in that round. The page lists the rounds the team appears in; each row's round is the championship round of its meeting, joined by meeting id from the season's results archive table, and is omitted when that meeting cannot be matched. The team value comes from formula1-team-standings and the upstream page matches it case-insensitively, so Mercedes and mercedes both serve the same team.
 
 ### `formula1_team_standings`
 
 Formula 1 constructors' championship standings. Returns one season's constructors' championship table: position, team, points and the team standings URL. The constructors' championship started in 1958; a pre-1958 season returns available=false with an empty table, and a season the site has not published yet returns an empty table.
+
+### `fortnite_ecosystem_metric`
+
+Get one Fortnite ecosystem metric. Returns a native aggregate peak concurrent-user resource. Intervals are 'day', 'hour', and 'minute'; minute buckets are ten minutes.
+
+### `fortnite_ecosystem_metrics`
+
+Get Fortnite ecosystem metrics. Returns native aggregate Fortnite client or in-match peak concurrent-user metrics. Intervals are 'day', 'hour', and 'minute'; minute buckets are ten minutes. The source retains seven days.
+
+### `fortnite_emergency_notices`
+
+Get Fortnite emergency service notices. Returns the 'emergencynoticev2' section of Epic's official fortnite-game content page as published: the in-game service notices (downtime and outage messages) with 'title', 'body', 'hidden' and the affected 'playlists', in 'emergencynotices.emergencynotices'. An empty list means no notice is active.
+
+### `fortnite_enums`
+
+List Fortnite metric enums. Returns the complete interval and metric value sets declared by Epic's current OpenAPI schema, plus the closed 'lang' set and news 'section' set accepted by the game-content routes. Use fortnite_genres for the dynamic genre catalog and fortnite/game-content-keys for the live game-content key list.
+
+### `fortnite_game_content`
+
+Get any Fortnite game-content section. Returns any named top-level key of Epic's official fortnite-game content page exactly as published, for example 'leaderboardinformation', 'scoringrulesinformation', 'seasoninformation', 'comics', 'eventscreens', 'radioStations' or 'subscription', and the page metadata keys ('_title', '_locale', 'lastModified', '_suggestedPrefetch', ...). Keys are case-sensitive; use fortnite/game-content-keys for the keys a language currently has. A key that is absent for the language is a 404.
+
+### `fortnite_game_content_keys`
+
+List Fortnite game-content keys. Discovery for fortnite/game-content: lists every top-level key of Epic's official fortnite-game content page for one language, in upstream order, with its JSON type and, for sections, the CMS title, template, locale, active and last-modified dates and field names. The key set differs by language (46 keys for en-US, 13 for id, th and vi on 2026-11-24). Also returns the closed 'lang' set with the page locale each serves, and the news 'section' set.
+
+### `fortnite_genre_rankings`
+
+Get rankings for a Fortnite genre. Returns one upstream genre ranking page. The slug comes from fortnite_genres. Pagination uses the source cursors; 'at' selects an hourly snapshot and is limited by the source's seven-day retention.
+
+### `fortnite_genres`
+
+List Fortnite genres. Returns the full live upstream genre list used by genre ranking operations.
+
+### `fortnite_island`
+
+Get a Fortnite island. Returns public metadata for one Epic island code or first-party display name. The creator code is omitted.
+
+### `fortnite_island_metric`
+
+Get one Fortnite island metric. Returns a single native metric resource. Intervals are 'day', 'hour', and 'minute'; minute buckets are ten minutes. 'retention' is daily only and 'average-minutes-per-player' supports day or hour. The source may return null for intervals with fewer than five unique players.
+
+### `fortnite_island_metrics`
+
+Get Fortnite island metrics. Mirrors Epic's daily-range or interval-bucket island metrics. Intervals are 'day', 'hour', and 'minute'; minute buckets are ten minutes. Retention is daily only, average minutes per player is unavailable for minute buckets, and low-traffic intervals may contain null values. The upstream history window is seven days.
+
+### `fortnite_island_rankings`
+
+Get Fortnite island rankings. Returns hourly ranking snapshots for one island, using the source's native 'from' and 'to' time range. Results are retained for seven days.
+
+### `fortnite_islands`
+
+Discover Fortnite islands. Returns the public island catalog from Epic's native cursor-paginated endpoint. Island tags are free-form creator-supplied strings rather than a closed enum; use fortnite_genres for the complete genre vocabulary. Source creator codes are omitted.
+
+### `fortnite_news`
+
+Get Fortnite in-game news. Returns one news section of Epic's official fortnite-game content page, the document the Fortnite client reads for its lobby message of the day tiles. 'section' selects 'battleroyalenewsv2' (default), 'battleroyalenews', 'creativenewsv2', 'creativenews' or 'savetheworldnews'; the section is returned as published, including its 'news' object ('motds', 'messages', 'platform_motds' where present) and CMS metadata. Some languages publish no news sections (zh-CN, zh-Hant, id, th, vi on 2026-11-24); that is a 404.
+
+### `fortnite_playlist_info`
+
+Get Fortnite playlist information. Returns the 'playlistinformation' section of Epic's official fortnite-game content page as published: every game mode playlist's 'playlist_name', 'display_name', 'description', image and hidden flag in 'playlist_info.playlists', plus the matchmaking header settings. id, th and vi publish no playlist section (404).
+
+### `fortnite_shop_sections`
+
+Get Fortnite item shop section layout. Returns the 'shopSections' section of Epic's official fortnite-game content page as published: the item shop's section list ('sectionId', 'sectionDisplayName', 'landingPriority', background, timer and visibility flags) in 'sectionList.sections'. It is the shop layout, not the current item offers or prices. id, th and vi publish no shop section (404).
+
+### `fortnite_tournament_info`
+
+Get Fortnite tournament display information. Returns the 'tournamentinformation' section of Epic's official fortnite-game content page as published: every competitive event's display record ('tournament_display_id', titles, long-format title, description, poster and background images, colors) in 'tournament_info.tournaments'. This is the client's display catalog for events, not schedules or leaderboards, which need an Epic account token.
 
 ### `fortune_article`
 
@@ -5724,6 +6448,10 @@ FotMob lineup builder team data. Returns the public lineup builder's prefilled f
 
 FotMob match details. Returns FotMob's public match-details payload, including available facts, events, statistics, lineups, shot map, momentum, table and head-to-head sections. The data field preserves the upstream JSON shape; individual sections may be absent for a match.
 
+### `fotmob_match_heatmap`
+
+FotMob match player heatmaps. Returns the per-player heatmaps FotMob shows on a played match page as structured data, not an image. Each player carries 'opta_player_id' (FotMob keys heatmaps by Opta id; join it to 'content.playerStats.<id>.optaId' in /fotmob/match) and a list of 'points' with 'x', 'y' and 'radius' in the 'pitch' coordinate box ('min_x', 'min_y', 'width', 'height'; 105 by 68 when verified). 'intensity_falloff' lists the radial opacity stops FotMob draws around every point, so overlapping points read as higher intensity. Players are sorted by Opta id. A match that has not been played, or whose payload has no 'content.heatmapUrl', returns 404.
+
 ### `fotmob_match_media`
 
 FotMob match videos and media metadata. Returns the public highlight-video and media metadata for one match. The request uses FotMob's English United States variant; unavailable media is represented by null source fields.
@@ -5744,9 +6472,13 @@ FotMob full top-news article. Returns the full article body for a FotMob-authore
 
 FotMob player profile. Returns a public FotMob player profile, including current team, injuries, recent matches, career history, trophies, market values, and the player-specific season identifiers needed for deeper statistics. Discover player ids through /fotmob/search. Market values are included by default.
 
+### `fotmob_player_injuries`
+
+FotMob player injury history. Returns a player's full injury history as FotMob's public player page loads it: one row per injury with 'startDate', 'endDate' (absent while the injury is still ongoing), 'daysOut', 'injuryName' and the 'teamId' the player was with. Rows are newest first. Discover open-ended player ids with /fotmob/search or /fotmob/player. FotMob returns the same empty 'injuries' list for an unknown player id as for a player with no recorded injuries, so an empty list is a successful response.
+
 ### `fotmob_player_match_stats`
 
-FotMob player match stats. Returns the public per-match stat rows for one player, including the available stat key, value, and translated label. Discover player ids through fotmob/search and match ids through fotmob/match or fotmob/player-matches.
+FotMob player match stats. Returns the public per-match stat rows for one player with the legacy string value and label, section context, and complete source stat entry. A null upstream stat key is represented by an empty statKey while sourceStatEntry preserves the null. Discover player ids through fotmob/search and match ids through fotmob/match or fotmob/player-matches.
 
 ### `fotmob_player_matches`
 
@@ -5884,9 +6616,13 @@ List Free Malaysia Today sections. Lists every live-verified primary editorial n
 
 List the venues on one Fresha landing page. Returns the venue list Fresha (fresha.com) publishes on one of its own pre-rendered landing pages: each venue's name, canonical page, published business types, postal address with coordinates, average rating with its rating count, the venue's coarse price band and an image. Read a plain city page with city alone, a business-type page with business_type, or a treatment-type page with treatment_type; the two facets are mutually exclusive. city is the page's own value with its country prefix, e.g. us-new-york. There is no pagination on this route: Fresha pre-renders a fixed list (about 30 venues on a city page, 130 on a business-type or treatment-type page) and exposes no page parameter, so count is the number of venues on the page and never a total. A facet combination Fresha does not publish is a not-found. The price range is the venue's own coarse display string and is not this API's price surface: a venue's service menu, read through fresha-venue, is.
 
+### `fresha_search_count`
+
+Count Fresha venues matching a search filter set. Returns the number of Fresha (fresha.com) venues that match one search filter set, without fetching any venue: the gateway's own count field, which equals fresha-search-venues' count for the same filters (verified on every filter). Use it for market sizing and territory analysis at a fraction of a search page's cost. The filters are the same as fresha-search-venues: a latitude/longitude pair (with neither, the gateway uses its own default centre and the response reports the centre it used), query, min_price, max_price, distance_max_km (greater than 0 and at most 1000), service_gender (one or more of EVERYONE, MALE, FEMALE, comma-separated), awards (one or more of BEST_IN_CLASS, HIGHLY_RECOMMENDED, comma-separated), verified_only, has_deals, has_group_appointments, the availability window (availability_date YYYY-MM-DD, availability_start_time_from and availability_start_time_to as 24-hour HH:MM, availability_time_zone as an IANA zone) and the three treatment ids from fresha-taxonomy. count_formatted is the gateway's display string (for example 5.9K+). A zero count is an honest answer for a valid filter set; an unknown time zone is a 400.
+
 ### `fresha_search_venues`
 
-Search Fresha venues by text, place, price, gender, award and treatment. Returns one page of Fresha's (fresha.com) salon, barber and wellness venue search: each venue's id, slug, name, canonical page, address, business type, rating and rating count, rating badge, cover image and distance, plus the gateway's own match count and a forward cursor. Pass a latitude/longitude pair to search a place (with neither, the gateway falls back to its own default centre and the response reports the centre it used). query, min_price, service_gender (EVERYONE, MALE, FEMALE), awards (BEST_IN_CLASS, HIGHLY_RECOMMENDED), sort (DISTANCE, RATING, RECOMMENDED) and the three treatment ids from fresha-taxonomy (category:<slug>, tag:<slug>, treatment:<category>/<type>) each change the result set. first is 1 to 200 and larger values are rejected because the gateway rejects them too. Paging is cursor-based: pass next_cursor back as after while has_next_page is true, and note that a malformed cursor silently restarts the list at page one. count 0 with no error is an honest empty result for a valid filter. Search results carry no price: a venue's own service menu, read through fresha-venue, is the only place this API publishes one.
+Search Fresha venues by text, place, price, gender, award and treatment. Returns one page of Fresha's (fresha.com) salon, barber and wellness venue search: each venue's id, slug, name, canonical page, address, business type, rating and rating count, rating badge, cover image and distance, plus the gateway's own match count and a forward cursor. Pass a latitude/longitude pair to search a place (with neither, the gateway falls back to its own default centre and the response reports the centre it used). query, min_price, max_price, distance_max_km (greater than 0 and at most 1000; it narrows or widens the default area), service_gender (one or more of EVERYONE, MALE, FEMALE, comma-separated), awards (one or more of BEST_IN_CLASS, HIGHLY_RECOMMENDED, comma-separated), the venue flags verified_only, has_deals and has_group_appointments (true filters, false applies nothing), the availability window (availability_date YYYY-MM-DD, availability_start_time_from and availability_start_time_to as 24-hour HH:MM, availability_time_zone as an IANA zone), sort (DISTANCE, RATING, RECOMMENDED) and the three treatment ids from fresha-taxonomy (category:<slug>, tag:<slug>, treatment:<category>/<type>) each change the result set. Use fresha-search-count for the number alone. first is 1 to 200 and larger values are rejected because the gateway rejects them too. Paging is cursor-based: pass next_cursor back as after while has_next_page is true, and note that a malformed cursor silently restarts the list at page one. count 0 with no error is an honest empty result for a valid filter. Search results carry no price: a venue's own service menu, read through fresha-venue, is the only place this API publishes one.
 
 ### `fresha_taxonomy`
 
@@ -5895,6 +6631,10 @@ List Fresha's treatment categories, tags and treatment types. Returns one page o
 ### `fresha_venue`
 
 Get one Fresha venue's profile, opening hours and service menu. Returns one Fresha (fresha.com) venue: name, description, canonical page, country and currency, business type, full postal address with coordinates, average rating with its rating count and rating badge, published opening hours per day, gallery images and the venue's own service menu. The service menu is grouped as the venue groups it; every service carries its own retail price in the venue's own currency and its shortest and longest duration in seconds, so this is the only place this API publishes a price and it is always the provider's own menu price, never a quote or a booking price. Pass a slug from fresha-search-venues. An unknown slug is a not-found, not an empty success. No staff, professional profile, review text or reviewer identity is returned, and no availability slot, booking or checkout data exists on this route.
+
+### `fresha_venue_reviews`
+
+List one Fresha venue's reviews with reviewer, reply and photos. Returns one page of a Fresha (fresha.com) venue's published reviews: each review's id, star rating, text, caption and date, the reviewer's published display name, initials, avatar and type, the venue's reply (author, date, text, visibility), the service line naming the service and team member, and up to five attached customer photos with the total photo count. The response also carries the venue's rating, rating badge and per-star counts, Fresha's generated review summary with recent reviewers, and the venue's own review-filter value spaces: per-star counts, the number of reviews with a reply, the top reviewed services (ids for service_ids) and the team members (ids for employee_ids). Filters: sort (RELEVANCE default, LATEST, BEST, WORST), ratings (comma-separated stars 1 to 5), reply (WITH_REPLY, WITHOUT_REPLY), service_ids, employee_ids and search (text the review mentions). first is 1 to 50 (default 10; larger pages exceed the gateway's query-cost limit). Paging is cursor-based: pass next_cursor back as after while has_next_page is true; a malformed cursor silently restarts at page one. With sort RELEVANCE the gateway counts a few fewer reviews than with the other orders. An unknown slug is a 404.
 
 ### `ft_article`
 
@@ -6028,9 +6768,17 @@ Get a FUSSBALL.DE team squad. Returns a team's players for a season: the 'squad'
 
 Get the FUSSBALL.DE top scorers of a competition. Returns a page of a competition's top-scorer list with position, player, team and goals; page through it with 'limit' (1 to 100, default 30) and 'offset'. Tied scorers share a position. A competition without recorded scorers returns an empty list; cups and tournaments have no scorer list at all and return 404.
 
+### `futgg_fc27_campaign_squads`
+
+Discover published FC27 campaign squads. Returns the complete published campaign-squad list with native IDs, labels, date-only release dates, resource links and highlighted player/rarity EA references. Pass id to player rarity_squad_id or excluded_rarity_squad_id; other references are separate namespaces. Publication references refresh automatically. The list preserves publisher order and includes the native color, imagePath and imageUrl fields.
+
 ### `futgg_fc27_catalog`
 
-Discover FC27 native card catalogs. Returns native catalog IDs, EA IDs and labels. Use eaId for player filters; internal database IDs are a separate namespace.
+Discover FC27 native card catalogs. Returns native catalog IDs, EA IDs and labels. Nation, league, grouped-club and rarity filters use eaId. Campaign-squad filters use the distinct id values from campaign-squads discovery.
+
+### `futgg_fc27_chemistry_style_roles`
+
+Read the published FC27 chemistry-style role dataset. Returns the publisher's complete style, position and role gain/rank dataset with its cohort metadata and native values. It does not calculate boosts, new rankings, recommendations or player eligibility. Publication references refresh automatically.
 
 ### `futgg_fc27_definitions`
 
@@ -6042,7 +6790,7 @@ Read FC27 evolution detail. Uses the source evolution slug and returns native ga
 
 ### `futgg_fc27_evolutions`
 
-Browse FC27 evolution metadata. Reads native expiry/cosmetic/name/page/full-list options and preserves source evolution rules, level tasks, upgrade choices, published metrics and example cards. include_cosmetics=false does not mean every returned isCosmeticEvolution is false; the source option is forwarded without a local partition. Omission preserves the underlying API default; explicitly request include_cosmetics=true to match the current FC27 UI. No eligible-player/path generation, account tracking, biography or local calculation.
+Browse FC27 evolution metadata. Reads native expiry/cosmetic/name/page/full-list options and preserves source evolution rules, level tasks, upgrade choices, published metrics and example cards. include_cosmetics=false does not mean every returned isCosmeticEvolution is false; the source option is forwarded without a local partition. Omission preserves the underlying API default; explicitly request include_cosmetics=true to match the current FC27 UI. No eligible-player/path generation, account tracking or local calculation.
 
 ### `futgg_fc27_gg_rating_ranks`
 
@@ -6052,13 +6800,33 @@ Get FC27 published GG-rating rank histograms. Returns every native role histogra
 
 Get FC27 published GG ratings. Returns the complete native compact rating dataset with delta-coded EA item IDs, positions and scaled scores. Source fields, order, wire version and sentinel values remain intact. Publication references refresh automatically.
 
+### `futgg_fc27_manager`
+
+Read a native FC27 manager item. Returns professional manager-item identity, nation, observed/default league, quality, rating and public market-observation fields. The requested manager ID is checked; biography, portrait and image fields are returned when the source publishes them; no inferred league assignment is added.
+
+### `futgg_fc27_manager_facets`
+
+Discover FC27 manager filter values. Returns every native manager-specific nation/league facet and count, plus the site's queryValue conversion and supported platform/quality/extinction values. A nullable unresolved league ID maps to queryValue0 exactly as the site's selector does. Generic core catalogs are not substituted for this consuming namespace.
+
+### `futgg_fc27_manager_leagues`
+
+Read FC27 manager league modifiers. Returns the complete native manager-league modifier catalog with IDs, names and published manager counts. This is a separate namespace from manager IDs and does not compute assignments or join price observations.
+
+### `futgg_fc27_managers`
+
+List FC27 managers using native market filters. Returns the native manager-item page and pagination, preserving source order and market-observation metadata. Supports source price bounds, extinction, name, nation, league and quality controls without joining separate price snapshots or calculating prices. Use manager facet queryValue values, including league0 for unresolved leagues. Biography, portrait and image fields are returned when the source publishes them.
+
+### `futgg_fc27_misc_prices`
+
+Read FC27 manager and consumable price observations. Returns the complete native platform publication, including every item group and ID. Preserves prices, timestamps and available/no_listings/failed states with native nulls, without generating history, estimates or joined manager records. Rotating publication references refresh automatically.
+
 ### `futgg_fc27_objective_categories`
 
 Discover FC27 objective group categories. Returns every source-backed group category, including the native coming-soon selector. The separate Season Pass campaign navigation row is excluded. UI-only Expiring Soon is not a server filter and is not offered. Native EA category IDs and optional flags are preserved; category_slug is the consuming value.
 
 ### `futgg_fc27_objective_group`
 
-Read FC27 objective group detail. Reads a source group slug and preserves task rules, completion requirements, source rewards and optional values. objectivesCompletionCount is a public completion requirement, not user progress. No automatic previous-edition fallback, biography/account data or locally built squad/reward totals.
+Read FC27 objective group detail. Reads a source group slug and preserves task rules, completion requirements, source rewards and optional values. objectivesCompletionCount is a public completion requirement, not user progress. No automatic previous-edition fallback, account data or locally built squad/reward totals.
 
 ### `futgg_fc27_objective_group_by_ea`
 
@@ -6066,7 +6834,7 @@ Read FC27 objective group by EA group ID. Uses group eaId, not its internal data
 
 ### `futgg_fc27_objective_group_by_objective`
 
-Read FC27 parent group by EA objective ID. Uses objectivesEaIds or objectives[].eaId and returns the parent group, not a standalone task DTO. EA group IDs and database IDs are distinct. No account tracking, biography or completion mutation.
+Read FC27 parent group by EA objective ID. Uses objectivesEaIds or objectives[].eaId and returns the parent group, not a standalone task DTO. EA group IDs and database IDs are distinct. No account tracking or completion mutation.
 
 ### `futgg_fc27_objectives`
 
@@ -6084,6 +6852,10 @@ Search native FC27 player cards. Preserves source card, page/next and capped tot
 
 Get FC27 published card-price index. Returns native delta-coded EA item identifiers and sparse price/token metadata, preserving source wire fields and zero/absent values. The index is not a historical-price series.
 
+### `futgg_fc27_price_range_changes`
+
+Read FC27 transfer-market price-range changes. Returns the native update feed with previous and new minimum/maximum item prices, observation times and prior extinction evidence. Choose Console or PC and optionally restrict to items extinct before their update. Pass nextCursor unchanged as before for older results; no price history is synthesized. Card, rarity, nation, club and league image URLs are returned as published; account data is excluded.
+
 ### `futgg_fc27_prices`
 
 Get FC27 published card prices. Supports all four native Console/PC standard/dynamic publications. Dynamic columns are combined with the same publication's shared index exactly as the website does; every price/status column is checked against its item index. Returns native compact fields, not computed price estimates or history.
@@ -6094,7 +6866,7 @@ Discover FC27 SBC categories. Returns every native SBC category with its slug, l
 
 ### `futgg_fc27_sbc_set`
 
-Read FC27 SBC set detail. Reads a source-provided FC27 set slug and returns native set, challenge, condition/reward metadata and published prices. Preserves source IDs, order, repeatability and nullable values. Excludes biography, account/render flags and unreviewed editorial blobs. Does not execute a solver or access a private club.
+Read FC27 SBC set detail. Reads a source-provided FC27 set slug and returns native set, challenge, condition/reward metadata and published prices. Preserves source IDs, order, repeatability and nullable values. Keeps player biography fields; excludes account/render flags and unreviewed editorial blobs. Does not execute a solver or access a private club.
 
 ### `futgg_fc27_sbc_set_by_challenge`
 
@@ -6102,7 +6874,7 @@ Read FC27 parent SBC set by EA challenge ID. Uses a native EA challenge identity
 
 ### `futgg_fc27_sbc_set_by_ea`
 
-Read FC27 SBC set by EA set ID. Uses the native EA set identity from listing eaId, not the set database id or an EA challenge ID. Returns the same public set/challenge/reward metadata as the slug resource. No account, biography or solver execution.
+Read FC27 SBC set by EA set ID. Uses the native EA set identity from listing eaId, not the set database id or an EA challenge ID. Returns the same public set/challenge/reward metadata as the slug resource. No account or solver execution.
 
 ### `futgg_fc27_sbc_sets`
 
@@ -6110,7 +6882,7 @@ Browse FC27 squad building challenges. Reads native category/search/expiry filte
 
 ### `futgg_fc27_season_pass`
 
-Read FC27 Season Pass reward metadata. Returns current native campaign identity, dates, nullable premium currency metadata and every reward-tier row. Free and premium rows can share a level number and remain separate in source order. isPremium describes a reward tier, not user entitlement. No purchase, account access, reward aggregation, biography or media fetch.
+Read FC27 Season Pass reward metadata. Returns current native campaign identity, dates, nullable premium currency metadata and every reward-tier row. Free and premium rows can share a level number and remain separate in source order. isPremium describes a reward tier, not user entitlement. No purchase, account access, reward aggregation or media fetch.
 
 ### `gamerant_article`
 
@@ -6219,6 +6991,54 @@ List GDELT Television 2.0 AI visual entities. Lists the computer-vision object a
 ### `gdelt_tv_wordcloud`
 
 Word cloud for US television news coverage. Returns a frequency-ranked word cloud for US television coverage. 'channel' is required and picks what is counted: 'transcript', 'caption', 'concept', 'onscreen_text' or 'visual'; 'station' is also required. Match with the same channel options (with 'exclude_' counterparts) and limit by 'show', 'day_of_week', 'timespan' or 'from' and 'to'. Each word has a 'label' and 'count'.
+
+### `gemrate_card`
+
+Get a GemRate card page summary. Returns the server-rendered summary of one GemRate card page by its 40-character hex GemRate id: title, year, set, name, card number, parallel, total graded, graders covered, image and canonical URL. Per-grade populations for cards in Universal Pop Report sets come from the set endpoint.
+
+### `gemrate_categories`
+
+List GemRate categories, segments, graders and other accepted values. Returns every closed value set the GemRate endpoints accept: the 21 card categories (display name and URL slug), the home-page segments (sports, tcg, combined), the weekly leader types (athletes, sets, cards), the four graders with the grade keys used in population blocks, and the sales-trends segments (athletes, pokemon). Data-driven filters (Universal Pop Report categories and years, sales-trend categories and years, report and collection slugs) come back as facets from their own endpoints.
+
+### `gemrate_grading_trends`
+
+Get GemRate cross-grader grading trends. Returns GemRate's home-page grading dashboard across PSA, Beckett, SGC and CGC: the latest total of cards graded with 1/2/7/14/30/60-day volumes and changes, the 30-day and prior-30-day daily averages, the same snapshot for each of the 21 card categories, about 100 days of daily snapshots, and weekly and monthly graded counts since 2021.
+
+### `gemrate_leaders`
+
+Get GemRate weekly grading leaders. Returns one of GemRate's home-page weekly leader tables: the top 100 athletes/characters, sets or cards by cards graded last week, with all-time and prior-week counts, the weekly change and (for cards) gems and gem rates. Choose the Sports, TCG or Combined segment and optionally filter by a category value from the categories facet.
+
+### `gemrate_pop_collection`
+
+Get a GemRate Universal Pop Report collection's card populations. Returns the cards of one curated Universal Pop Report collection in the same shape as the set endpoint: combined totals, gem rate and grade distribution, and each grader's population by grade.
+
+### `gemrate_pop_collections`
+
+List GemRate Universal Pop Report curated collections. Returns the curated card lists the Universal Pop Report page links to (such as the Iconic Tracker and the Michael Jordan card hierarchy) with their slugs. Use a slug with the collection endpoint.
+
+### `gemrate_pop_set`
+
+Get a GemRate Universal Pop Report set's card populations. Returns every card of one Universal Pop Report set with its combined total grades, gems and gem rate, the combined grade distribution (share and share above each grade), and each grader's (PSA, Beckett, SGC, CGC) population by grade, gem rate, last graded and last gem dates and source pop-report link.
+
+### `gemrate_pop_sets`
+
+List GemRate Universal Pop Report sets. Returns the sets in GemRate's Universal Pop Report (checklists matched across PSA, Beckett, SGC and CGC) with checklist size, cards with grades, total grades and each grader's grade count and share, plus the complete category and year facets. Use a set_id with the set endpoint.
+
+### `gemrate_report`
+
+Get a GemRate Insights report's rows. Returns one Insights report's card rows (for example BGS Black Label and Pristine counts by card, or every PSA-graded Downtown card) with the report's own columns and their site headers, plus the category facet. Filter by category and search words; page with limit and offset.
+
+### `gemrate_reports`
+
+List GemRate Insights reports. Returns every collection report on GemRate's Insights page (BGS Black Label, SGC 10 Pristine, vintage Pokemon, PSA insert sets such as Downtown and Kaboom, and more) with its slug, title, description and section. Use a slug with the report endpoint.
+
+### `gemrate_sales_trends`
+
+Get GemRate monthly eBay sales trends for athletes or Pokemon. Returns GemRate's monthly completed-eBay sales (US dollars) for the top athletes (about 5,000) or Pokemon characters (about 1,000): each month's sales, change and dollar flow, year-to-date totals, first-graded and most-graded years, and links to eBay, Card Ladder, Market Movers and CardHedger sales history. Filter by category slug, name words and year; the category and year facets list every accepted value.
+
+### `gemrate_search_presets`
+
+Get GemRate featured search cards. Returns the featured cards GemRate's universal search shows before a query is typed, each with its GemRate id, parsed year/set/name/number/parallel, total cross-grader population, gems, gem rate, graders included and images.
 
 ### `geocoding_lookup`
 
@@ -6956,6 +7776,70 @@ Get GQ top stories. Returns GQ's current top stories, with no parameters. Each i
 
 Get GQ sections. Lists the 11 GQ sections accepted by 'gq-headlines': 'culture', 'entertainment', 'fitness', 'gq-hype', 'gq-recommends', 'gqsports', 'grooming', 'politics', 'style', 'watches' and 'wellness'. Each entry has a 'slug', display 'name' and section 'url'. Pages that list no stories are not included.
 
+### `grabfood_category`
+
+List the stores GrabFood returns for one cuisine or collection. Returns the stores GrabFood lists for one cuisine facet (from 'GET /grabfood/cuisines') or promoted collection (from 'GET /grabfood/collections') at a coordinate. Each store carries every field the upstream listing publishes: the address block, cuisine labels, description, halal flag, all three image formats with their non-webp fallbacks, nested branches, and the complete raw upstream object. The response reports both 'total_count' (the upstream's real number of stores for the facet) and 'returned_count' (how many this response carries): the upstream serves one fixed page regardless of offset/pageSize, so there is no further page on this route -- use 'GET /grabfood/search' for paging. No offset/page_size parameters are advertised for that reason.
+
+### `grabfood_chain`
+
+Get one GrabFood chain's menu items and branches. Returns one chain's published menu items and its branches, read from the chain page's own '__NEXT_DATA__' payload: chain name, heading, long description, banner image, page title, meta description, every menu item (id, title, description, image, cost string) and every branch (merchant id, name, location name, address, image, offer name). 'chain_key' is validated as a strict slug before any request, so a value carrying path separators or percent-encoding is rejected rather than reshaping the upstream URL. GrabFood publishes no chain index -- the site's own '/chains' route 404s and a country page's footer links only 10-20 featured chains -- so only the chains those footer links carry are guaranteed; an unknown key is a 404, never an empty success.
+
+### `grabfood_collections`
+
+List the promoted collections GrabFood shows for a coordinate. Returns the promoted collection shortcuts GrabFood publishes for a coordinate and market (editorial groupings such as "Food Lobangs", "For Sharing", "5-Star Eats"). Every returned 'id' is a value 'GET /grabfood/category' accepts as 'category_shortcut_id', and a collection id and a cuisine id are disjoint id spaces on the same parameter -- so 'GET /grabfood/cuisines' and this route together cover that parameter's whole value space.
+
+### `grabfood_country`
+
+Get one GrabFood market's bootstrap configuration. Returns one GrabFood market's own storefront configuration: the languages that market advertises (the accepted 'lang' values), its default language, currency code and symbol, footer link taxonomy, external links, SEO block, social links, the default map centre, the complete set of markets the storefront advertises, and its public API base-URL config. Parsed from the market page's own '__NEXT_DATA__' payload.
+
+### `grabfood_cuisines`
+
+List the cuisine facets GrabFood advertises for a coordinate. Returns GrabFood's own live cuisine facet catalog for a coordinate and market. Every returned 'id' is a value 'GET /grabfood/category' accepts as 'category_shortcut_id', so this is the discovery endpoint for that parameter. The set is scoped to the market and location (Singapore advertises 18 cuisines, Indonesia 22), so it is read from the upstream for the caller's own coordinate rather than pinned.
+
+### `grabfood_merchant`
+
+Get one GrabFood merchant's storefront page. Returns one merchant's own storefront data: name, cuisine labels (split from the upstream comma-separated string), description, photos with fallbacks, IANA time zone, the address block, published opening hours per weekday, and the complete menu composition -- every department with its id, name, availability, ordering weight and items, where each item carries id, name, availability, description, both image formats and its ordering weight. The upstream repeats items across departments, so the response reports both 'item_count' (item rows) and 'unique_item_count' (distinct ids). 'merchant_id' is validated against a strict alphabet before any request, because the value becomes a URL path segment. This surface publishes **no price**: verified live 2026-11-24 across six markets, no item carries a price, cost or amount field. GrabFood publishes prices on chain pages instead -- see 'GET /grabfood/chain' ('items[].cost', pair with the market currency from 'GET /grabfood/country'). No coordinate parameter is advertised because the answer is coordinate-independent (byte-identical bodies verified with no query string, with another latlng, and with the storefront's own 'userID').
+
+### `grabfood_search`
+
+Search GrabFood merchants by keyword. Runs GrabFood's own keyword search over its public listing API and returns the matched stores in the same projection 'GET /grabfood/category' uses (address block, cuisine labels, description, halal flag, all image formats with fallbacks, nested branches and the raw upstream object). Unlike the category listing, this surface honours offset: a real page boundary changes the merchant set, so paging works here. 'page_size' is bounded to 1-100 (the upstream caps its own answer below that) and 'offset' to 0-1000.
+
+### `grabmart_categories`
+
+List a locale's GrabMart category and department ids. Returns the category rails of one locale's home feed: the collection tiles whose numeric id is the category_id value the category route takes (Groceries 6798, Electronics and IT 23911, Pharmacy OTC 23129, Health and Beauty 10492, Mum and Baby 21338, Pets 10490), plus the symbolic app-entry tiles (MART_ENTRY, SHOP_ENTRY) that the category route does not accept. It also returns the Mart department taxonomy (SGITEDP ids), which is menu taxonomy inside a merchant rather than a category route value.
+
+### `grabmart_category`
+
+List the shops in one GrabMart collection. Returns one Mart collection's storefront listing from Grab's anonymous portal API: the collection's own name, description and artwork, the upstream total count, and every store in the returned page with its address (including the combined address and city), halal flag, description, cuisines and all image variants. The upstream listing ignores its own offset and pageSize parameters (offset 0, 8 and 20 and pageSize 1 and 32 return identical bodies), so this route exposes no paging and reports truncated=true when the total exceeds the fixed first page it receives.
+
+### `grabmart_cities`
+
+List the cities GrabMart publishes for one market. Returns the city slugs GrabMart's own sitemaps publish for a market, each with its city sitemap URL. The slug is the city parameter of the shops and products routes; a city not listed here is rejected before any upstream request. Singapore publishes one city (singapore), Indonesia 197, Thailand 85, the Philippines 64, Malaysia 27; Vietnam and Myanmar publish city shards instead of city files and are recognised from the country index. Cambodia currently publishes no city sitemap and answers 404.
+
+### `grabmart_home`
+
+Get the GrabMart home feed for a locale. Returns the home feed's rails in the order the storefront renders them: the category tiles, sponsored adverts, recommendation rails, the department rail, and the merchant rail with each store's address, halal flag, cuisines, opening hours, delivery fee, ETA, distance and promotional highlights. The payload also carries the app's own ordering market list and feature flags. has_more and next_offset are the feed's own paging state: the storefront server-renders page one and ignores its URL offset parameter, so this route serves page one and reports the state rather than claiming later pages. This page sits behind an intermittent CloudFront edge and can return a 503 when it cannot be fetched.
+
+### `grabmart_locales`
+
+List GrabMart's advertised country and language pairs. Returns every country/language pair GrabMart publishes, read from its own sitemap index and sitemap-main document. This is the discovery source for the country and lang parameters on every other GrabMart route: a pair not listed here is rejected before any upstream request. 22 pairs over 8 markets were advertised on 2026-11-24.
+
+### `grabmart_merchant`
+
+Get one GrabMart merchant's detail and priced catalogue. Returns one merchant's full storefront detail and its catalogue: name, cuisine, photos, ETA, distance, per-day opening hours, the combined address and city, currency, rating and vote count, delivery fee and options, the scheduled-delivery configuration, status, announcements, out-of-stock instructions and the store's own share link; plus every menu department and item with the item's price in minor units, formatted price block, both image sets, description, barcode, SKU, item attributes and the upstream metadata string (with its parsed form alongside). merchant_id and slug come from GET /grabmart/shops. This page sits behind the same intermittent CloudFront edge and can return a 503.
+
+### `grabmart_products`
+
+Browse a city's GrabMart product sitemap. Returns one page of one item sitemap chunk for a city. A city publishes its items as items-1.xml .. items-N.xml; Singapore has 70 chunks of 80,000 entries each. The shard parameter is validated against the count the city actually publishes (see total_shards), so an out-of-range shard is rejected before any fetch. Each entry carries the item_id and the owning merchant_id, plus the published product URL.
+
+### `grabmart_shop`
+
+Get the GrabMart shop feed for a locale. Returns the shop (browse) page's feed: its category rail, its square tiles and its recommendation rails, with the same merchant card fields as the home feed, plus the feed's own has_more/next_offset and per-widget offsets. The shop feed is a different query from the home feed (getShopFeed rather than getFeed), so use this route for the browse page and the home route for the landing page. This page sits behind the same intermittent CloudFront edge and can return a 503.
+
+### `grabmart_shops`
+
+Browse a city's GrabMart shop directory. Returns one page of a city's shop directory, read from the city's own merchants sitemap. Each entry carries the merchant_id and slug the merchant route takes, plus the published page URL. A merchant is listed once per published locale, so Singapore's merchants.xml carries 6,020 entries for about 3,010 shops (en and zh); rows are returned verbatim rather than deduplicated.
+
 ### `grailed_categories`
 
 List Grailed's facet taxonomy. Returns Grailed's full facet taxonomy for the enum-like parameters grailed-search/grailed-sold-listings accept: department, category, category_path (a more granular subcategory slug), condition, color, and size, each with its own live listing count. department and condition are exhaustive closed sets (2 and 5 values respectively); category/category_path/color/size are the full, exhaustive value space as of the request. Designer is NOT included here (7,363 values, far too large for a facet-count response) -- see grailed-designers for that discovery endpoint.
@@ -7280,6 +8164,86 @@ List Hearthstone card gallery filters. Returns the card gallery's current filter
 
 List Hearthstone cards. Returns a card-gallery page with native constructed, Battlegrounds, Mercenaries, and card-back filters. Dynamic filter values are discoverable from hearthstone_filters; sort mappings are returned there as well. The default view is all-class Standard with page size 450.
 
+### `hearthstone_deck`
+
+Decode a Hearthstone deck. Decodes a deck code with the card library's own deck API and returns the deck code, format, hero, hero power, class, full card objects and card count. The ids form (ids, format, hero, sideboardCards) builds the same response, including its deck code, from card IDs. Send either code or ids.
+
+### `hearthstone_leaderboards`
+
+Get a Hearthstone ladder page. Returns 25 rows of an official Hearthstone leaderboard (rank, BattleTag and, for rated modes, rating) with the source's pagination, the season and region served, and the source's discovery metadata: 'regions', 'displayMetaData' (one entry per ladder) and 'seasonMetaData' (the season history per region and ladder). Season IDs for 'seasonId' come from 'seasonMetaData.<region>.<leaderboardId>.seasons[].season_id'.
+
+### `hearthstone_news`
+
+List Hearthstone news articles. Returns one page of official Hearthstone news and patch notes from the site's article list, with every source article field (title, slug, author, publish time, summary, tags, header and thumbnail images, and the full HTML body). The category matches the news page's tabs.
+
+### `hemmings_auction`
+
+Get a Hemmings auction lot overview. Get a public vehicle or automobilia auction lot. Returns the published lot summary, introduction, section images, vehicle specifications, and native auction status, categories and reserve fields when available.
+
+### `hemmings_catalog`
+
+Discover Hemmings makes, models, and years. List the makes in the public vehicle sitemap. Supply a make to return its published model and year URLs in source order. Supply a model with its make to return only that model's entries. The sitemap catalogs URLs and can include combinations with zero active listings.
+
+### `hemmings_dealer_showroom`
+
+Read the Hemmings dealer showroom. Get the source spotlight dealer link, spotlight classifieds, and featured dealer records with their published vehicle previews. Use a dealer slug with Hemmings classifieds search to browse inventory.
+
+### `hemmings_dealers`
+
+Browse the Hemmings dealer directory. List the public dealer directory with native dealer records, inventory slugs, and previous and next page numbers. Use an inventory slug with Hemmings classifieds search.
+
+### `hemmings_dealers_by_location`
+
+Find Hemmings dealers by location. Search the native dealer location panel by its published location text selector. Returns the source total and all dealer records in the response. Use a returned Hemmings dealer slug to browse inventory.
+
+### `hemmings_filters`
+
+Get Hemmings classifieds filter values. List the supported category, transmission, condition, seller type, buying format, status and sort values used by Hemmings search. Returns year, distance, and page-size choices, along with the published country label vocabulary, browse scopes, and navigation links when available. Supply a make and optionally a model to discover scoped browse links.
+
+### `hemmings_listing`
+
+Get a Hemmings vehicle listing. Get the public Car record for a vehicle listing. The result includes the source vehicle identity, specifications, and published sales offer where available. Supply the listing slug and numeric suffix from the Hemmings URL.
+
+### `hemmings_metros`
+
+List Hemmings metro groups and city selectors. Discover the cities published in Hemmings' Shop by City directory, preserving the native region names, grouped link columns, and city URLs. Use a city URL's final segment as the metro selector for classifieds search.
+
+### `hemmings_part`
+
+Look up a Hemmings parts listing. Read the native listing linked from Hemmings parts search, including the part description, category, application, seller, images, quantity, price, and available shipping or purchasing fields.
+
+### `hemmings_partner_auctions`
+
+List upcoming Hemmings partner auctions. Read the published classic car auction calendar with event dates, locations, partner links, and listing previews. Use the event id with hemmings-search to retrieve its first page of classifieds.
+
+### `hemmings_parts`
+
+Search Hemmings collector parts. Search the public parts catalog by keyword, category, subcategory, make, model, seller, condition, or purchase format. Includes source facets, sort choices, and continuation.
+
+### `hemmings_parts_filters`
+
+Discover Hemmings parts search filters. Read native facet values, counts, and sort options for the public parts storefront. Scope them by keyword, category, vehicle, seller, condition, or purchase format. Use a category or make to discover dependent choices when the source offers them.
+
+### `hemmings_price_guide`
+
+Get Hemmings historic asking prices. Get the advertised ad count, lookback window and low, high and average asking prices. Filter by any combination of year and make. Add a model under its make. Omit all filters for the price guide's overall summary. Discover make and model values with hemmings-price-guide-selectors.
+
+### `hemmings_price_guide_selectors`
+
+Discover Hemmings price guide makes and models. Omit make to list the price guide makes or supply an exact make value to list its models. The reply preserves the original selector records, including any blank placeholder. An unrecognized make can return an empty list.
+
+### `hemmings_search`
+
+Search Hemmings classifieds. Search public vehicle listings. Use make and model slugs, year and price bounds, repeated native category or buying-format filters, vehicle condition, seller and available listing status. Returns the source listing rows, counts, selected parameters and paging fields. Choose at most one metro, category page, dealer, or partner auction scope.
+
+### `hemmings_sold_auctions`
+
+Get the Hemmings sold auctions snapshot. Read the first published snapshot of the sold auctions archive, including sale records and the source archive count.
+
+### `hemmings_sold_classifieds`
+
+Get the Hemmings sold classifieds snapshot. Read the first published page of sold vehicle classifieds and its source count. Preserves the native listing and status fields.
+
 ### `hermes_categories`
 
 List Hermès category codes. Returns every browsable Hermès category for a market: the category code hermes-category accepts, its display name, its page path and absolute URL, its parent code and its depth in the tree. This is the discovery endpoint for hermes-category's category parameter, so every accepted value is obtainable from this API rather than by reading the website. Editorial and story tiles that carry no browsable category page are excluded, so every code returned is one hermes-category will accept.
@@ -7290,7 +8254,7 @@ Browse a Hermès category. Browses one Hermès product category and returns a pa
 
 ### `hermes_product`
 
-Get a Hermès product. Returns one Hermès product's full detail: title, description, dimensions, the Hermès colour name, country of manufacture, price with its market currency, stock, every product image, and the complete colour and size variant matrix with per-variant sku, price, stock and image. Care, gift and delivery text are returned as Hermès' own HTML fragments. sku accepts the reference-plus-colour form (H252013Z BM), the fuller listing sku that also carries size (H252013Z BM360), or the URL identifier returned by hermes-products (H252013ZvBM).
+Get a Hermès product. Returns one Hermès product's full detail: title, description, dimensions, the Hermès colour name, country of manufacture, price with its market currency, stock, every product image, and the complete colour and size variant matrix with per-variant sku, price, stock and image. Care, gift and delivery text are returned as Hermès' own HTML fragments. sku accepts a sku returned by hermes-category or hermes-search, with or without a space (H252013Z BM360, H084134CKAA), the reference-plus-colour form (H252013Z BM), or a product_id returned by hermes-products (H252013ZvBM).
 
 ### `hermes_product_recommendations`
 
@@ -7332,6 +8296,30 @@ Get Hindustan Times top stories. Returns Hindustan Times' current top stories fr
 
 Get Hindustan Times sections. Lists the 24 Hindustan Times sections accepted by 'hindustantimes-headlines', including 'india-news', 'world-news', 'cricket', 'real-estate', 'nri' and 'editors-pick'. Each entry has a 'slug', display 'name' and section 'url'. Takes no parameters.
 
+### `hltb_filters`
+
+List HowLongToBeat's pinned search and statistics filter values. Returns the complete pinned value spaces for every enum-like hltb_search and hltb_stats parameter: platforms, perspectives, flows, genres, release years, sort categories, length-range categories, modifiers, filter modes (include/exclude) and the Game Pass toggle values. Every set was enumerated from HowLongToBeat's own search-filter controls on 2026-11-11 and cold-checked against the live search API. This endpoint is served from the pinned local set and makes no upstream request.
+
+### `hltb_game`
+
+Get one HowLongToBeat game's public catalog record and community time estimates. Returns one public HowLongToBeat game record: id, name, aliases, type, the base-game id when the record is DLC, the platform, developer, publisher and genre lists, the four regional release dates, age-rating values, public aggregate counters, and the four play-style completion-time aggregates (main, main_plus_extras, completionist, all_styles) with each style's sample count and upstream average/median/low/high where served. Mirrors HowLongToBeat's public GET /game/{id} page and the game object in its server-rendered __NEXT_DATA__ payload, read through the qualified browser_chrome_154_windows@fresh transport profile. Every time value is a community-submitted estimate in seconds, not a guarantee, and a play style with no submissions reports a zero sample count. An unknown id returns 404. No images, review text, reviewer identity, lists, accounts or other user data are returned.
+
+### `hltb_popular`
+
+List HowLongToBeat's homepage popular-games feed. Returns the popular-games module HowLongToBeat renders on its own home page, in the upstream order: each row's id, name, aliases, type, platform list, release year, the profile_popular counter that orders the feed, public aggregate counters, and the four play-style completion-time headline values with sample counts. Mirrors HowLongToBeat's public GET / page and the indexStats.data.popularGames payload in its server-rendered __NEXT_DATA__, read through the qualified browser_chrome_154_windows@fresh transport profile. Row ids can be passed to hltb_game for the full record. Every time value is a community estimate in seconds, not a guarantee. No images, review text, lists, accounts or other user data are returned.
+
+### `hltb_search`
+
+Search HowLongToBeat's public game catalogue. Searches the public HowLongToBeat game catalogue and returns one page of results: total, current page, total pages, page size, and each game's id, name, alias, type, release year, platform, popularity, aggregate review score, the four play-style completion-time aggregates with sample counts, and the public aggregate counters. Mirrors HowLongToBeat's own POST /api/search/site request. The site protects that endpoint with a short-lived token minted by GET /api/search/site/init; this endpoint mints the token with the qualified request profile, uses it immediately and refreshes it once on a 403 (the site's own client behaviour). The token is never logged, persisted or synthesized. All filters are the site's own controls: platform/genre/perspective/flow/year multi-selects with include/exclude modes, sort and length-range categories, hour range, modifiers and the Game Pass toggle. Value spaces are served by hltb_filters. An empty q returns the site's catalogue browse. No user, review, list or account data is returned.
+
+### `hltb_stats`
+
+Read HowLongToBeat's public game statistics. Returns the public game-statistics payload HowLongToBeat renders on its Statistics page: the selected filter labels, total releases, average completion time and rating, playthrough count, the per-year release counts, the per-platform release counts, the site's popular-games module, and its ten ranked category lists (most completed, most backlogged, most retired, top playing, best rated, worst rated, most speedruns, most reviews, shortest and longest games). Mirrors the site's own GET /api/stats/games request; anonymous and no search token is required. Filters are the site's own game-statistics multi-selects: genre, perspective, flow, platform and release year, each with include/exclude modes. Value spaces are served by hltb_filters. Every counter and ranking is the site's own aggregate, not computed here.
+
+### `hltv_coach`
+
+Get a Counter-Strike coach profile. Returns one coach's public HLTV profile by numeric 'id': nickname, real name, country, age, date of birth, the page's primary 'role', current team, prize money, coach statistics (map/CT/T win rates and best/worst map, each with the sample it is based on), the teams coached with their periods and trophies, the full trophy list, tournament achievements, and the coach's upcoming matches and latest results. Coach ids share the player id space, so a coach who also played has the same id on both profiles. The trailing 'slug' is cosmetic and optional; HLTV resolves the coach by id.
+
 ### `hltv_event`
 
 Get a Counter-Strike event overview. Returns one event's public HLTV overview page by numeric 'id': name, canonical URL, 'status' ('finished', 'ongoing', or 'upcoming'), start/end dates in UTC, total prize pool, participating team count, location, and the attending teams with their ids, logos and the HLTV/Valve ranking positions shown at event start. The trailing 'slug' is cosmetic and optional; HLTV resolves the event by id. Use hltv-events to discover event ids.
@@ -7348,6 +8336,14 @@ Get a Counter-Strike match detail page. Returns one HLTV match by numeric 'id': 
 
 Get live and upcoming Counter-Strike 2 matches. Returns HLTV's current live and upcoming Counter-Strike 2 matches, no input needed. Each match has its numeric 'id', canonical 'url', scheduled 'starts_at' (UTC; omitted for matches already live), 'status' ('live' or 'upcoming'), 'format' ('bo1'/'bo3'/'bo5'), 'stage', star rating 'stars' (0-5), 'region', LAN flag, both teams with ids and logos, and the event id/name. Use this for the current schedule; use hltv-results for finished matches and hltv-events for tournament calendars. Pinned matches may omit 'event.name' while still carrying 'event.id'.
 
+### `hltv_news`
+
+Get the latest Counter-Strike news from HLTV. Returns HLTV's public news RSS feed, no input needed: the channel 'title', 'link', 'language' and refresh hint 'ttl_minutes', and the latest 'items' (HLTV publishes the ten newest). Each item has the numeric article 'id' and 'slug', 'title', the short 'description', canonical 'url', the feed 'guid' ('hltvnews{id}'), 'published_at' in UTC and the lead 'image_url'. The feed takes no paging or filter parameters (HLTV ignores them). Use hltv-news-article with an item 'id' for the full article, byline, body, embedded match results and comments.
+
+### `hltv_news_article`
+
+Get one HLTV news article. Returns one HLTV news article by numeric 'id': 'title', 'summary', 'published_at' (UTC), lead 'image_url', the related 'event', the byline 'authors' (id, name, profile URL), and the body as ordered 'blocks' ('paragraph', 'heading', 'image', 'video', 'embed', 'columns', 'list', 'quote', 'other'), each with its classified 'links' (team, player, event, match, news, hltv or external). 'teams' and 'players' list every team and player the body links to. 'related_matches' holds the article's event-matches table (match id, start time, teams), and 'match_results' the embedded result boxes with series and per-map scores, map-stats ids and both teams' scoreboards (K-D, swing, ADR, KAST, rating). 'comments' is the server-rendered comment thread (author, country, favourite team or player, text, time, votes, reply parent) with 'comment_thread_id' and 'comment_count'. The trailing 'slug' is cosmetic and optional; HLTV resolves the article by id. Use hltv-news or hltv-search to discover article ids.
+
 ### `hltv_player`
 
 Get a Counter-Strike player profile. Returns one player's public HLTV profile by numeric 'id': nickname, real name, country, age and date of birth when published, canonical URL, current team (id, name, logo) when the player is on a team, and the role-rating rows HLTV shows (Rating 3.0 plus Firepower, Entrying, Trading, Opening, Closing, Sniping and Utility scored out of 100). The trailing 'slug' is cosmetic and optional; HLTV resolves the player by id.
@@ -7358,7 +8354,7 @@ Get the HLTV world team ranking. Returns one HLTV Counter-Strike world-ranking s
 
 ### `hltv_results`
 
-Get finished Counter-Strike 2 match results. Returns one page of HLTV's finished-match archive, 100 results per page in reverse chronological order. Each result has the match 'id', canonical 'url', group 'date' (YYYY-MM-DD), both teams with logos, 'score' as [team1, team2], 'winner' (1 or 2), event name, 'format', and star rating. Pass 'offset' to page: 'next_offset' in the response is the value for the following page and is absent on the last page; 'total' is the archive's full result count. Offsets past the end return an empty 'results' list rather than an error.
+Get finished Counter-Strike 2 match results. Returns one page of HLTV's finished-match archive, 100 results per page in reverse chronological order. Each result has the match 'id', canonical 'url', group 'date' (YYYY-MM-DD), both teams with logos, 'score' as [team1, team2], 'winner' (1 or 2), event name, 'format', and star rating. Pass 'offset' to page: 'next_offset' in the response is the value for the following page and is absent on the last page; 'total' is the archive's full result count. Offsets past the end return an empty 'results' list rather than an error. 'team' narrows the archive to one team's matches; 'map' narrows to matches in which that map was played and must be one of the slugs the response lists in 'maps'; 'stars' keeps matches rated at least that many stars (1-5). Each applied filter is echoed back in the response. The archive's date-window filters are not exposed.
 
 ### `hltv_search`
 
@@ -7367,6 +8363,18 @@ Search HLTV for players, teams and articles. Runs HLTV's public site search and 
 ### `hltv_team`
 
 Get a Counter-Strike team profile. Returns one team's public HLTV profile by numeric 'id': name, country, logo, canonical URL, the team's current HLTV and Valve ranking positions (with regional rank when shown), and the current five-player roster with player ids, nicknames, real names, profile URLs and in-game roles when HLTV publishes them. The trailing 'slug' is cosmetic and optional; HLTV resolves the team by id. Use hltv-rankings to discover team ids.
+
+### `hltv_transfers`
+
+Get the latest Counter-Strike player transfers. Returns one page of HLTV's transfer feed, 50 rows per page. Each move carries the player (numeric 'id', 'nickname', profile 'url'), the 'from' and 'to' teams (id, name, logo; 'no_team' when HLTV shows "No team"), the roster 'status' label the page shows for that side (for example COACH or BENCH), the move 'date' in UTC, and the page's own 'description' text ("transfers from X to Y", "joins X", "parts ways with X", "is benched on X"). Pass 'page' to page the feed: 'next_page' is the following page number and is absent on the last page.
+
+### `hltv_valve_ranking`
+
+Get the Valve Counter-Strike team ranking. Returns one Valve (VRS) team-ranking snapshot: the snapshot 'date', the ranked 'entries' in order (each with 'rank', the team's id/name/logo, Valve 'points', the row's 'region' label and the five ranked players with ids and profile URLs), and 'regions' - the region-selector values HLTV publishes for this snapshot. Omit 'date' for the current snapshot; pass a snapshot date ('YYYY-MM-DD') to read an older one. Pass 'region' ('Europe', 'Americas' or 'Asia', as listed in 'regions') to read that regional ranking; a region request reads the base snapshot first to validate the value, so it costs two upstream fetches. An unknown date or region value returns '400'; a date with no published snapshot returns '404'.
+
+### `hltv_valve_ranking_details`
+
+Get one team's Valve ranking (VRS) point breakdown. Returns the VRS point breakdown HLTV publishes for a lineup: the team card ('date', team name and logo, 'position', 'points', the row's 'region' label, and the five-player 'lineup'), the five point 'categories' (LAN wins, opponent network, bounty offered, bounty collected, head to head - each with its 'points'), and the five breakdown 'tables' behind those points, each with its 'id', 'title', column 'headers' and cell 'rows'. Supply exactly one of 'team_id' (the lineup is resolved from the ranking snapshot for that date, which costs a second fetch) or 'lineup' (five comma-separated HLTV player ids, one fetch). Omit 'date' for the current snapshot. An unknown date or team id returns '400'.
 
 ### `hm_categories`
 
@@ -7511,6 +8519,18 @@ Get HuffPost top stories. Returns HuffPost's current top stories from its homepa
 ### `huffpost_sections`
 
 Get HuffPost sections. Lists the topic hubs accepted by 'huffpost-headlines', such as 'news/politics', 'impact/business', 'life/travel' and 'voices/latino-voices'. Each entry has a 'slug', display 'name' and hub 'url'. Games, Horoscopes, Newsletters and HuffPost's international editions are excluded.
+
+### `ibm_jobs_filters`
+
+IBM Jobs filter discovery. Discovery endpoint for ibm-jobs-search's filters. Lists every current value of 'team', 'experience_level', 'work_arrangement' and 'country' with its live open-posting count, read from the same facet counts IBM's careers page shows, plus the accepted 'sort' values and the total number of open postings. Only countries with open postings appear, so the country list changes as postings open and close. 'unspecified_work_arrangement' counts postings that state no arrangement; it is not a filter value. Takes no parameters.
+
+### `ibm_jobs_job`
+
+IBM Jobs single posting. Returns one IBM careers posting by its requisition id (the numeric 'id' from ibm-jobs-search, also the 'jobId' of a careers.ibm.com JobDetail link; the full link is accepted too). Adds the full posting text, tagged skills, effective date and expiration date to the search fields. Returns 404 when no open posting has that id, for example after it closed.
+
+### `ibm_jobs_search`
+
+IBM Jobs search. Searches IBM's public careers site (ibm.com/careers/search) the way its own search page does: an optional keyword query (matched against title, summary, full posting text, URL and requisition id), the page's four facet filters and its sort menu. Returns one page of postings with title, link, summary, team, experience level, work arrangement, country, location, cities, hiring legal entity and listing date; call ibm-jobs-job for the full description and skills. Omit 'q' to browse every open posting. Within one filter, repeated values combine with OR; different filters combine with AND. 'team', 'experience_level' and 'work_arrangement' also accept comma-separated values and are matched case-insensitively; 'country' takes one IBM country label per value (some contain commas, e.g. 'Korea, Republic of'), and ibm-jobs-filters lists every current label. team enum: 'Cloud', 'Consulting', 'Data & Analytics', 'Design & UX', 'Enterprise Operations', 'Infrastructure & Technology', 'Product Management', 'Project Management', 'Research', 'Sales', 'Security', 'Software Engineering'. experience_level enum: 'Entry Level', 'Internship', 'Professional'. work_arrangement enum: 'Hybrid', 'Remote'. sort enum: 'relevance', 'newest', 'oldest', 'title_asc', 'title_desc'. IBM serves at most the first 10,000 matches of a query, so page*page_size may not exceed 10000.
 
 ### `ign_article`
 
@@ -7912,6 +8932,10 @@ Get IOL top stories. Returns the 30 newest stories from IOL (Independent Online,
 
 Get IOL sections. Returns the verified IOL section inventory accepted by the headlines endpoint: news, sport, business, lifestyle, entertainment, technology, motoring, travel and opinion, their sub-sections, provincial news and the sister-title feeds.
 
+### `ipinfo_lookup`
+
+Look up one IP address on IPinfo. Returns IPinfo's own public record for one IPv4 or IPv6 address: geolocation (city, region, country, postal, timezone, coordinates), the ASN block (number, name, domain, announced route, AS type, RPKI status and traffic/infrastructure/combined ranks), the company behind the traffic, mobile-carrier and anycast facts, the VPN/proxy/Tor/relay/hosting/residential-proxy flags, the abuse contact, hosted-domain count, and the page's own tag pills and summary/geolocation tables. A private, reserved or carrier-grade-NAT address returns that address's "not routed" record instead (is_bogon true, no geolocation, with the reserved block, its standard and the page's stated usual role).
+
 ### `irishindependent_article`
 
 Get Irish Independent article content. Returns public Irish Independent article metadata (headline, description, section, authors, publish/update times, lead image) and body paragraphs from a canonical article URL. Premium articles are served to anonymous readers as a one-paragraph teaser; those are returned with paywalled set to true and only the teaser paragraph.
@@ -7960,9 +8984,21 @@ Browse itch.io projects by native filter path. Follow paths from browse options 
 
 Discover itch.io catalog filters and sorts. Returns all visible filter groups, source destination paths, five native sort choices, the current facet values and a tag-discovery reference. Tags form an open vocabulary; suggested tags are not an exhaustive list of creator tags. Follow returned paths to preserve the selected context.
 
+### `itchio_bundle`
+
+Get one itch.io co-op or charity bundle. Reads one native bundle page (/b/{id}/{slug}) and its complete contents feed: title, hosts, price and regular-price text, tiers, dates, fundraising goal and every included item.
+
 ### `itchio_catalog`
 
 Get a native itch.io classification index. Reads public itch.io catalog metadata without account keys, purchases or creator administration.
+
+### `itchio_creator`
+
+Get an itch.io creator's public page. Reads one creator's public profile page (https://creator.itch.io/): display name, banner, profile links and every published project card.
+
+### `itchio_devlogs`
+
+Browse itch.io devlog posts. Reads one page of itch.io's site-wide devlog feed with the native sort, project-type and post-type filters: post id, title, URL, project, post type, summary, file details, comment and like counts and image.
 
 ### `itchio_jam_calendar`
 
@@ -7999,6 +9035,26 @@ Read itch.io jam submission metadata and scores. Returns the public submission's
 ### `itchio_project`
 
 Get itch.io public project details. Returns source project ID, title, summary, project description, cover URL and every available More information row/link. Uses public HTTPS creator.itch.io project pages only; source schema metadata provides title fallback. Download instructions, community text, credentials and account/purchase/download requests are excluded.
+
+### `itchio_project_data`
+
+Get an itch.io project's public data.json. Reads the project's own compact public data.json (id, title, price, suggested price, original price and sale when discounted, authors, tags, screenshots, cover image and links) unchanged, after checking that it belongs to the requested project.
+
+### `itchio_project_devlog`
+
+List an itch.io project's devlog posts. Reads one public project's devlog list (rendered in full on one page): each post's title, URL, date, author, likes, summary and image.
+
+### `itchio_sale`
+
+Get one itch.io sale. Reads one native sale or bundle-offer page (/s/{id}/{slug}): title, host, discount text, bundle price, start/end dates, purchasable flag, included project cards, fundraising goal and the page's other sales.
+
+### `itchio_sales`
+
+List itch.io sales and bundles. Reads the native sales, bundles or co-op bundles listing with the Goals filter: each promotion's id, type, title, path, author, discount, deal text, prices, end date, platforms, thumbnails and fundraising goal, plus the sales page's Editor's Picks.
+
+### `itchio_search`
+
+Search itch.io projects or jams. Reads one anonymous itch.io search results page: project cards (or jam cards for type=jams), the native match summary, active facet and every visible facet group with counts and the token to filter by. One facet at a time; combining/excluding facets needs an itch.io login and is not offered. Search is relevance-ranked and not an exhaustive listing.
 
 ### `itchio_tags`
 
@@ -8828,13 +9884,17 @@ Search Leboncoin public listings. Returns public listing cards from one Leboncoi
 
 Get a Letterboxd film. Returns a Letterboxd film: synopsis, director, cast, genres, countries, languages, runtime, and aggregate member rating.
 
+### `letterboxd_film_members`
+
+List the members who logged, favourited or liked a Letterboxd film. Returns one page (25 rows) of a film's member table, the same list as the film's Members, Fans and Likes tabs on letterboxd.com. 'type' is 'members' (everyone who logged the film, default), 'fans' (members with it among their four favourite films) or 'likes'. On 'members' and 'likes', 'sort' is 'date' (when added, newest first, default), 'date-earliest', 'name' or 'popular'; the fans tab has no sort. On 'members' only, 'rating' filters by the member's star rating: one value from 0.5 to 5 in half stars, an inclusive range like '3-4.5', or 'none' for members who logged it without rating it. Each row has the username, display name, avatar, rating, liked flag, a link to their review (or reviews) of the film and a link to their activity for the film, which '/letterboxd/member/{username}/film/{slug}/activity' returns. 'counts' has the totals from the film's tabs and 'has_next_page' says whether 'page' + 1 exists. All values are listed by '/letterboxd/options'.
+
 ### `letterboxd_film_rating_histogram`
 
 Get a Letterboxd film's rating distribution. Returns a film's full star-rating distribution (0.5 to 5.0 in half-star buckets) with counts and percentages.
 
 ### `letterboxd_film_reviews`
 
-Get a Letterboxd film's popular reviews. Returns popular reviews for a Letterboxd film by 'slug', up to 'limit' (default 10, max 50). Each review has the username, display name, rating from 0.5 to 5.0 when the reviewer gave one, liked flag, date, text, spoiler flag, and like and comment counts.
+Get a Letterboxd film's popular reviews. Returns reviews of a Letterboxd film by 'slug', one page of the film's reviews tab (12 a page), up to 'limit' (default 10, max 50). 'sort' is 'activity' (review activity, default), 'added' (newest first), 'added-earliest', 'entry-rating' (highest rated first) or 'entry-rating-lowest'. 'rating' filters by the reviewer's star rating: one value from 0.5 to 5 in half stars, an inclusive range like '3-4.5', or 'none'. 'page' pages through the tab; 'has_next_page' says whether another page exists. Each review has the username, display name, rating from 0.5 to 5.0 when the reviewer gave one, liked flag, date, text, spoiler flag, and like and comment counts. All values are listed by '/letterboxd/options'.
 
 ### `letterboxd_film_similar`
 
@@ -8843,6 +9903,14 @@ Get films similar to a Letterboxd film. Lists films Letterboxd recommends as sim
 ### `letterboxd_member`
 
 Get a Letterboxd member's public profile stats. Returns a member's public profile stats (films watched, lists, following/followers). No private data — everything is visible to a logged-out visitor.
+
+### `letterboxd_member_film_activity`
+
+Get a Letterboxd member's activity for one film. Returns a member's activity for one film, newest first, as the "Activity for film" page on letterboxd.com lists it: each row has Letterboxd's own sentence ('summary') and verb phrase ('action', e.g. "watched, liked and rated", "reviewed and rated", "liked"), the stars given in that action, the diary date it logged ('watched_on'), and when it happened ('logged_at', RFC 3339). 'target_url' is the member's entry for the film, or another member's review when they liked a review; for a liked review, 'review_author' and 'review_rating' give that reviewer's name and stars ('rating' is only ever this member's own). An empty 'entries' list means the member has no public activity for the film.
+
+### `letterboxd_options`
+
+List the Letterboxd filter values. Lists every accepted value of the Letterboxd film members and reviews filters: the member tabs ('members', 'fans', 'likes'), the sorts each tab accepts, which tabs take a rating filter, the half-star rating values, the 'none' value, the range syntax, and the reviews sorts. Values were verified against letterboxd.com. Makes no upstream request.
 
 ### `letterboxd_person`
 
@@ -8855,6 +9923,218 @@ Get a Letterboxd popularity-ranked film chart. Returns a Letterboxd film chart r
 ### `letterboxd_search`
 
 Search Letterboxd. Searches Letterboxd for films, people, lists and tags by 'q', required. 'type' can be set to 'film' to return films only; 'limit' defaults to 10 with a max of 50. Fields vary by result type: films carry 'slug' and 'year', people carry 'slug' and 'role', lists carry 'owner', and tags carry only a title and URL.
+
+### `levelsfyi_cities`
+
+Look up Levels.fyi cities, regions and their market ids. Matches cities by name and returns each match's id, country id and flag, display name, coordinates, and the DMA market id and name it belongs to. Use it to find a city-level location, and to read the DMA market name whose slug form identifies the wider region. The source returns at most 15 matches per query and ranks them itself; a query that matches nothing is an honest empty result.
+
+### `levelsfyi_communities`
+
+List the public Levels.fyi communities. Returns the source's public community directory: general topic communities (offer review, career advice, interviews, layoffs and others) and role communities, each with its id, name, alias, hash, type, description, privacy and default flags, company id, image ids, parent community id and member count, in source order. Use it to discover the community_id that levelsfyi-community-feed accepts. A thread's own community, including parent communities such as Tech that this directory does not list, is also published on every feed item.
+
+### `levelsfyi_community_feed`
+
+Read the Levels.fyi community discussion feed. Returns the first page of the Levels.fyi community forum feed: each thread's id, hash and alias, title, HTML body, author identity (display name, username, job family, employer and employer icon, university and major when published), view, comment and reaction counts, reactions by kind, hashtags, link preview, status, post type, creation time, community, attached offers, poll, files and news story, and the source's ranking scores. type selects trending or new (newest first); community_id from levelsfyi-communities narrows to one community; search filters by text; limit returns 1 to 10 threads. The source has no working paging parameter, so only its first page is served: page is always 1, and total and page_count are the source's own counts of matching threads. A search or community with no threads is an honest empty page.
+
+### `levelsfyi_community_thread`
+
+Read one Levels.fyi community thread with its comments. Returns one community thread with every field the feed carries plus its embedded comment tree: each comment's id, HTML body, reaction count, author identity (display name, username, job family and employer), creation and edit times, parent comment, deletion flag, reply count and nested replies. The source embeds a first window of top-level comments; comments_count (top-level) and comments_and_replies_count (all) are its own totals, so larger totals than the embedded tree mean more comments exist. Pass a thread id from levelsfyi-community-feed; an unknown id is a not-found. Reading a thread through this route does not register a view.
+
+### `levelsfyi_companies_by_level`
+
+List the companies Levels.fyi publishes level data for, per job family. Returns, for each job family, the ordered list of company names the source offers in its level comparison, with a count per family. Pass a job_family_slug from levelsfyi-job-families to read one family, or omit it for every family the source lists. Families and companies keep the source's own order. An unknown job family is an honest empty list rather than an error. Entries are company display names as the source publishes them; use levelsfyi-company-search to resolve a name to a slug.
+
+### `levelsfyi_company`
+
+Read one Levels.fyi company profile. Returns one company's directory profile: name, description, website and social links, founding year, employee count, ticker, brand colour, headquarters address with coordinates, icon and cover image, company type, vesting schedule and type, published general level ladder, aliases, tags, industry, pay schedule, career and benefits pages, size and revenue estimates, funding stage and related companies. Pass a company slug from levelsfyi-company-search; an unknown slug is a not-found, not an empty success.
+
+### `levelsfyi_company_default_country`
+
+Read the country and currency Levels.fyi defaults a company to. Returns the market the source opens a company's salary views in: the country id, country slug, country name and local currency. Use the country id with levelsfyi-salaries or levelsfyi-top-companies, or the slug with levelsfyi-histogram, to read a company in its home market. Pass a company slug from levelsfyi-company-search; an unknown slug is a not-found.
+
+### `levelsfyi_company_search`
+
+Search Levels.fyi companies by name. Matches Levels.fyi companies by name or prefix and returns each match's display name, slug, icon, entity type, source ranking position and parent. Use it to discover the slug that levelsfyi-company and the company_slug filter on levelsfyi-salaries accept. Results are the source's own ranking order; a query that matches nothing is an honest empty result.
+
+### `levelsfyi_currencies`
+
+List Levels.fyi currencies and their USD conversion rates. Returns the complete Levels.fyi currency table: each currency's name, ISO-4217 code, numeric ISO code, symbol, conversion rate against USD, and the location slugs that use it. Use it to discover the currency value that levelsfyi-salaries accepts, and to interpret a published compensation in a caller's own currency.
+
+### `levelsfyi_focus_tags`
+
+List Levels.fyi focus tags. Returns the complete Levels.fyi focus-tag directory: each tag's numeric id, slug, name, display value, description, owning job family and role id, and aliases. Use it to discover the focus_tag_slug value that levelsfyi-salaries accepts for narrowing a search to one specialism; an unknown slug is an honest empty result rather than an error.
+
+### `levelsfyi_histogram`
+
+Read the Levels.fyi pay distribution for a job family and location. Returns the published pay distribution for one job family in one location: the source's total sample count, its 20 value buckets with the count in each, and the percentile sets it publishes for total compensation, base salary, stock grant and bonus separately. Percentiles the source does not publish for a component stay absent rather than becoming zero. Pass a job_family_slug from levelsfyi-job-families and a location_slug from levelsfyi-locations; the location is required and a location the source has no distribution for is a not-found.
+
+### `levelsfyi_job_families`
+
+List Levels.fyi job families and their categories. Returns the complete Levels.fyi job-family directory: each family's slug, numeric id, display name, category, aliases, icon and description. Use it to discover the job_family_slug value that levelsfyi-salaries, levelsfyi-top-companies and levelsfyi-histogram require. The directory is the source's own list, returned in source order with no filtering or paging, and it is the only place these slugs are published.
+
+### `levelsfyi_job_titles`
+
+List Levels.fyi job titles with their job family and focus tag. Returns the complete Levels.fyi job-title directory: each title's numeric id, display name, slug, the id of the job family it belongs to (an id from levelsfyi-job-families), the id of its focus tag when it has one (an id from levelsfyi-focus-tags), its aliases and its description. Use it to normalise free-text job titles to the source's own taxonomy, or to map a title to the job_family_slug the salary routes take. The directory is the source's own list in source order with no filtering or paging; title slugs are not unique across job families, so the numeric id is the identity.
+
+### `levelsfyi_locations`
+
+Resolve Levels.fyi location slugs to ids and currency. Resolves one to twenty Levels.fyi location slugs into their numeric id, type, display name, latitude and longitude when published, state and ISO country code, country name, local currency and default salary interval. Use it to discover the country_id that levelsfyi-salaries and levelsfyi-top-companies accept, and the location_slug that levelsfyi-histogram requires. Unknown slugs are rejected by the source wholesale rather than partially resolved, so a 404 means none of the supplied slugs exists.
+
+### `levelsfyi_salaries`
+
+Read published Levels.fyi salary submissions. Returns the newest published salary submissions for one job family: company, company slug and icon, title, level, focus tag, years of experience, tenure and time at level, offer date, location with country, DMA and city ids, work arrangement, employment type, compensation perspective and salary format, base salary, total compensation, base salary currency, the caller's currency and the source's exchange rate, company size and funding stage, and the source's redaction and anonymisation flags. Pass a job_family_slug from levelsfyi-job-families; country_ids from levelsfyi-locations, currency from levelsfyi-currencies, company_slug from levelsfyi-company-search and focus_tag_slug from levelsfyi-focus-tags each narrow the set. The source publishes only the first page of any filter: offset 0 is the only offset it accepts and limit tops out at 20, so this route returns the newest 1 to 20 rows and does not advertise further pages. total is the source's own match count for the filter, so total greater than count means more rows exist than this page carries. Rows the source redacts are returned with is_redacted or anonymise set rather than dropped; fields the source publishes as the boolean false or as a range label ("2-4", "11+") are represented rather than coerced.
+
+### `levelsfyi_sitemap`
+
+Discover Levels.fyi sitemap links and pages. Reads one Levels.fyi sitemap document. Omit the URL for the root index. Follow child URLs until a document returns page links, including public company and job-family URLs. Entries preserve upstream order, standard sitemap metadata, and localized alternate links when present.
+
+### `levelsfyi_top_companies`
+
+Read the Levels.fyi top-paying companies for a job family. Returns the source's own ranking of companies by median total compensation for one job family and country: rank order in source order, with each company's name, slug, median total compensation and icon. Pass a job_family_slug from levelsfyi-job-families and a country_id from levelsfyi-locations, which the source requires (it answers 400 without one, so there is no default market). An unknown job family is an honest empty ranking rather than an error.
+
+### `lichess_cloud_eval`
+
+Get a cached Lichess cloud evaluation. Returns the source's cached evaluation for one position. The API is public and position-based; it does not return player or game-account records. The source recommends requesting individual positions rather than using this route for bulk downloads.
+
+### `lichess_enums`
+
+List Lichess public read enums. Returns the complete closed difficulty, side-to-move, tablebase and cloud-evaluation variant, standard DTC, and batch-size values from the current public API specification. Puzzle angle/theme is an open source string; Lichess does not expose a finite theme catalog in the REST API.
+
+### `lichess_puzzle`
+
+Get a public Lichess puzzle. Returns one public puzzle by its source ID with puzzle themes and solution. Associated player names and game IDs are omitted.
+
+### `lichess_puzzle_batch`
+
+Get a Lichess puzzle batch by theme. Returns puzzles selected by an open-ended source theme/angle. Difficulty is easiest, easier, normal, harder, or hardest; color is white or black; nb is 1 through 50, default 15. The response may be an array. Player names, account identifiers, and PGN identity headers are omitted.
+
+### `lichess_puzzle_daily`
+
+Lichess daily puzzle. Returns the public daily tactic. Player names, account identifiers, and PGN identity headers are omitted. The service sends a project/contact User-Agent, serializes requests across replicas, and observes Lichess's one-request-at-a-time and 60-second 429 cooldown guidance.
+
+### `lichess_puzzle_many`
+
+Get multiple Lichess puzzles by ID. Returns up to 50 public puzzles identified by a comma-separated source ID list. Player records, game cross-references, and PGN identity headers are omitted. Requests are serialized and the source's 429 cooldown is observed.
+
+### `lichess_puzzle_next`
+
+Get a Lichess puzzle by source filters. Returns the next public puzzle and optional upstream theme, side-to-move, and difficulty filters. Difficulty is easiest, easier, normal, harder, or hardest; color is white or black. The angle/theme value is open text in the upstream API, not a closed enum. Player identity fields are omitted.
+
+### `lichess_puzzle_themes`
+
+Discover Lichess puzzle themes. Returns the current puzzle-theme keys from Lichess's official source translation catalog. The list is for discovery; puzzle angle remains open text in the public API. The catalog is read anonymously from Lichess's official source repository and cached for one hour.
+
+### `lichess_server_version`
+
+Get the Lichess server version. Returns the deployed Lichess server build date and source commit. This public service metadata contains no player or game records.
+
+### `lichess_simuls`
+
+List public Lichess simultaneous exhibitions. Returns public created, started, and finished Simuls with source variants, lifecycle fields, applicant/pairing counts, host ID/name/rating/online state, and user-authored name/text fields. Only pending listings are OAuth-specific and are omitted. Requests use the shared serial gate and honor Lichess's 60-second minimum cooldown after 429.
+
+### `lichess_tablebase`
+
+Query the Lichess tablebase. Returns tablebase information and legal moves for one FEN using the selected public ruleset. Supported variants are standard, atomic, and antichess. No game or player account is involved.
+
+### `limitless_card`
+
+Get a Pokémon TCG card print. Returns one card print's game text (HP, type, stage, ability, attacks, weakness, resistance, retreat), regulation mark, rarity and TCGplayer/Cardmarket prices. Japanese sets need lang=jp (original text) or lang=jp-en (English translation).
+
+### `limitless_cards`
+
+Search the Limitless Pokémon TCG card database. Searches the card database with plain names or the Limitless search syntax (type:fire hp>200 format:standard artist:...) and returns set, number, name, energy type, category, rarity and USD/EUR prices with the result total. lang=jp searches Japanese prints; jp-en uses English translations of them.
+
+### `limitless_deck`
+
+Get a Pokémon TCG deck archetype. Returns one archetype: its variants, total earnings and points, top-8 highlights, core cards with inclusion rates, latest tournament results with decklist IDs, recorded stream matches and most successful players.
+
+### `limitless_decklist`
+
+Get a Pokémon TCG decklist. Returns one tournament decklist grouped into Pokémon, Trainer and Energy with counts, set codes, numbers and TCGplayer/Cardmarket prices, plus every placing achieved with the same list. lang translates card names; mode picks which print is shown.
+
+### `limitless_decklists`
+
+List Pokémon TCG tournament decklists. Returns tournament decklists with archetype, player, placing and tournament, newest tournaments first (sort=last) or ranked by the championship points the list earned (sort=rank), with the shared filters.
+
+### `limitless_decks`
+
+Get the Pokémon TCG metagame by archetype. Returns deck archetypes ranked by championship points, earnings, day-2 finishes, top-8 finishes or wins, with each archetype's share. Without time or format the site shows the current standard format. variants=true splits archetypes into variants; q searches archetype names instead.
+
+### `limitless_filters`
+
+List Limitless TCG filter values. Returns the live value space of every Limitless results-database filter: time windows and seasons, event types, formats and rotation-specific format codes, regions, divisions, player rating zones and rank metrics, plus the card-search and decklist options. Use it before filtering tournaments, decks, decklists or players.
+
+### `limitless_games`
+
+List Limitless online-platform games. Returns every game on the Limitless online tournament platform (play.limitlesstcg.com) with its format and platform IDs and whether it has metagame stats. Use a game and format ID with /limitless/online/tournaments.
+
+### `limitless_onepiece_card`
+
+Get a One Piece Card Game card. Returns one One Piece card print from Limitless: category, color, attribute, types, cost, power, counter, life, effect and trigger text, rarity, set, block, art style, illustrator, release date and TCGplayer/Cardmarket prices. variant selects an alternate-art print (the variant value on /limitless/onepiece/cards rows); lang=jp returns the Japanese text.
+
+### `limitless_onepiece_cards`
+
+Search the One Piece Card Game database. Searches the Limitless One Piece Card Game database (onepiece.limitlesstcg.com) by name or the site's search syntax and returns card ID, variant, language, name, category, rarity, image and USD/EUR prices, with the total count. Japanese prints carry Japanese names, so search them with Japanese text.
+
+### `limitless_online_metagame`
+
+Get the Limitless online metagame. Returns the archetype breakdown of online tournaments on play.limitlesstcg.com for one game (Pokémon TCG, One Piece, Digimon or Pokémon TCG Pocket), format and set window: deck count, share, win-loss-tie record and win rate per archetype, with the tournament, player and match totals. Without format or set the page's current default window is used. Get every format, set and rotation from /limitless/online/metagame/filters.
+
+### `limitless_online_metagame_filters`
+
+List Limitless online metagame filter values. Returns the live game, format and set-window values of the play.limitlesstcg.com metagame for one game and format: every format with its group, every set window with its rotation year (PTCG standard) and the default set, and whether the game supports combining deck variants. Set windows differ per format, so pass the format you want to browse.
+
+### `limitless_online_pairings`
+
+Get a Limitless online tournament's pairings. Returns every match of an online tournament with round, phase, table or bracket label, both players, the winner and a result class (player1, player2, tie, double_loss, bye, tardiness_loss, pending, unknown).
+
+### `limitless_online_standings`
+
+Get a Limitless online tournament's standings. Returns every player's placing, win-loss-tie record, drop round, auto-assigned deck type and submitted decklist or team (the decklist shape differs by game).
+
+### `limitless_online_tournament`
+
+Get a Limitless online tournament. Returns one online tournament's organizer, platform, decklist and visibility flags, phase structure (Swiss, brackets, rounds, best-of) and custom bans or rules.
+
+### `limitless_online_tournaments`
+
+List Limitless online-platform tournaments. Returns tournaments run on play.limitlesstcg.com for any supported game (Pokémon TCG, VGC, Pocket, One Piece, Lorcana and more), most recent first, with game, format, date, player count and organizer ID.
+
+### `limitless_player`
+
+Get a Pokémon TCG player profile. Returns one player's country, social links, career earnings, points, travel awards, top-cut counts and tournament finishes with archetype, decklist ID, cash and points. all_results returns the complete history grouped by season, optionally filtered.
+
+### `limitless_players`
+
+Get the Pokémon TCG player leaderboard. Returns players ranked by championship points, earnings, day-2 finishes, top-8 finishes, wins or travel awards for a rating zone (region or country) and the shared event filters, with country and social links. q searches player names instead.
+
+### `limitless_pocket_card`
+
+Get a Pokémon TCG Pocket card. Returns one Pokémon TCG Pocket card print from Limitless: HP, energy type, stage or trainer subtype, abilities, attacks with energy cost and damage, trainer effect, weakness, retreat, artist, flavor text, rarity, booster pack and every other print of the card.
+
+### `limitless_pocket_cards`
+
+Search the Pokémon TCG Pocket card database. Searches the Limitless Pokémon TCG Pocket card database (pocket.limitlesstcg.com) by name or the site's search syntax (type:fire, set:A1, name:pikachu) and returns set, number, name, energy type, category, rarity and image for every print, with the total count.
+
+### `limitless_tournament`
+
+Get a Pokémon TCG tournament's standings. Returns one tournament's name, date, country, player count, format and final standings with each player's archetype and decklist ID. Global events have masters, seniors and juniors divisions; City League events (source=japan) have one.
+
+### `limitless_tournament_statistics`
+
+Get a Pokémon TCG tournament's archetype statistics. Returns one global tournament's "Most successful decks" table: every archetype's deck count, share of the field, championship points and the sub-variants behind the count, plus the event header and stream graphics. coverage_note says which part of the event the table covers (for example phase 2 or top 8). City League events have no statistics tab.
+
+### `limitless_tournaments`
+
+List completed Pokémon TCG tournaments. Returns completed premier Pokémon TCG tournaments from the Limitless results database (Regionals, Internationals, Worlds, Champions League, leagues and more), newest first, with date, country, format, player count and winner. Filters are comma-separated multi-selects; q switches to the site's tournament-name search.
+
+### `limitless_tournaments_japan`
+
+List Japanese City League results. Returns Japanese City League tournaments, newest first, with date, prefecture, shop and the winning deck's sprites and decklist ID. Use an id with /limitless/tournament and source=japan.
+
+### `limitless_tournaments_upcoming`
+
+List upcoming Pokémon TCG tournaments. Returns announced premier Pokémon TCG tournaments that have not happened yet, soonest first, with date, country, format and a link to the official event page. time narrows the calendar to a season (for example 2627) or window.
 
 ### `linkedin_company`
 
@@ -8875,6 +10155,62 @@ Search the LinkedIn product directory. Returns one page of LinkedIn's public pro
 ### `linkedin_showcase`
 
 Get Linkedin Showcase Page Info. Returns a LinkedIn showcase page by its showcase page 'id'. The response has the name, headline, about text, industry, follower count, employees on LinkedIn, headquarters, locations, specialties, website, logo, Products section cards when present, affiliated and similar pages, and recent updates with reactions and comment counts.
+
+### `liquipedia_all_pages`
+
+Enumerate pages on a Liquipedia wiki. Lists page titles on one Liquipedia wiki using MediaWiki list=allpages. Supports source namespace, prefix/range, redirect, language-link, size, protection, ordering, page-size, and continuation filters. Use liquipedia_enums for namespace and closed filter values. Results include Liquipedia attribution and CC BY-SA 3.0 license metadata.
+
+### `liquipedia_backlinks`
+
+List Liquipedia pages linking to a page. Returns pages linking to a source-selected target title or page ID through MediaWiki list=backlinks. Supports namespace and redirect filters, native page limits, redirect-target expansion, and continuation. Returned page records include their Liquipedia page URLs and CC BY-SA 3.0 attribution metadata.
+
+### `liquipedia_categories`
+
+Enumerate categories on a Liquipedia wiki. Lists source categories on one Liquipedia wiki using MediaWiki list=allcategories. Supports native prefix/range filters, member-count bounds, size/hidden properties, and continuation. Results carry Liquipedia attribution and CC BY-SA 3.0 license metadata.
+
+### `liquipedia_category_members`
+
+List Liquipedia category members. Lists pages in a category on one Liquipedia wiki with source page IDs, titles, member types, optional sort metadata, and native continuation tokens. Provide exactly one of cmtitle or cmpageid. Use liquipedia_enums for namespace, member type, property, sort, and direction values. Returned wiki metadata is CC BY-SA 3.0 with attribution.
+
+### `liquipedia_embeddedin`
+
+List Liquipedia pages that transclude a template. Returns pages that transclude a source-selected page through MediaWiki list=embeddedin. With an infobox template such as Template:Infobox league, Template:Infobox team or Template:Infobox player it enumerates every tournament, team or player page on a wiki; discover template titles with liquipedia_all_pages (apnamespace=10). Supports namespace and redirect filters, ascending or descending order, page limits of 1-500 or max, and native continuation. Returned page records include their Liquipedia page URLs and CC BY-SA 3.0 attribution metadata.
+
+### `liquipedia_enums`
+
+Discover Liquipedia MediaWiki filters. Returns live namespace IDs for one wiki plus the accepted search, links, backlinks, embedded-in, wikitext, category-member, all-pages, all-categories, prefix-search, recent-changes, and tag filter values and page-size ranges supported by this API. Use the tags tool for current dynamic tag names. Results include Liquipedia attribution and CC BY-SA 3.0 license metadata.
+
+### `liquipedia_links`
+
+List links from Liquipedia pages. Returns outgoing wiki links for source-selected page titles, page IDs, or revision IDs through MediaWiki prop=links. Supports namespace filtering, linked-title filtering, native page limits, redirects, and continuation. Each source page and linked title includes its Liquipedia page URL; results carry CC BY-SA 3.0 attribution metadata.
+
+### `liquipedia_page`
+
+Get a Liquipedia page. Gets one wiki page through MediaWiki action=parse. Provide exactly one of page, pageid, or oldid; an optional section selects one page section. Parsed content has media assets and active HTML removed. The response includes the source page URL, attribution, and CC BY-SA 3.0 license metadata; redistribute derivatives under the same or a compatible license.
+
+### `liquipedia_prefix_search`
+
+Suggest matching page titles on a Liquipedia wiki. Uses MediaWiki list=prefixsearch to return best-matching page titles for a search prefix. Namespace IDs are discovered with liquipedia_enums; source search profiles, page limits, offsets, and continuation are forwarded. Results include page links, Liquipedia attribution, and CC BY-SA 3.0 license metadata.
+
+### `liquipedia_recent_changes`
+
+List recent changes on a Liquipedia wiki. Lists recent wiki changes using MediaWiki list=recentchanges, with native time, namespace, tag, type, visibility, page-title, ordering, and continuation filters. Editor identities, edit comments and log information are returned when requested through rcprop. Change tags are discoverable with liquipedia_tags; numeric namespaces are discoverable with liquipedia_enums. Results include Liquipedia attribution and CC BY-SA 3.0 license metadata.
+
+### `liquipedia_search`
+
+Search a Liquipedia wiki. Searches a selected Liquipedia wiki through its public MediaWiki API. Returns matching page IDs, titles, text snippets, page links, and native continuation data. Use a wiki slug from liquipedia_wikis and namespace/filter values from liquipedia_enums. Search ranking controls include the source query-independent and query-dependent profiles. Snippets and other wiki text are CC BY-SA 3.0 and carry source attribution.
+
+### `liquipedia_tags`
+
+List change tags on a Liquipedia wiki. Lists the current MediaWiki change-tag names and optional native metadata. Use the returned tag names with liquipedia_recent_changes rctag. Results include Liquipedia attribution and CC BY-SA 3.0 license metadata.
+
+### `liquipedia_wikis`
+
+Discover Liquipedia wikis. Returns the current set of Liquipedia wiki prefixes and canonical wiki URLs from the Commons MediaWiki interwiki map. Use a returned wiki slug with liquipedia_enums, liquipedia_search, liquipedia_category_members, and liquipedia_page. Results include Liquipedia attribution and CC BY-SA 3.0 license metadata.
+
+### `liquipedia_wikitext`
+
+Get Liquipedia page wikitext. Returns the raw wikitext of Liquipedia pages through MediaWiki prop=revisions (not action=parse, so it is not bound by the 30-second parse pacing). Provide exactly one selector type: up to 50 titles, up to 50 page IDs, or up to 50 revision IDs. rvprop adds revision metadata such as ids, timestamp, user, comment, size, sha1, tags and flagged; content is always included. rvsection returns one section. For one title or page ID the history fields (rvlimit 1-50, rvstartid, rvendid, rvstart, rvend, rvdir, rvuser, rvexcludeuser, rvtag) list older revisions with their content. infobox=true adds each revision's top-level Infobox template parameters (for example Infobox league prizepoolusd, sdate, edate, liquipediatier, organizer) as raw, unnormalized wikitext values next to the unchanged content. Missing titles are returned with missing=true. Native continuation, page URLs, Liquipedia attribution and CC BY-SA 3.0 license metadata are preserved.
 
 ### `livemint_article`
 
@@ -9092,6 +10428,10 @@ Get a Luma event category. Returns public category details and its public featur
 
 List and search events in a Luma category. Returns public event cards in a Luma category. The category slug must be one of 'family', 'books', 'games', 'tech', 'food', 'ai', 'running', 'arts', 'climate', 'fitness', 'wellness', or 'crypto'. Query, cursor, page limit, and optional coordinates mirror Luma's category feed. Follow 'next_cursor' only when 'has_more' is true.
 
+### `luma_discover`
+
+Get Luma's discovery page for a location. Returns Luma's global discovery page for the supplied point: the nearest featured place with its featured events and local calendars (omitted when no Luma place is close enough), featured community calendars with follower and upcoming-event counts, every category with event and subscriber counts, and the place directory ordered by distance. Coordinates are required; the service never infers a location.
+
 ### `luma_event`
 
 Get a public Luma event. Returns public event details, categories, host display names, and ticket availability fields. Guest identities, payment data, and private calendar fields are omitted.
@@ -9107,6 +10447,10 @@ List public calendars for a Luma place. Returns calendars that Luma publicly lis
 ### `luma_place_events`
 
 List and search public events for a Luma place. Returns public event cards for a Luma place. The optional query, page limit, and cursor mirror the place's public event feed. Follow the returned 'next_cursor' only when 'has_more' is true.
+
+### `luma_places`
+
+List Luma places. Returns Luma's complete current directory of city places with their event counts. Use each place 'slug' with luma-place, luma-place-events and luma-place-calendars. Without coordinates the directory is ordered by slug; with 'latitude' and 'longitude' it is ordered nearest first and each entry carries 'distance_km'.
 
 ### `macrumors_article`
 
@@ -10154,15 +11498,15 @@ Read MotoGP content category catalog. Returns the complete native category entit
 
 ### `motogp_content_event`
 
-Read MotoGP content event metadata. Uses a content-event UUID from the content catalog or session metadata. Returns the native public event/category/venue/track/schedule metadata and explicit result-event/result-circuit UUID bridges when present. Does not synthesize mappings or hydrate classifications. Preserves nulls, dates and source spelling; excludes assets, playback, client location and venue narratives.
+Read MotoGP content event metadata. Uses a content-event UUID from the content catalog or session metadata. Returns the native public event/category/venue/track/schedule metadata and explicit result-event/result-circuit UUID bridges when present. Does not synthesize mappings or hydrate classifications. Preserves nulls, dates and source spelling; returns any asset, playback, client-location and venue-narrative properties the source publishes unchanged.
 
 ### `motogp_content_events`
 
-Read MotoGP content event catalog. Returns all source event metadata in native order, including GP, test and media-event timing metadata. Preserves native schedules, season context, venue/track fields, category relations and availability flags. Assets, playback, client location and venue narrative content are excluded. Source season years can include preseason dates in the preceding calendar year. No locally computed filters, timezone transforms or pagination.
+Read MotoGP content event catalog. Returns all source event metadata in native order, including GP, test and media-event timing metadata. Preserves native schedules, season context, venue/track fields, category relations and availability flags. Assets, playback, client location and venue narrative properties the source publishes are returned unchanged. Source season years can include preseason dates in the preceding calendar year. No locally computed filters, timezone transforms or pagination.
 
 ### `motogp_entries`
 
-Read a MotoGP event category's published entry list. Returns the whole native entry array and optional report link. Preserves professional rider identities, countries, numbers, team/constructor data and published wildcard/replacement/rookie flags. Validates the event's category context before reading entries. Does not reconcile entries with grids or infer active riders.
+Read a MotoGP event category's published entry list. Returns the whole native entry array and optional report link. Preserves professional rider identities, countries, numbers, team/constructor data and published wildcard/replacement/rookie flags. Validates the event's category context before reading entries. Biography, picture and other properties the source publishes on entries and riders are returned unchanged. Does not reconcile entries with grids or infer active riders.
 
 ### `motogp_entry_grid_options`
 
@@ -10182,7 +11526,23 @@ Read latest MotoGP sports session metadata. Reads the native sport/session resou
 
 ### `motogp_next_live_session`
 
-Read next live MotoGP session metadata. Reads the native next-session request with live=true and returns reviewed public broadcast timing, category and event metadata. Preserves source ordering within nested metadata and null/false/zero values. Content-session UUIDs are not result-session UUIDs. Playback assets, account state, client location and venue narratives are excluded. No query parameters.
+Read next live MotoGP session metadata. Reads the native next-session request with live=true and returns reviewed public broadcast timing, category and event metadata. Preserves source ordering within nested metadata and null/false/zero values. Content-session UUIDs are not result-session UUIDs. Playback assets, client location and venue narrative properties the source publishes are returned unchanged. No query parameters.
+
+### `motogp_rider`
+
+Read one MotoGP rider profile. Returns one native Riders API rider profile: identity, legacy_id, birth data, country, physical attributes, biography, legend flags, social media, merchandise links and the complete season-by-season career array with team, constructor, category, number and pictures. id is a Riders API rider UUID from /motogp/riders; result rider UUIDs and numeric legacy ids are other namespaces. An unknown UUID returns 404.
+
+### `motogp_rider_statistics`
+
+Read one MotoGP rider's season-by-season statistics. Returns the native per-season rows for one rider legacy id in source order: season, category label, rider and constructor names, starts, first/second/third positions, podiums, poles, points and championship position. id is the numeric legacy_id from /motogp/riders or /motogp/riders/{id}; Riders API UUIDs are rejected. An unknown legacy id returns 404. No totals are computed.
+
+### `motogp_rider_stats`
+
+Read one MotoGP rider's career statistics summary. Returns the native career summary for one rider legacy id: per-category totals for all races, podiums, poles, wins, second and third places, race fastest laps, world championships and sprint results, plus first/last GP, podium, pole and win events and best grid, qualifying and race positions with full event, circuit and country context. id is the numeric legacy_id from /motogp/riders or /motogp/riders/{id}; Riders API UUIDs are rejected. An unknown legacy id returns 404.
+
+### `motogp_riders`
+
+List the MotoGP rider directory. Returns the native Riders API directory of currently published riders with Riders API UUID, numeric legacy_id, names, birth data, country, retirement fields and the complete current_career_step (season, number, team, constructor, category and pictures). The optional category_uuid is a content-category UUID from /motogp/content/categories and keeps only riders whose current career step is in that category; a valid historical category can return an empty array. The source ignores season selectors on this resource, so none is accepted. Use the returned id with /motogp/riders/{id} and legacy_id with the stats and statistics routes.
 
 ### `motogp_seasons`
 
@@ -10202,19 +11562,135 @@ Get native standings report links. Reads anonymous native result metadata. Resul
 
 ### `motogp_starting_grid`
 
-Read a published MotoGP starting grid. Reads the native season/shortname/category grid after validating its GP event context. Preserves native grid order, positions, times, professional rider/team data and optional penalty text. Biography and media fields are excluded. No qualifying-order calculation, row regrouping, entry reconciliation or local filters are added.
+Read a published MotoGP starting grid. Reads the native season/shortname/category grid after validating its GP event context. Preserves native grid order, positions, times, professional rider/team data and optional penalty text. Biography, flag/image and other media properties the source publishes are returned unchanged. No qualifying-order calculation, row regrouping, entry reconciliation or local filters are added.
+
+### `motogp_teams`
+
+List MotoGP teams for one season and category. Returns the native Riders API team list for one source season year and content category: team identity, legacy_id, type, colors, pictures, social media, constructor, category and the riders array with each rider's current career step. season_year and category_uuid are both required; the category must be in /motogp/content/categories for the same season_year and is checked before reading. Historical combinations can return a valid empty array. Riders' current_career_step reflects their latest step, which can be a later season than season_year.
+
+### `motogp_world_standings`
+
+Read MotoGP team or constructor world standings. Mirrors the native v2 world-standings resource for one result-season/category UUID pair and team or constructor type. Use existing seasons and categories discovery, not calendar years, content-event UUIDs or category labels. Validates current native membership and every returned row's season/category/year before returning source positions, ordering, fractional points, event/session context, report links and official flag unchanged. A native null classification remains null; no table, rank or points are computed. Report links are metadata and are not downloaded.
+
+### `mtggoldfish_archetype`
+
+Get an MTGGoldfish archetype. Returns one archetype: its representative decklist (main deck and sideboard), the event, placement, source and date it came from, paper and MTGO deck prices, the card breakdown (average copies and share of decks for each card) and the archetype's recent tournament decks.
+
+### `mtggoldfish_autocomplete`
+
+Autocomplete MTGGoldfish card names. Returns the printings matching a card-name query from MTGGoldfish's search box: name, set, set code, collector number, finish, card_id and card_path for /mtggoldfish/card and /mtggoldfish/price-history.
+
+### `mtggoldfish_card`
+
+Get an MTGGoldfish card price page. Returns one printing's price page: paper and MTGO prices, retailer and buylist prices, oracle text, type line, rarity, artist, legality in every format and every other printing with its paper and MTGO price. Use card_id with /mtggoldfish/price-history.
+
+### `mtggoldfish_deck`
+
+Get an MTGGoldfish decklist. Returns one deck's full list by numeric deck id: every card with quantity, section (main, sideboard, commander, companion), card type group, per-copy price and printing link, the deck's total price in the selected tab and Arena wildcard needs.
+
+### `mtggoldfish_deck_search`
+
+Search MTGGoldfish decks. Searches MTGGoldfish's tournament and user-submitted decks by deck name, format, player, date range and up to two contained cards, and returns each deck's id, name, date, source event, format and author. Follow has_more with page.
+
+### `mtggoldfish_filters`
+
+List MTGGoldfish filter values. Returns every accepted enum value of the MTGGoldfish routes: metagame, staples, tournament and deck-search formats, staple categories, deck-search sources and boards, price and deck types, movers scopes, directions and periods, price lists, price indexes and price-history kinds. Set slugs and codes come from /mtggoldfish/sets.
+
+### `mtggoldfish_metagame`
+
+Get an MTGGoldfish format metagame. Returns one Magic: The Gathering format's metagame breakdown from MTGGoldfish: every archetype with its meta share, deck count, key cards, colors and paper (USD) and MTGO (tix) deck price, over MTGGoldfish's default 30-day window. Follow has_more with page.
+
+### `mtggoldfish_movers`
+
+Get MTGGoldfish price movers. Returns MTGGoldfish's movers and shakers: the up to 50 biggest daily or weekly paper or MTGO price winners or losers in a format or a set, with price, change and percent change.
+
+### `mtggoldfish_price_history`
+
+Get MTGGoldfish price history. Returns the full daily paper (USD) or MTGO (tix) price history of one printing (kind=card, id=card_id) or one set subset (kind=set, id=price_history_id), plus the chart's reprint and release annotations.
+
+### `mtggoldfish_price_index`
+
+Get an MTGGoldfish price index. Returns one MTGGoldfish price index (a format's total price or the Reserved List): the index total, change and rising/declining counts, and every card with set code, rarity, price and daily and weekly change.
+
+### `mtggoldfish_price_list`
+
+Get an MTGGoldfish price list. Returns one MTGGoldfish price list: for each set of the list's format group, the priced cards by rarity with their current paper or MTGO price and a rising or falling marker.
+
+### `mtggoldfish_set`
+
+Get an MTGGoldfish set price list. Returns every card of one set or subset (main set, foils, showcase, borderless, promos, sealed and so on) with rarity, finish, collector number and paper, MTGO and Arena prices with daily and weekly change, plus the set's subsets, code, release date, total prices and price_history_id.
+
+### `mtggoldfish_sets`
+
+List MTGGoldfish sets. Returns every Magic set MTGGoldfish prices with its slug, set code, release date, format group, logo and symbol. Use the slug with /mtggoldfish/set and the lower-case code as a movers scope.
+
+### `mtggoldfish_staples`
+
+Get MTGGoldfish format staples. Returns a format's most played cards with their share of decks, average copies and mana cost, overall or for creatures, spells or lands.
+
+### `mtggoldfish_tournament`
+
+Get an MTGGoldfish tournament. Returns one tournament's results: format, date and source, standings with place, deck id, archetype, colors, pilot and paper/MTGO deck prices, the archetype breakdown and the most played cards, creatures, spells and lands.
+
+### `mtggoldfish_tournaments`
+
+Search MTGGoldfish tournaments. Searches MTGGoldfish's tournament results by name, format and date range and returns each event's id, name, date, format and decklist count. Follow has_more with page.
+
+### `nascar_driver_standings`
+
+Get NASCAR driver championship standings. Returns the native racinginsights points rows for one series: position, playoff rank, points, playoff points, deltas, starts, poles, wins, stage wins, top 5/10, laps led, DNFs, driver id/name, car number and manufacturer. There is no season selector: the upstream path's year segment does not key the season (the 2024 object holds the 2025 standings and the 2025 and 2026 objects are identical 2026 standings), so the service reads the current UTC year's published object. The series must be in the current season's race feed.
+
+### `nascar_lap_averages`
+
+Get NASCAR practice lap averages for a race weekend. Returns the native lap-averages sessions: each titled session lists every car with its overall average and rank, best lap and rank, and consecutive 5/10/15/20/25/30-lap averages and ranks (999 and a null rank mean the car did not run that many consecutive laps). Some races publish none; a denied object stays a source error. The race must belong to the selected season and series.
+
+### `nascar_lap_notes`
+
+Get NASCAR lap-by-lap race notes. Returns the native lap-notes feed keyed by lap number; every note keeps its note id, text, flag state and the driver ids it mentions. Lap 0 carries pre-race notes such as qualifying incidents and penalties. The race must belong to the selected season and series.
+
+### `nascar_lap_times`
+
+Get NASCAR lap-by-lap times for a race. Returns the native lap-times feed: one row per car (number, full name, manufacturer, running position, NASCAR driver id) with every lap's time, speed and running position, plus the per-lap flag states. A full Cup race is about 0.7 MB; driver_id keeps only that car's rows (all flag rows stay), and a driver who did not run returns an empty laps list. The race must belong to the selected season and series.
 
 ### `nascar_live_feed`
 
 Get NASCAR’s latest published global session feed. Preserves the native anonymous feed and its source identity and timestamps. This resource does not accept series or historical selectors.
 
+### `nascar_live_points`
+
+Get NASCAR live projected points. Returns the native live-points rows of the session published last: driver id and name, car number, points position and points, deltas, points earned this race, stage points/winners, wins, top 5/10, poles and the chase, eligibility, rookie and fastest-lap flags. Outside a live session the race, series and run ids are 0 and the rows are the latest published standings. No query selectors are accepted.
+
+### `nascar_loop_data`
+
+Get NASCAR loop data (advanced driver stats) for a race. Returns the native loopstats rows: race id/name, series, scheduled and actual laps, and per driver the start, mid-race, finish, closing, best, worst and average positions, green-flag passes and times passed, passing differential, quality passes, fastest laps, top-15 laps, laps led, laps run and driver rating. A race the source publishes as null loop data is a 404. The race must belong to the selected season and series.
+
+### `nascar_manufacturer_standings`
+
+Get NASCAR manufacturer standings for a season. Returns the native manufacturer-points rows for one season and series: position, manufacturer, points, wins, delta to the leader, and the source URL and logo. Position and delta stay native strings (the leader's delta is LEADER). Season is a native resource key; the series must be in that season's race feed.
+
+### `nascar_owner_standings`
+
+Get NASCAR owner (car) standings for a season. Returns the native owners-points rows for one season and series: position, owner id/name, vehicle number, points, bonus points, deltas, starts, poles, wins, top 5/10, DNFs and winnings. An empty published array (for example 2025 Cup) is returned as an empty list. Season is a native resource key; the series must be in that season's race feed.
+
+### `nascar_pit_stops`
+
+Get NASCAR pit stops for a race. Returns every native live-pit-data row: vehicle number, driver name, manufacturer, leader lap and lap count, pit-in/out flag states, race times and ranks, total, stop, in-travel and out-travel durations, stop type, which tires changed, the laps before and after, and positions gained or lost. Exhibition races may not publish pit data (the denied object stays a source error). The race must belong to the selected season and series.
+
+### `nascar_race_live_feed`
+
+Get a NASCAR race's last published session snapshot. Returns the native per-race live_feed: race, run and series ids, run name and type, lap and flag state, track, stage, caution and lead-change counts, and every vehicle row with its driver, timing, positions and pit stops. It is the last session the source published for that race (usually the final race state, sometimes a later run such as a test session), not a promise of a running session. The race must belong to the selected season and series and the body must carry that race and series id.
+
 ### `nascar_race_weekend`
 
-Get NASCAR race-weekend results and sessions. Returns all native weekend_race and weekend_runs rows for a discovered race, preserving source result fields, run types and timestamps. The race must belong to the selected native season/series; driver biography fields are omitted. No ranking, status inference or local series filtering is performed.
+Get NASCAR race-weekend results and sessions. Returns all native weekend_race and weekend_runs rows for a discovered race, preserving source result fields, run types and timestamps. The race must belong to the selected native season/series; driver biography fields (hometown, date of birth, age) are returned when the source publishes them. No ranking, status inference or local series filtering is performed.
 
 ### `nascar_races`
 
 Get the current-season NASCAR race feed. Preserves the native anonymous feed and its source identity and timestamps. This resource does not accept series or historical selectors.
+
+### `nascar_schedule`
+
+Get the NASCAR session schedule for a season and series. Returns every native schedule-feed row: event name (practice, qualifying, race), race id and name, track id and name, run type, and local and UTC start/end times. The feed can list a few races beyond the season race feed (the 2025 Cup schedule lists early 2026 events); rows are checked for the selected series. Season is a native resource key.
 
 ### `nascar_season_races`
 
@@ -10223,6 +11699,10 @@ Get a NASCAR season race feed. Returns the complete published source series grou
 ### `nascar_series`
 
 Discover NASCAR source series IDs. Returns every native series ID and source group key in a published season feed. No marketing label or unavailable season inventory is invented. Omission selects the current UTC calendar year.
+
+### `nascar_tracks`
+
+Get the NASCAR track catalog. Returns every native track item: track id, name and short name, surface, type, length, banking, turns, frontstretch/backstretch lengths, capacity, year built, owner, address, description, images, links and the track's race listing. Use it to discover the track_id values that race, schedule and live feeds carry. No query selectors are accepted.
 
 ### `nationafrica_article`
 
@@ -10292,6 +11772,10 @@ NBA traditional box score for one game. Returns the traditional box score for on
 
 NBA advanced box score for one game. Returns the advanced box score for one game: each team's per-player rows with the upstream's own advanced statistics keyed by their source names. Verified statistic keys include netRating, pace and pie; the upstream sends a larger key set (offensive/defensive rating and the percentage family use long names such as offensiveRating and effectiveFieldGoalPercentage) and every key is passed through unchanged rather than projected onto a guessed struct.
 
+### `nba_box_score_defensive`
+
+NBA defensive box score. Returns the v2 defensive box score for one game: each team's per-player rows with the upstream's defensive statistics keyed by their source names, in the same shape as the other v3 box-score flavors.
+
 ### `nba_box_score_four_factors`
 
 NBA four-factors box score for one game. Returns the four-factors box score for one game. Verified statistic keys are effectiveFieldGoalPercentage, freeThrowAttemptRate, teamTurnoverPercentage, offensiveReboundPercentage, oppEffectiveFieldGoalPercentage and oppFreeThrowAttemptRate.
@@ -10307,6 +11791,10 @@ NBA player-tracking box score for one game. Returns the player-tracking box scor
 ### `nba_box_score_scoring`
 
 NBA scoring-distribution box score for one game. Returns the scoring-distribution box score for one game. Verified statistic keys are percentageFieldGoalsAttempted2pt, percentageFieldGoalsAttempted3pt, percentagePoints2pt, percentagePoints3pt, percentagePointsFastBreak and percentagePointsPaint.
+
+### `nba_box_score_summary`
+
+Returns the game summary tables for one game: the game summary itself plus the other summary result sets the upstream returns (line scores and officials among them). Returns the game summary tables for one game: the game summary itself plus the other summary result sets the upstream returns (line scores and officials among them).
 
 ### `nba_box_score_usage`
 
@@ -10340,6 +11828,14 @@ Current NBA games from nba.com's own page state. Returns the games currently sho
 
 NBA homepage leader board. Returns the homepage leader board for one category. This endpoint has no required parameter beyond the league: a LeagueID-only request answers 200 and echoes its whole contract, which is how its parameter names were recovered after an earlier sampled request answered 400. Note its category spelling is the upstream's own — 'Points' and 'Rebounds', not the 'PTS' short form leagueleaders uses.
 
+### `nba_homepage_v2`
+
+Returns the homepagev2 leader board for one stat type, scope and subject. Returns the homepagev2 leader board for one stat type, scope and subject. The board carries generic ranked slots (HomePageStat1..HomePageStat5) rather than per-category columns.
+
+### `nba_hustle_player`
+
+Returns the league's player hustle table: contested shots, deflections, charges drawn, screen assists and points, loose balls recovered and box-outs, one row per player. Returns the league's player hustle table: contested shots, deflections, charges drawn, screen assists and points, loose balls recovered and box-outs, one row per player.
+
 ### `nba_hustle_stats`
 
 NBA hustle statistics for one game. Returns the hustle statistics for one game: minutes plus contested shots (overall, two-point and three-point), deflections, charges drawn, screen assists and screen-assist points, loose balls recovered (offensive, defensive and total) and box-outs. Marker-verified columns are PLAYER_ID, TEAM_ID, MINUTES, CONTESTED_SHOTS, CONTESTED_SHOTS_2PT, CONTESTED_SHOTS_3PT, DEFLECTIONS, CHARGES_DRAWN, SCREEN_ASSISTS, SCREEN_AST_PTS, OFF_LOOSE_BALLS_RECOVERED, DEF_LOOSE_BALLS_RECOVERED, LOOSE_BALLS_RECOVERED and BOX_OUTS; the sampled BOX_OUTS_PLAYER and BOX_OUTS_TEAM names did not match and are not claimed.
@@ -10351,6 +11847,10 @@ Returns the league's team hustle table: contested shots, deflections, charges dr
 ### `nba_league_game_log`
 
 NBA game log for a season, by team or by player. Returns every game in a season as the league's game log. With player_or_team=T each row is one team-game and carries GAME_ID, TEAM_ID, GAME_DATE, MATCHUP, WL, MIN, PTS, PLUS_MINUS and VIDEO_AVAILABLE; with player_or_team=P each row is one player-game (the same identity columns plus PLAYER_ID and PLAYER_NAME) and the payload grows to several hundred KB. direction orders the log newest-first (DESC) or chronologically (ASC).
+
+### `nba_lineup_shot_chart`
+
+Returns the shot chart for one team's five-man lineups: one row per lineup shot with the lineup id, the game, the shooter, the period, action and shot type, the zone, distance, court coordinates and the made flag. Returns the shot chart for one team's five-man lineups: one row per lineup shot with the lineup id, the game, the shooter, the period, action and shot type, the zone, distance, court coordinates and the made flag.
 
 ### `nba_lineups`
 
@@ -10383,6 +11883,34 @@ NBA player season-by-season and career statistics. Returns one player's career s
 ### `nba_player_clutch`
 
 Returns the league's clutch player table for one clutch window and score margin: the players' clutch shooting and counting stats. Returns the league's clutch player table for one clutch window and score margin: the players' clutch shooting and counting stats.
+
+### `nba_player_compare`
+
+NBA two-sided player comparison. Compares two sets of players over one season, measure and aggregation. Each side accepts one or more player ids, either repeated (?player_ids=1&player_ids=2) or comma-separated (?player_ids=1,2); the ids are validated locally and forwarded in the upstream's comma-separated form. The response is the comparison's result sets (an individual-stats table and a team-stats table), keyed by the upstream's own column names such as GROUP_SET, DESCRIPTION, FGM, FGA, FG_PCT, REB, AST, PTS and PLUS_MINUS.
+
+### `nba_player_dash_by_clutch`
+
+Returns one player's by clutch splits as several result sets. Returns one player's by clutch splits as several result sets.
+
+### `nba_player_dash_by_game_splits`
+
+Returns one player's by game splits splits as several result sets. Returns one player's by game splits splits as several result sets.
+
+### `nba_player_dash_by_last_n_games`
+
+Returns one player's by last n games splits as several result sets. Returns one player's by last n games splits as several result sets.
+
+### `nba_player_dash_by_opponent`
+
+Returns one player's by opponent splits as several result sets. Returns one player's by opponent splits as several result sets.
+
+### `nba_player_dash_pt_pass`
+
+NBA player passing dashboard. Returns one player's passing dashboard: the pass-type and pass-target breakdowns the upstream computes (PASS_TYPE, PASS_TO) with the resulting assist and shooting columns.
+
+### `nba_player_dash_pt_reb`
+
+NBA player rebound dashboard. Returns one player's rebound dashboard: the rebound-type and distance-range breakdowns the upstream computes, as several result sets.
 
 ### `nba_player_dash_pt_shots`
 
@@ -10420,6 +11948,10 @@ NBA player index: every player id for a season. Returns the league's player inde
 
 NBA playoff picture by conference. Returns the current playoff picture as two tables, EastConfPlayoffPicture and WestConfPlayoffPicture. Verified columns are TEAM_ID, CONFERENCE and CLINCHED; the upstream sends more columns than were confirmed here (the sampled PLAYOFF_RANK column name did not match the response) and any extras are passed through as-is.
 
+### `nba_playoff_series`
+
+NBA playoff series index. Returns a season's playoff series index: one row per playoff game with its series id, the game id and the game number within the series, and the teams involved.
+
 ### `nba_pt_defend`
 
 NBA defensive tracking dashboard. Returns the league's defensive tracking table for one defended-shot category. Marker-verified columns are CLOSE_DEF_PERSON_ID, PLAYER_NAME, TEAM_ID, TEAM_ABBREVIATION, AGE, GP, G, FREQ, D_FGM, D_FGA, D_FG_PCT, NORMAL_FG_PCT and PCT_PLUSMINUS. The player identity column on this table is CLOSE_DEF_PERSON_ID, not PLAYER_ID.
@@ -10432,6 +11964,10 @@ NBA player-tracking dashboard. Returns the league player-tracking dashboard for 
 
 NBA scoreboard for one game day. Returns every NBA game for a game day from the league's own statistics service: game id, code, status and clock, period, and both teams with id, tricode, name, score, wins and losses. Game ids from this route are the input to the box-score and play-by-play routes. The upstream requires a game date, so a missing date defaults to the current UTC date; the NBA game day is US Eastern, so pass game_date explicitly when the exact slate matters.
 
+### `nba_shot_chart`
+
+NBA shot chart. Returns the shot chart for one player or team: one row per shot with the game, player, team, period, event and action type, the shot's zone (basic, area and range), distance, court coordinates (LOC_X/LOC_Y), the made flag and the game date. Scoping to one player or one team is required.
+
 ### `nba_standings`
 
 NBA standings for a season and season type. Returns the standings table for one season and season type: one row per team with team id, city, name, slug, conference, division, wins, losses, win percentage, playoff rank, streak, conference record and clinched flag. Western/Eastern conference and division are columns rather than parameters, so one call returns the whole league and callers split on them.
@@ -10440,9 +11976,29 @@ NBA standings for a season and season type. Returns the standings table for one 
 
 NBA synergy play-type dashboard. Returns the synergy play-type dashboard for one play type and grouping. This endpoint takes a four-digit SeasonYear rather than the dashboards' YYYY-YY season label. play_type is pinned to the one verified value, Isolation, and type_grouping to the verified offensive grouping.
 
+### `nba_team_dash_by_clutch`
+
+Returns one team's by clutch splits as several result sets. Returns one team's by clutch splits as several result sets.
+
+### `nba_team_dash_by_game_splits`
+
+Returns one team's by game splits splits as several result sets. Returns one team's by game splits splits as several result sets.
+
+### `nba_team_dash_by_last_n_games`
+
+Returns one team's by last n games splits as several result sets. Returns one team's by last n games splits as several result sets.
+
+### `nba_team_dash_by_opponent`
+
+Returns one team's by opponent splits as several result sets. Returns one team's by opponent splits as several result sets.
+
 ### `nba_team_dash_pt_pass`
 
 Returns one team's passing dashboard: the pass-type breakdowns the upstream computes for that team, as several result sets. Returns one team's passing dashboard: the pass-type breakdowns the upstream computes for that team, as several result sets.
+
+### `nba_team_dash_pt_reb`
+
+NBA team rebound dashboard. Returns one team's rebound dashboard: the rebound-type and distance-range breakdowns the upstream computes for that team, as several result sets.
 
 ### `nba_team_dash_pt_shots`
 
@@ -10772,17 +12328,85 @@ List NFHS Network states and territories. Returns the complete state list NFHS N
 
 Typeahead school and association suggestions. Returns typeahead suggestions for a partial name (at least 3 characters). The profiles scope (default) returns schools and state associations, matching the site's global search box; the schools scope returns schools only. Each item uses the school shape, so school items carry the full school identity and location fields. Use nfhs-schools for a paginated filtered search instead.
 
+### `nhl_countries`
+
+List NHL countries. Returns the stats engine's country catalog ({data, total}): id, countryName, country3Code, iocCode, nationalityName, active flags and flag images. The three-letter codes are the value space of the nhl-stats nationality filter.
+
+### `nhl_draft_picks`
+
+Get NHL draft picks. Returns the selections of one NHL entry draft (round, pick, overall pick, team, player names, position, physicals, country and amateur club and league) plus the draftYears and selectableRounds value spaces. Omit year for the most recent draft.
+
+### `nhl_draft_rankings`
+
+Get NHL draft rankings. Returns an NHL Central Scouting prospect ranking list (midterm and final ranks, names, positions, physicals, birth details and amateur club and league) plus the draftYears and categories value spaces. Omit year and category for the current list.
+
+### `nhl_edge_goalie`
+
+Get NHL EDGE goalie detail. Returns one goalie's NHL EDGE detail for a season and game type: save and goals-against stats with league percentiles and the shot-location summary and detail, plus seasonsWithEdgeStats. A player or season without EDGE data returns 404.
+
+### `nhl_edge_skater`
+
+Get NHL EDGE skater detail. Returns one skater's NHL EDGE puck and player tracking detail for a season and game type: top shot speed, skating speed and bursts, distance skated, shot-on-goal summary and location detail and zone time, each with league percentiles and averages, plus seasonsWithEdgeStats. A player or season without EDGE data returns 404.
+
+### `nhl_edge_team`
+
+Get NHL EDGE team detail. Returns one club's NHL EDGE detail for a season and game type: shot speed, skating speed, distance skated, shot-on-goal summary and detail and zone time with league ranks and averages, plus seasonsWithEdgeStats.
+
 ### `nhl_gamecenter_boxscore`
 
 Get NHL game boxscore. Returns the upstream gamecenter boxscore for one NHL game ID, preserving the source's team and player statistics.
+
+### `nhl_gamecenter_landing`
+
+Get NHL game summary. Returns the gamecenter landing object for one game ID: venue, broadcasts, state, teams and, once played, the scoring and penalty summaries, three stars and shootout; a future game carries the matchup preview instead.
 
 ### `nhl_gamecenter_play_by_play`
 
 Get NHL game play by play. Returns the upstream gamecenter play-by-play for one NHL game ID, preserving the source event sequence and team/player fields.
 
+### `nhl_gamecenter_right_rail`
+
+Get NHL game matchup context. Returns the gamecenter right-rail object for one game ID: the season series and series wins, game info (referees, linesmen, coaches, scratches), and either the linescore, shots by period, team game stats and game reports (played games) or the team season stats and last-10 records (future games).
+
+### `nhl_gamecenter_shifts`
+
+Get NHL game shift chart. Returns every shift of one game from the stats engine's shift chart ({data, total}): player ID and name, team, period, shift number, start and end time, duration, and the goal events the chart carries. A game without a chart returns an empty data list.
+
+### `nhl_leaders_goalies`
+
+Get NHL goalie leaders. Returns goalie stat leaders keyed by category (goalsAgainstAverage, savePctg, shutouts, wins) for a season and game type, or the current season when omitted.
+
+### `nhl_leaders_skaters`
+
+Get NHL skater leaders. Returns skater stat leaders keyed by category (assists, faceoffLeaders, goals, goalsPp, goalsSh, penaltyMins, plusMinus, points, toi) for a season and game type, or the current season when omitted. Each row carries the player ID, names, number, headshot, team and value.
+
+### `nhl_player`
+
+Get NHL player. Returns the NHL player landing object for one player ID: names, team, position, physicals, birth details, draft details, badges, featured, career and per-season totals, the last five games, awards and the current team roster links, as the source publishes them.
+
+### `nhl_player_game_log`
+
+Get NHL player game log. Returns one player's game-by-game log for a season and game type (skater or goalie columns as the source publishes them) plus playerStatsSeasons, the list of seasons and game types the player has logs for. Omitting season reads the current season; game_type requires season.
+
+### `nhl_playoff_bracket`
+
+Get NHL playoff bracket. Returns the playoff bracket for the year the postseason ends: bracket logos and titles and every series with its letter, round, top and bottom seeds, wins and the winning and losing team IDs. A year whose playoffs have not started returns an empty series list.
+
+### `nhl_roster`
+
+Get NHL team roster. Returns a club's forwards, defensemen and goalies (player IDs, names, numbers, positions, physicals and birth details) for a season, or the current roster when season is omitted. Historic tri-codes work for their seasons; nhl-roster-seasons lists a club's seasons.
+
+### `nhl_roster_seasons`
+
+List NHL team roster seasons. Returns the source-ordered season IDs for which the club's roster resource exists (the season value space of nhl-roster for that team).
+
 ### `nhl_schedule`
 
 Get NHL schedule. Returns the NHL schedule resource for the requested ISO date. Omitting date uses the upstream 'now' resource. The response preserves game IDs, game state, and source schedule structure.
+
+### `nhl_scores`
+
+Get NHL scores. Returns the NHL daily scoreboard for an ISO date (the current day when omitted): the surrounding game week, odds partners, and every game with state, clock, teams, scores, shots on goal and the goals with scorers and assists.
 
 ### `nhl_seasons`
 
@@ -10791,6 +12415,18 @@ List NHL seasons. Returns the NHL API's native season catalog without additional
 ### `nhl_standings`
 
 Get NHL standings. Returns the NHL standings resource for the requested ISO date. Omitting date uses the upstream 'now' resource. The response preserves NHL team IDs, standings fields, and source dates.
+
+### `nhl_stats`
+
+Query NHL stats tables. Returns one page of an NHL.com stats table ({data, total}) for skaters, goalies or teams. The engine's filter expression is built only from validated parameters: season range, game type, player and team filters, game-row filters, numeric stat filters (field,operator,value) and sort columns, all checked against nhl-stats-config.
+
+### `nhl_stats_config`
+
+List NHL stats reports. Returns the stats engine's own report catalog: for skaters (playerReportData), goalies (goalieReportData) and teams (teamReportData), every report name with its game and season column lists (displayItems = sortable columns, resultFilters = numeric filter fields, sortKeys = default sort). This is the value space of nhl-stats report, sort and filter.
+
+### `nhl_teams`
+
+List NHL teams. Returns the stats engine's team catalog ({data, total}), current and historic: team id, franchiseId, fullName, leagueId, rawTricode and triCode. This is the value space for team tri-codes, team IDs and franchise IDs used by the other NHL routes.
 
 ### `nike_categories`
 
@@ -11572,6 +13208,30 @@ Get Page Six top stories. Returns the current Page Six top stories, with no para
 
 Get Page Six RSS sections. Lists the 30 Page Six section slugs accepted by 'pagesix-headlines', such as 'celebrity-news', 'royal-family', 'taylor-swift' and 'palm-beach-society'. Each entry has its 'slug', display 'name' and 'url'.
 
+### `pandaexpress_categories`
+
+List a Panda Express store's menu categories. Lists one restaurant's menu categories with id, name, description and product count. Category ids are chain-level but each store's set differs, so read them per store.
+
+### `pandaexpress_directory`
+
+List Panda Express restaurants. Returns country and state facets with store counts plus a page of Panda Express restaurants (id, store number, address, coordinates, phone, availability, handoff modes and capability flags). Filter by country or state from the facets.
+
+### `pandaexpress_item`
+
+Get a Panda Express product with options. Returns one product from a restaurant's menu with its nested option groups (bases, entrées, sides, drinks) and option prices.
+
+### `pandaexpress_menu`
+
+Get a Panda Express store menu. Returns one restaurant's menu with store-specific prices, availability windows and image links, optionally limited to one category.
+
+### `pandaexpress_nearby`
+
+Find Panda Express restaurants near a point. Returns Panda Express restaurants near a latitude/longitude with distance in miles, using the site's own store-finder request.
+
+### `pandaexpress_store`
+
+Get a Panda Express restaurant. Returns one Panda Express restaurant by restaurant id or store number, with capability flags and, optionally, the next 7 days of business and delivery hours.
+
 ### `pandamart_search`
 
 Search pandamart darkstores near a location. Returns pandamart grocery/convenience darkstores delivering to a latitude/longitude. Each store carries its code (the value the store and products endpoints take), name, address, coordinates, budget tier, chain, minimum order amount and delivery fee, delivery/pickup availability, and a hero image. A location with no coverage returns an empty list rather than an error.
@@ -11812,6 +13472,30 @@ Get PCMag top stories. Returns the current PCMag top stories, with no parameters
 
 Get PCMag sections. Lists the PCMag product and topic category slugs accepted by 'pcmag-headlines', such as '3d-printers', 'ai', 'antivirus', 'crm-software' and 'drones'. Each entry has a 'slug', a display 'name' and the category hub 'url'.
 
+### `peacock_channels`
+
+List Peacock's linear channel catalogue. Returns Peacock's (peacocktv.com) complete linear channel catalogue: every channel name the service carries, with its logo templates by light, dark and default variant. Each logo URL carries {width} and {height} placeholders the caller fills in. This is a fixed catalogue of 428 channels; no schedule, stream or programme data is read.
+
+### `peacock_collection`
+
+List one page of a Peacock collection. Returns one page of a Peacock (peacocktv.com) catalogue collection: every title the site lists for that slug, in its own order, with each card's title, collection slug (the input for peacock-title), genres, short synopsis, cover artwork, availability, age rating, advertised season and episode counts, and the offer window. Take the slug from peacock-genres, from an A-Z entry such as /movies/a-z, or from a page returned by peacock-page. The page size is one of 24, 30 or 100, the sizes the source accepts; other values are rejected rather than clamped. The source publishes no collection total, so has_next_page reports only that the page was full.
+
+### `peacock_genres`
+
+List one Peacock catalogue section's genres. Returns the complete genre list of one Peacock (peacocktv.com) catalogue section, each with its display title, the collection slug to pass to peacock-collection and its storefront URL. This is the discovery endpoint for the slug parameter, so a caller never has to hard-code the set. The sections are tv (13 genres), movies (14), kids (5), latino (6) and news (2); sports publishes no genre list of its own.
+
+### `peacock_page`
+
+Get one Peacock storefront page. Returns one Peacock (peacocktv.com) storefront page as the CMS stores it: its slug, the CMS variant it is currently pinned to, its title, the ordered rails it is built from (name, layout and the widgets each carries) and the collection slugs those rails reference. Pass a returned collection slug to peacock-collection to read its titles. Slugs are the storefront path without a leading slash, such as sports/nfl, stream/movies, collections/bravo or plans/all-monthly. A slug that does not resolve is a 404.
+
+### `peacock_season`
+
+Get one Peacock season with its episode list. Returns one season of a Peacock (peacocktv.com) series: the season number and title, every season of the series so a caller can walk it without a second request, and the requested season's complete episode list with each episode's number, title, synopsis, runtime, content id, availability, age rating, caption and audio-description flags and thumbnail. Take the slug from peacock-title or peacock-collection. A season number the series does not have is a 404; the source silently falls back to season one, which this endpoint does not reproduce.
+
+### `peacock_title`
+
+Get one Peacock title with its seasons and episodes. Returns one Peacock (peacocktv.com) title: its type (series, movie, episode or live event), title, synopsis, cast, directors, producers, genres, age rating, media type, availability, advertised season and episode counts, offer window, cover artwork, the complete nested season and episode list for a series, and the site's recommendation rail. Take the slug from any peacock-collection card. A series nests every season and every episode in this one document, measured up to 13 seasons and 256 episodes, so the whole series arrives in a single call. A slug that does not resolve is a 404; playout URLs, DRM and entitlement state are never returned.
+
 ### `people_article`
 
 Get PEOPLE article content. Returns a PEOPLE article by canonical 'people.com' 'url', such as 'https://people.com/example-headline-12345678'. The response has title, description, section, authors, lead image, publication and update times, a 'paywalled' flag and body 'paragraphs'. 'authors' is empty for pieces with no byline.
@@ -11856,9 +13540,37 @@ List PetSmart's catalog filters and their values. Returns every filter PetSmart'
 
 Get PetSmart search suggestions. Returns PetSmart's own search suggestions for partial text, each with its relative popularity and how many products it matches exactly. Useful for completing a search phrase before calling /petsmart/search. Pass country=ca for the Canadian catalog.
 
+### `pgatour_cup_options`
+
+Discover PGA Tour cup year and event selectors. Returns the selected cup's native year labels, year-scoped tournament IDs, official/projected availability and event-query modes. Tournament IDs are short source strings and differ from full statistics-table tournament IDs.
+
+### `pgatour_cup_standings`
+
+Read PGA Tour cup standings. Returns source official and projected player arrays with native values, season labels, columns and separator rows. Pair query_type with a short tournament_id from this cup and year's options. Empty projected arrays are preserved. No local ranking, search, sort or projected filter is added.
+
+### `pgatour_cups`
+
+Discover PGA Tour cup standings. Returns the main tour's published cup names, native IDs and current seasons. Cup IDs preserve leading zeroes and are separate from individual-stat IDs.
+
 ### `pgatour_leaderboard`
 
 Get the website-default golf leaderboard. Returns the selected public golf resource with its native identity, tour and resolved season context. Player IDs retain significant leading zeroes.
+
+### `pgatour_player`
+
+Read one PGA TOUR player profile. Returns the player profile page's three player-scoped native queries unchanged: playerProfileOverview (summary tabs and identity, overview stat widgets, recent stories, current-tournament probabilities, latest news and video items, and navigation), playerProfileSummaryData (header identity, tabs and career highlights) and playerProfileTournamentStatus (the current-event status, or null when the player is not in a live event). player_id is a numeric ID from /pgatour/players. An unknown ID returns 404; the source answers it with an empty placeholder profile.
+
+### `pgatour_player_career`
+
+Read one PGA TOUR player's career summary. Returns the native career tab unchanged: one entry per tour the player has played, each with Achievements widgets and the tour wins, international wins, playoff record and national teams sections. No query parameters are accepted.
+
+### `pgatour_player_results`
+
+Read one PGA TOUR player's results. Returns the native results tab for one result view unchanged: view pills, the view's own resultPills selectors with the selected option, summary widgets, standings widgets and the results table rows (each tournament row carries the full tournamentId and scorecardEnabled used by /pgatour/scorecard). type selects season (default), tournament, course, majors or career. Each view accepts only the selectors it publishes: season takes tour and season, tournament takes tour and tournament_id, course takes tour and course_id, career takes tour, majors takes none. Call a view without selectors to discover its choices; a supplied selector that does not come back selected returns 400 because the source silently falls back.
+
+### `pgatour_player_stats`
+
+Read one PGA TOUR player's season statistics. Returns the native stats tab unchanged: statOptions and playerCompareOptions selectors, the strokes-gained comparisonData, statPills categories, statsOverview and the full stats rows with value, rank, field average and supporting values. tour and season select a published context and must come back selected in statOptions; the source otherwise falls back to the current season silently, so a mismatch returns 400. Call without selectors to discover the tour and season choices.
 
 ### `pgatour_players`
 
@@ -11871,6 +13583,18 @@ Get the website-default golf schedule. Returns the selected public golf resource
 ### `pgatour_schedule_seasons`
 
 Discover PGA tour-specific schedule seasons. Returns every native season value and display label for the selected tour. Labels such as2022–2023 are not replaced by guessed calendar years. Use returned values with the schedule season selector; omission there preserves its own source default.
+
+### `pgatour_scorecard`
+
+Read one PGA TOUR player's tournament scorecard. Returns the decoded native ScorecardV3 for one tournament and player unchanged: player identity, current round and hole, and roundScores with every hole's par, score, status, yardage and running score per nine. tournament_id is the full ID from a /pgatour/players/{player_id}/results row. An unknown tournament or a player with no scorecard there returns 404.
+
+### `pgatour_scorecard_stats`
+
+Read one PGA TOUR player's scorecard statistics. Returns the decoded native scorecard statistics for one tournament and player unchanged: an All entry and one entry per round with round status and performance, scoring and strokesGained rows carrying label, tournament total, rank, year-to-date value and statId. The pair is checked through the scorecard first because the source answers an unknown player here with a placeholder; an unknown pair returns 404.
+
+### `pgatour_shot_details`
+
+Read one PGA TOUR player's shot details for a round. Returns the decoded native shot details for one tournament, player and round unchanged: display type, the group's player IDs and every hole with par, yardage, score, status, rank, tee, green and pin coordinates and hole images, plus every stroke with play-by-play text, distance, distance remaining, stroke type and from/to locations. round must be a roundNumber from the scorecard's roundScores for the same pair; it is checked first because the source answers an unknown round or tournament with an empty NONE placeholder. An unknown pair returns 404.
 
 ### `pgatour_stat_detail`
 
@@ -11886,7 +13610,7 @@ Get the golf statistics overview. Returns the selected public golf resource with
 
 ### `pgatour_tournament_broadcast`
 
-Get PGA tournament broadcast coverage. Returns native regional broadcast schedules, network metadata and the actual source country code. There is no country selector or worldwide-coverage promise. Direct media stream URLs are omitted; no stream is fetched. Use year, slug and full main-tour ID from tournament-link discovery.
+Get PGA tournament broadcast coverage. Returns native regional broadcast schedules, network metadata and the actual source country code. There is no country selector or worldwide-coverage promise. Native stream and simulcast URL fields are returned as published; no stream is fetched. Use year, slug and full main-tour ID from tournament-link discovery.
 
 ### `pgatour_tournament_course_stats`
 
@@ -11902,7 +13626,7 @@ Discover PGA tournament URL contexts. Returns year, slug and ID from actual main
 
 ### `pgatour_tournament_overview`
 
-Get PGA Tour tournament overview. Returns native tournament facts, courses and individual champion history. Ticket purchase links and account preference fields are omitted. Supply canonical year, slug and full tournament ID from tournament-link discovery. Other tours and team-event variants are not qualified by this local contract.
+Get PGA Tour tournament overview. Returns native tournament facts, courses and individual champion history. Source ticket links and favorite flags are returned as published. Supply canonical year, slug and full tournament ID from tournament-link discovery. Other tours and team-event variants are not qualified by this local contract.
 
 ### `pgatour_tournament_past_results`
 
@@ -11991,6 +13715,30 @@ Get Phys.org top stories. Returns current stories from Phys.org's public all-sto
 ### `physorg_sections`
 
 List Phys.org RSS sections. Lists the seven topic feeds in Phys.org's Topics menu and its two additional public Breaking and Editorials feeds. Every returned slug is accepted by physorg-headlines. Search and tag feeds are not included.
+
+### `pinedrama_browse`
+
+List one page of PineDrama's whole catalogue. Returns one page of PineDrama's (TikTok's short-drama app) catalogue in the order the app's own discover tab uses: 30 titles per page by default with the upstream cursor and its own has_more flag, consecutive pages do not overlap and the same cursor returns the same page. This is the surface to walk the catalogue: unlike pinedrama-home it honours the page size and keeps paginating. Each row is the same card shape pinedrama-home returns, so any collection id can be passed to pinedrama-drama. The upstream also returns its filter taxonomy in this response; read it from pinedrama-filters rather than here. There is no anonymous genre filter: the genre ids the taxonomy lists do not narrow this endpoint's results.
+
+### `pinedrama_drama`
+
+Get one PineDrama title's episode list. Returns one PineDrama (TikTok's short-drama app) title's complete episode list from the app's own episode panel: every episode's video id, episode number and sequence index, and the upstream paywall flags (is_paid, has_purchased, is_limited_free, is_intro), plus the title's creator id and the short_cut_num the app uses as its default entry point. Take the collection id from pinedrama-home, pinedrama-browse or pinedrama-recent. The episode count matched the card's own episode count for 29 of 30 titles sampled. Video ids are identifiers only: PineDrama's playable-media surfaces refuse anonymous callers, so no play URL is returned.
+
+### `pinedrama_filters`
+
+List PineDrama's filter taxonomy. Returns PineDrama's (TikTok's short-drama app) own filter taxonomy as the discover tab renders it: four filter rows (genre, characters, stories, releases) with each row's "all" option and every selectable value, carrying the upstream category id, display name, stable English key and the upstream's own filter_type discriminator. The release row carries the two recent-days windows. Read this to know which labels the catalogue uses and to get the values pinedrama-recent accepts; note that only the recent-days values actually narrow results anonymously — every genre, character and story id returns zero collections for anonymous callers, and sending a category id without its filter type is silently ignored upstream. Every value's filters flag records that measurement.
+
+### `pinedrama_home`
+
+Get PineDrama's centre shelf. Returns one page of PineDrama's (TikTok's short-drama app) centre-screen browse shelf: up to 12 titles with collection id, title, cover, label line and structured theme tags, episode count, the upstream view metric and the hot/new badges, plus the screen's own banner config. Take any collection id and pass it to pinedrama-drama. Only scene 1 (ALL) and 5 (MAIN) are served to anonymous callers; the other six enum values answer an empty refusal envelope, so passing them is rejected locally instead. The shelf returns at most 12 items whatever count is asked for, and its pagination stops returning items after the fourth page while has_more keeps reporting true, so use pinedrama-browse to walk the catalogue. Scene ids and their availability are listed by pinedrama-scenes.
+
+### `pinedrama_recent`
+
+List one page of PineDrama's newest titles. Returns one page of PineDrama's (TikTok's short-drama app) catalogue narrowed to the upstream's own release window: the app's In 7 Days or In 30 Days filter, sent as its real filter_type 3 plus recent_days. This is the only filter that actually narrows results for an anonymous caller — every genre, character and story id the taxonomy publishes returns zero collections anonymously, and a category id sent without its filter type is silently ignored. The two windows return different pages: In 7 Days is ordered by the newest titles first. Rows are the same card shape pinedrama-home and pinedrama-browse return, so any collection id can be passed to pinedrama-drama.
+
+### `pinedrama_scenes`
+
+List PineDrama's complete scene enum with availability. Returns every scene id the PineDrama (TikTok's short-drama app) centre screen defines — the complete eight-value enum, including the six this platform cannot read anonymously — with each value's own enum name and whether it returned data anonymously. This is the discovery endpoint for pinedrama-home's scene parameter, so a caller never has to guess which values work or infer an unexplained empty response. Only scene 1 (ALL) and 5 (MAIN) are served, and they return the same titles.
 
 ### `pinterest_board`
 
@@ -12107,6 +13855,94 @@ Search the PlayStation Store. Returns a page of PlayStation Store search results
 ### `playstation_suggest`
 
 Get PlayStation Store search suggestions for a term. Returns typeahead-style PlayStation Store search suggestions for a partial or full term: id, name, classification, platforms, publisher, release date, price, a representative image, and a direct store URL per match. Matching is upstream-ordered and loose (it may include titles that only loosely relate to the term), not a ranked exact-substring search. limit caps how many suggestions are returned (max 20; the upstream API does not honor a higher value). cc selects the store region (and price currency); l accepts a language code or locale such as en or en-US, with the locale's primary language used for text.
+
+### `pokedata_card_sales`
+
+Get a PokeData card's sold history. Returns one page of a card's sold history: daily eBay sold averages per labeled price source (raw, PSA, CGC, BGS grades), matched sold listings (titles and dates; PokeData withholds most individual prices from anonymous readers) and TCGplayer sale points. Later pages return empty lists when history is exhausted.
+
+### `pokedata_card_stats`
+
+Get PokeData card price statistics. Returns labeled per-source price statistics (average, median, min, max, standard deviation, transaction count) for up to 50 card IDs: raw, TCGPlayer, CardMkt (EUR), eBay and every PSA/CGC/BGS grade with data.
+
+### `pokedata_marketplace_listing`
+
+Get a PokeData marketplace listing. Returns one marketplace listing by its UUID (from /pokedata/marketplace/search): ask and shipping price, status, grade, certification, images, the listed card or product and the seller's public handle and rating.
+
+### `pokedata_marketplace_search`
+
+Search PokeData marketplace listings. Searches PokeData's peer-to-peer marketplace for listed cards and sealed products and returns ask price, shipping, grade or condition, certification and the listed asset. A query with no matches returns an empty list.
+
+### `pokedata_portfolio`
+
+Get a public PokeData portfolio's holdings. Returns one public PokeData portfolio by its id (from pokedata-portfolios or a pokedata.io/u/<handle>/p/<portfolio_id> address): name, description, total market value, and every card holding (card id, name, number, set, language, grade, quantity, image, market value) and sealed-product holding (product id, name, type, set, release date, quantity, image, market value). Logged purchase prices are included only when the owner has not hidden them. Private portfolios are reported as not found.
+
+### `pokedata_portfolio_value`
+
+Get a public PokeData portfolio's daily value history. Returns the daily market value chart of one public PokeData portfolio, from the day it was started to today, as the portfolio's public page draws it: one dated USD value per day, oldest first. Take the portfolio id from pokedata-portfolios. Private portfolios are reported as not found.
+
+### `pokedata_portfolios`
+
+List or search PokeData's public portfolio showcase. Lists the collection portfolios PokeData users made public in the site's showcase, or searches them by name, description or handle, sorted by featured (default), value or views and paged. Each row has the portfolio id (for pokedata-portfolio and pokedata-portfolio-value), the owner's public handle, name, description, card and product counts, market value, view, favorite and like counts and cover images. Purchase prices (cost basis, profit and loss) appear only when the owner has not hidden them. No private portfolio, email or internal user id is returned.
+
+### `pokedata_product_sales`
+
+Get a PokeData sealed product's sold history. Returns a sealed product's matched eBay sold listings and dated TCGplayer sale prices. PokeData returns the whole history in one response.
+
+### `pokedata_product_stats`
+
+Get PokeData sealed-product price statistics. Returns labeled per-source price statistics for up to 50 sealed-product IDs (eBay, TCGPlayer, CardMkt and eBay sold averages where available).
+
+### `pokedata_products`
+
+List PokeData sealed products. Returns sealed products with market values for one TCG or all TCGs. tcg is applied by PokeData; language, type and year mirror the site's products-page filters. Discover current values with /pokedata/products/facets.
+
+### `pokedata_products_facets`
+
+Discover PokeData sealed-product filter values. Returns the live value space with counts for every sealed-product filter (tcg, type, language, year and series) for one TCG or all TCGs, without product rows.
+
+### `pokedata_search`
+
+Search PokeData cards or sealed products by keyword. Keyword search over PokeData's card or sealed-product index (the site's own search), with tcg, language, set, secret-rare, product type and year filters, name or release-date sorting, paging and live facet counts. An empty q browses the whole index with the filters. total is capped by the index at 10,000.
+
+### `pokedata_set`
+
+Get a PokeData set. Returns one set by its PokeData set ID and the price sources (raw, graded and marketplace) that have price data for it.
+
+### `pokedata_set_cards`
+
+List a PokeData set's cards with prices. Returns every card in one set with its number, rarity flags, TCGplayer ID and labeled per-source average prices (raw, TCGPlayer, CardMkt, eBay and graded where available).
+
+### `pokedata_set_products`
+
+List a PokeData set's sealed products. Returns the sealed products (booster boxes, packs, ETBs, tins and more) tied to one set, with current market values.
+
+### `pokedata_sets`
+
+List PokeData sets for a trading-card game. Returns one TCG's sets (newest first, as PokeData orders them) with their codes, series, language and release dates, plus the complete language and series facets for that TCG. Only Pokemon has JAPANESE and CHINESE sets.
+
+### `pokedata_sources`
+
+List PokeData price-source codes. Returns every numeric price-source code PokeData uses in statistics (Raw, PSA 1-10, TCGPlayer, CardMkt, eBay, CGC 1-10, BGS 1-10) with its label, grader, grade and currency. Stats and sales endpoints already label each row; use this to interpret or filter them.
+
+### `pokedata_tcgs`
+
+List PokeData trading-card games. Returns every trading-card game PokeData catalogs, the set languages each one has, and whether it has sealed products. Use a name as the tcg value for the sets and products endpoints.
+
+### `poketrace_card`
+
+Get a PokeTrace card's prices and price history. Returns one card or sealed product's full PokeTrace price detail: per-source and per-condition price blocks (average, low, high, sale count, trend, confidence, volatility, 7-day change), the top graded and ungraded prices, available grades and conditions, about a year of price history per source and condition, and the linked listing's prices and history in the other market (US or EU).
+
+### `poketrace_catalog`
+
+Search the PokeTrace Pokemon card price catalog. Searches and filters PokeTrace's Pokemon card and sealed-product catalog and returns each item's headline price, per-source prices (eBay, TCGplayer, Cardmarket) with trends, graded availability, sale counts and the linked listing in the other market. Follow pagination.next_cursor while has_more is true.
+
+### `poketrace_filters`
+
+List PokeTrace catalog filter values. Returns every accepted value for the PokeTrace catalog filters: product types, product families, games (languages), variants, trends, confidence levels, markets, graded, sort orders and the known condition/grade tiers with the accepted tier pattern. Set slugs come from /poketrace/sets.
+
+### `poketrace_sets`
+
+List PokeTrace set slugs. Returns every set slug, name and item count for the selected scope, the complete value space for the catalog set filter. Narrow it by game, market, product type or family, graded or variant.
 
 ### `politico_article`
 
@@ -12474,7 +14310,7 @@ Retrieve Product Hunt product launches. Lists the launch posts of a Product Hunt
 
 ### `producthunt_leaderboard`
 
-Retrieve Product Hunt leaderboard. Returns the Product Hunt leaderboard for a 'scope' of 'daily' (default), 'weekly', 'monthly' or 'yearly', positioned with 'date' (YYYY-MM-DD) or 'year', 'month', 'day' and 'week'. Only the first page is served, so a non-empty 'cursor' returns an error. 'featured' and 'order' are accepted but do not change the default view.
+Retrieve Product Hunt leaderboard. Returns the Product Hunt leaderboard for a 'scope' of 'daily' (default), 'weekly', 'monthly' or 'yearly', positioned with 'date' (YYYY-MM-DD) or 'year', 'month', 'day' and 'week'. Every scope pages: pass the 'end_cursor' of one page as 'cursor' to get the next, until 'has_next_page' is false. Set 'featured=false' on a daily request to list every launch of the day instead of the featured ones, and keep the same 'featured' value on every page of one walk. Weekly, monthly and yearly continue their featured view, so 'featured=false' with a 'cursor' on those scopes returns a 400. 'order' is accepted but does not change the default view.
 
 ### `producthunt_makers`
 
@@ -12740,6 +14576,50 @@ Get Rappler top stories. Returns the newest Rappler stories across all sections.
 
 Get Rappler sections. Lists the 175 Rappler categories that have a live feed and are accepted by 'rappler-headlines', such as 'news-updates', 'business', 'nation', 'fact-check' and 'climate-change'. Each entry has a 'slug', a display 'name' and the category 'url'.
 
+### `ratemyprofessors_professor_courses`
+
+List courses associated with a professor. List the course names and rating counts associated with a professor. Use a returned course name as the course filter on the professor ratings route.
+
+### `ratemyprofessors_professor_department_filters`
+
+Discover global RateMyProfessors professor department filters. Read the native department options shown in the global professor search before a keyword or school is chosen. Use a nonempty published option ID to filter professor search.
+
+### `ratemyprofessors_professor_profile`
+
+Get a RateMyProfessors professor profile. Get a professor profile with its school, department, rating totals, rating distribution, difficulty, course references and teacher tag counts. Use professor search to find a Relay ID and the ratings route for individual reviews.
+
+### `ratemyprofessors_professor_ratings`
+
+List RateMyProfessors professor ratings. Read one forward page of professor ratings with the source review text, scores, class, tags and paging metadata. Use the optional exact course name from the professor courses route to scope reviews.
+
+### `ratemyprofessors_professor_search`
+
+Search RateMyProfessors professors. Search professor names or list global professor results when q and selectors are omitted. The unfiltered global listing defaults to fallback=true, first=5 and an empty forward cursor. Explicit fallback and pagination controls are preserved. Returns professor IDs and rating summaries in source edges, plus native result counts, department facets, fallback status and paging cursors.
+
+### `ratemyprofessors_rating_tags`
+
+List RateMyProfessors teacher rating tags. List the current teacher rating tag catalog, including each tag ID, legacy ID, name and active state. Use the catalog to interpret the tags on professor profiles or ratings.
+
+### `ratemyprofessors_related_professors`
+
+List related RateMyProfessors professors. List the professors related to a public RateMyProfessors profile. Returns native professor IDs, names, departments, rating summaries, and page cursors. Use a returned ID to get the corresponding profile.
+
+### `ratemyprofessors_school_departments`
+
+List a RateMyProfessors school’s departments. List the departments attached to a school record with their source IDs and names. Use department IDs with a school ID when filtering professor search.
+
+### `ratemyprofessors_school_profile`
+
+Get a RateMyProfessors school profile. Get a school profile by school ID and return its name, city, state, country, rating count and campus rating category summary. Use the ratings route to read individual reviews.
+
+### `ratemyprofessors_school_ratings`
+
+List RateMyProfessors campus ratings. Read one forward page of campus ratings, including published ratings, comments, the review authorship flag, and the original page cursors. Use the matching school ID and next cursor to continue.
+
+### `ratemyprofessors_school_search`
+
+Search RateMyProfessors schools. Search school names and return a connection with school IDs, cities, states and rating summaries where available. Use the returned Relay IDs for school details, department discovery or campus reviews.
+
 ### `rawstory_article`
 
 Get Raw Story article content. Returns a Raw Story article by canonical 'url' on 'rawstory.com', for example 'https://www.rawstory.com/trump-media-ban-2677933730/': title, description, publication and update times, section, authors, image and body 'paragraphs' (embedded videos excluded). 'section' is omitted for slug-only URLs. Hub, tag and author URLs return an invalid-params error; a missing story returns not-found.
@@ -12836,53 +14716,133 @@ Search Reddit's archived subreddit directory. Searches Arctic Shift's native sub
 
 Get historical Reddit archive time series. Returns Arctic Shift's native time-series values. Supply an absolute creation-time range and a precision; ranges that could exceed 1,000 points are rejected. Counts, score sums, and retrieval-delay sums are archive metrics, not current Reddit totals. Arctic Shift says time-series data may be approximate and take hours or days to update.
 
+### `reddit_comment`
+
+Get a Reddit comment. Returns one comment by id with its author, body, score, permalink and the post context ('post_id', 'post_title', 'subreddit'). The id accepts a 't1_' comment id or a Reddit comment URL. This route reads Reddit's authenticated app surface; a disabled source returns a retryable 503, a malformed id returns 400, an unknown or removed comment returns 404, and upstream blocks or rate limits return 503 with a 'Retry-After' header.
+
+### `reddit_comment_awards`
+
+Get Reddit comment awards. Returns the award types a comment received, with each award's id, name, description, icon and tags plus how many times it was given. A comment without awards returns 200 with an empty 'awards' list. The id accepts a 't1_' comment id or a Reddit comment URL. This route reads Reddit's authenticated app surface; a disabled source returns a retryable 503, a malformed id returns 400, an unknown comment returns 404, and upstream blocks or rate limits return 503 with a 'Retry-After' header.
+
 ### `reddit_comments`
 
-Get Reddit post comments. Returns a Reddit post with its public comments. The default mode is 1 credit. Set 'include_metrics=true' to return the comments with public net score and award count plus post engagement metrics for 3 credits. Large threads may expose only an initial comment subset. Reddit does not expose per-comment upvote ratios or exact upvote/downvote totals anonymously. A post that exists but has no comments yet returns a 200 response with an empty comments list; a post that does not exist returns 404, and a temporary block or upstream failure returns 503 (retryable) rather than 404. If source.type is redlib, public fields and credit weights are preserved.
+Get Reddit post comments. Returns a Reddit post with its public comments, including post engagement metrics and per-comment public score and award count, in one 3-credit request. Large threads may expose only an initial comment subset. Reddit does not expose per-comment upvote ratios or exact upvote/downvote totals anonymously. A post that exists but has no comments yet returns a 200 response with an empty comments list; a post that does not exist returns 404, and a temporary block or upstream failure returns 503 (retryable) rather than 404. If source.type is app, the data was read through Reddit's authenticated app surface and the public fields and credit weight are preserved.
 
 ### `reddit_domain_posts`
 
-List Reddit domain posts. Returns public posts submitted from a linked domain. A '503' with a 'Retry-After' header means Reddit is temporarily throttling the request; wait that many seconds and retry. If source.type is redlib, public fields and credit weights are preserved.
+List Reddit domain posts. Returns public posts submitted from a linked domain. The app source serves this listing when the native feed fails. A '503' with a 'Retry-After' header means Reddit is temporarily throttling the request; wait that many seconds and retry. If source.type is app, the data was read through Reddit's authenticated app surface and the public fields and credit weights are preserved.
 
 ### `reddit_leads`
 
 Find Reddit buying-intent leads. Scans a Reddit search page for people actively asking for a product or service, scores each post 0-10 for buying intent, and returns them ranked highest-first with the signals that fired. Self-promotion, hiring posts, freelancer service adverts, revenue-milestone posts, duplicate reposts, and Title Case article headlines are filtered out before scoring. A deterministic prefilter always runs; when 'classifier' resolves to 'llm' the surviving candidates are additionally refined in one batched model call. A '503' with a 'Retry-After' header means Reddit is temporarily throttling the request; wait that many seconds and retry. The lead-response fields and credit weights are preserved regardless of the underlying Reddit data source.
 
+### `reddit_popular`
+
+List Reddit popular posts. Returns posts from Reddit's public popular feed. The feed exposes 'hot' and 'top'; 'top' accepts a time window. This route reads Reddit's authenticated app surface, so it requires the app source to be enabled; a disabled source returns a retryable 503. Invalid sort/time values or limits return 400; empty feeds return 404; upstream blocks and rate limits return 503 with a 'Retry-After' header.
+
 ### `reddit_post`
 
-Get Reddit post. Returns a public Reddit post. The default mode is 1 credit. Set 'include_metrics=true' to return public net score, upvote ratio, comment count, award count, and estimated upvote/downvote totals for 3 credits. Reddit fuzzes voting data, so estimates are approximate; share, repost/crosspost, and view counts are not exposed anonymously. If source.type is redlib, public fields and credit weights are preserved.
+Get Reddit post. Returns a public Reddit post with public engagement metrics (net score, upvote ratio, comment count, award count, and approximate upvote/downvote totals) in one 3-credit request. Reddit fuzzes voting data, so the vote totals are estimates; share, repost/crosspost and view counts are not exposed anonymously. If source.type is app, the data was read through Reddit's authenticated app surface and the public fields and credit weight are preserved.
+
+### `reddit_post_awards`
+
+Get Reddit post awards. Returns the award types a post received, with each award's id, name, description, icon and tags plus how many times it was given. An unawarded post returns 200 with an empty 'awards' list. This route reads Reddit's authenticated app surface; a disabled source returns a retryable 503, an invalid post id returns 400, an unknown post returns 404, and upstream blocks or rate limits return 503 with a 'Retry-After' header.
+
+### `reddit_posts_by_ids`
+
+Get Reddit posts by ids. Looks up 1 to 100 comma-separated Reddit post ids in one app-surface request and returns the resolved posts in input order, with ids that did not resolve listed in 'missing_ids'. This route reads Reddit's authenticated app surface, so it requires the app source to be enabled; a disabled source returns a retryable 503. A missing, malformed, duplicate-only or oversized id list returns 400; when none of the ids resolve the response is 404.
 
 ### `reddit_search`
 
-Search Reddit posts. Searches public Reddit content and returns public post entries. A '503' with a 'Retry-After' header means Reddit is temporarily throttling the request; wait that many seconds and retry. If source.type is redlib, public fields and credit weights are preserved.
+Search Reddit posts. Searches public Reddit content and returns public post entries. The app source (source.type=app) is the default because anonymous Reddit search is blocked; 'sort', 'time', and 'subreddit' map to the app's own search filters. A '503' with a 'Retry-After' header means Reddit is temporarily throttling the request; wait that many seconds and retry. If source.type is app, the data was read through Reddit's authenticated app surface and the public fields and credit weights are preserved.
+
+### `reddit_search_comments`
+
+Search Reddit comments. Searches comments across public Reddit and returns them with the post id, post title and subreddit each comment belongs to. Comment scores are included. This route reads Reddit's authenticated app surface, so it requires the app source to be enabled; a disabled source returns a retryable 503. Invalid sort/time values or limits return 400; empty result sets return 404; upstream blocks and rate limits return 503 with a 'Retry-After' header.
+
+### `reddit_search_people`
+
+Search Reddit people. Searches public Reddit accounts by username or profile keyword and returns matching users with karma, avatar, follower settings and profile URL. This route reads Reddit's authenticated app surface, so it requires the app source to be enabled; a disabled source returns a retryable 503. An invalid sort or limit returns 400; no matches return 404; upstream blocks and rate limits return 503 with a 'Retry-After' header. 'after' is the app's opaque page cursor.
 
 ### `reddit_subreddit_about`
 
-Get Reddit subreddit metadata. Returns public metadata and sample posts for a subreddit. Subscriber counts, icons, and banners are omitted because they are not available on anonymous Reddit pages. A '503' with a 'Retry-After' header means Reddit is temporarily throttling the request; wait that many seconds and retry. If source.type is redlib, public fields and credit weights are preserved.
+Get Reddit subreddit metadata. Returns public metadata and sample posts for a subreddit. Community counts, description, type, icon, banner, and creation time are populated when the app source (source.type=app) serves the request and are omitted when the anonymous native or Redlib source has no such fields. A '503' with a 'Retry-After' header means Reddit is temporarily throttling the request; wait that many seconds and retry. If source.type is app, the data was read through Reddit's authenticated app surface and the public fields and credit weights are preserved.
 
 ### `reddit_subreddit_comments`
 
-List Reddit subreddit comments. Returns flat public comment entries from a subreddit latest-comments feed. A '503' with a 'Retry-After' header means Reddit is temporarily throttling the request; wait that many seconds and retry. If source.type is redlib, public fields and credit weights are preserved.
+List Reddit subreddit comments. Returns flat public comment entries from a subreddit latest-comments feed. When the native and Redlib sources are unavailable, the app source scans the community's five most recent listings, reads each post's newest comments and merges them newest-first with post context; unavailable posts are skipped and the aggregation serves the first page only. A '503' with a 'Retry-After' header means Reddit is temporarily throttling the request; wait that many seconds and retry. If source.type is redlib, public fields and credit weights are preserved.
+
+### `reddit_subreddit_flairs`
+
+List Reddit community post flairs. Returns a community's public post flair templates (tags) with their ids, text, type, layout colors and moderation flags. 'type' is 'text' or 'richtext'; 'allowable_content' is 'ALL', 'TEXT' or 'LINK'; 'text_color' is 'DARK' or 'LIGHT'. This route reads Reddit's authenticated app surface; a disabled source returns a retryable 503, an invalid subreddit returns 400, an unknown community or one without public flairs returns 404, and upstream blocks or rate limits return 503 with a 'Retry-After' header.
+
+### `reddit_subreddit_highlights`
+
+List Reddit community highlights. Lists the posts a community currently highlights, each with its optional label, expiry and normalized post fields. This route reads Reddit's authenticated app surface; a disabled source returns a retryable 503, an invalid subreddit returns 400, an unknown community or one without highlights returns 404, and upstream blocks or rate limits return 503 with a 'Retry-After' header.
+
+### `reddit_subreddit_leaderboard_categories`
+
+List Reddit community leaderboard categories. Lists the community leaderboard categories Reddit exposes for a subreddit, with each category's id, name, description, active flag, cadence labels and selectable periods. Reddit serves the category vocabulary publicly but returns a null ranking for anonymous callers, so ranking rows are not exposed by this API. This route reads Reddit's authenticated app surface; a disabled source returns a retryable 503, an invalid subreddit returns 400, an unknown community returns 404, and upstream blocks or rate limits return 503 with a 'Retry-After' header.
 
 ### `reddit_subreddit_posts`
 
-List Reddit subreddit posts. Returns public posts from a subreddit. A '503' with a 'Retry-After' header means Reddit is temporarily throttling the request; wait that many seconds and retry. If source.type is redlib, public fields and credit weights are preserved.
+List Reddit subreddit posts. Returns public posts from a subreddit. 'sort=hot', 'sort=top' and 'sort=controversial' are served by the authenticated app listing when the native feed fails, while 'sort=new' and 'sort=rising' are served by the app feed surface (its page size is upstream-controlled, so 'limit' is an upper bound and posts carry the fields that feed exposes). A '503' with a 'Retry-After' header means Reddit is temporarily throttling the request; wait that many seconds and retry. If source.type is app, the data was read through Reddit's authenticated app surface and the public fields and credit weights are preserved.
+
+### `reddit_subreddit_rules`
+
+Get Reddit community rules. Returns a community's public posting rules plus the Reddit-wide site rules shown with them. This route reads Reddit's authenticated app surface; a disabled source returns a retryable 503, an invalid subreddit returns 400, an unknown community returns 404, and upstream blocks or rate limits return 503 with a 'Retry-After' header.
+
+### `reddit_subreddit_user_flairs`
+
+List Reddit community user flairs. Returns a community's public user-flair templates (account tags): id, text, layout colors and moderation flags. 'type' is 'text' or 'richtext'; 'allowable_content' is 'ALL', 'TEXT' or 'LINK'; 'text_color' is 'DARK' or 'LIGHT'. A community that offers no public user flairs returns 200 with an empty 'flairs' list. This route reads Reddit's authenticated app surface; a disabled source returns a retryable 503, an invalid subreddit returns 400, an unknown community returns 404, and upstream blocks or rate limits return 503 with a 'Retry-After' header.
+
+### `reddit_subreddit_wiki`
+
+Get Reddit community wiki. Returns a community wiki's page tree plus the requested page content, defaulting to the 'index' page. Page paths use letters, digits, underscore, hyphen and slash (for example 'config/description'). This route reads Reddit's authenticated app surface; a disabled source returns a retryable 503, an invalid subreddit or page path returns 400, an unknown community or missing wiki returns 404, and upstream blocks or rate limits return 503 with a 'Retry-After' header.
+
+### `reddit_subreddits_discover`
+
+List Reddit community discovery feeds. Lists Reddit's public community directory feeds and returns their subreddits with subscriber counts, descriptions, types, icons and creation dates. 'feed' accepts the upstream's own variants 'popular', 'new' and 'default' and defaults to 'popular'. This route reads Reddit's authenticated app surface; a disabled source returns a retryable 503, an invalid feed or limit returns 400, an empty feed returns 404, and upstream blocks or rate limits return 503 with a 'Retry-After' header.
 
 ### `reddit_subreddits_posts`
 
-List Reddit multi-subreddit posts. Returns public posts from a combined multi-subreddit feed. A '503' with a 'Retry-After' header means Reddit is temporarily throttling the request; wait that many seconds and retry. If source.type is redlib, public fields and credit weights are preserved.
+List Reddit multi-subreddit posts. Returns public posts from a combined multi-subreddit feed. When the native and Redlib sources are unavailable, the app source aggregates one bounded listing per community (at most ten), deduplicates posts and merges them by score for 'hot'/'top' or creation time for 'new'/'rising'; unreadable communities appear in 'warnings' and the aggregation serves the first merged page only. A '503' with a 'Retry-After' header means Reddit is temporarily throttling the request; wait that many seconds and retry. If source.type is redlib, public fields and credit weights are preserved.
+
+### `reddit_subreddits_search`
+
+Search Reddit communities. Searches Reddit's public community directory and returns matching subreddits with subscriber counts and descriptions. This route reads Reddit's authenticated app surface, so it requires the app source to be enabled; a disabled source returns a retryable 503. A missing query or invalid limit returns 400; no matches return 404; upstream blocks and rate limits return 503 with a 'Retry-After' header.
+
+### `reddit_subreddits_suggest`
+
+Suggest Reddit communities. Returns community typeahead suggestions for a prefix or name, with display name, subscriber count, icon and NSFW flag. This route reads Reddit's authenticated app surface; a disabled source returns a retryable 503, a missing query returns 400, no matches return 404, and upstream blocks or rate limits return 503 with a 'Retry-After' header.
+
+### `reddit_topics`
+
+List Reddit taxonomy topics. Lists the taxonomy topics Reddit's discovery surfaces use, with each topic's id, name, title, type and parent node ids. Use the ids as navigation context, or pass a topic's name to the search endpoints. This route reads Reddit's authenticated app surface; a disabled source returns a retryable 503, invalid limits return 400, an empty taxonomy returns 404, and upstream blocks or rate limits return 503 with a 'Retry-After' header. 'after' is the app's opaque page cursor.
+
+### `reddit_topics_broad`
+
+List Reddit broad topics. Lists Reddit's broad onboarding topics with their id, image and preselection flag. This route reads Reddit's authenticated app surface; a disabled source returns a retryable 503, an empty taxonomy returns 404, and upstream blocks or rate limits return 503 with a 'Retry-After' header.
+
+### `reddit_topics_search`
+
+Search Reddit topics. Searches Reddit's taxonomy topics and returns matching topics with id, name, title, type and parent node ids. This route reads Reddit's authenticated app surface; a disabled source returns a retryable 503, a missing query returns 400, no matches return 404, and upstream blocks or rate limits return 503 with a 'Retry-After' header.
 
 ### `reddit_trends`
 
-List Reddit trends. Returns public posts from broad Reddit hot, new, rising, or top feeds. For subreddit-specific trends, use '/reddit/subreddit/{subreddit}/posts' with 'sort=hot', 'sort=new', 'sort=rising', or 'sort=top'. A '503' with a 'Retry-After' header means Reddit is temporarily throttling the request; wait that many seconds and retry. If source.type is redlib, public fields and credit weights are preserved.
+List Reddit trends. Returns public posts from broad Reddit hot, new, rising, or top feeds. For subreddit-specific trends, use '/reddit/subreddit/{subreddit}/posts' with 'sort=hot', 'sort=new', 'sort=rising', or 'sort=top'. A '503' with a 'Retry-After' header means Reddit is temporarily throttling the request; wait that many seconds and retry. If source.type is app, the data was read through Reddit's authenticated app surface and the public fields and credit weights are preserved; when source.type is redlib, public fields and credit weights are also preserved.
 
 ### `reddit_user_comments`
 
-List Reddit user comments. Returns flat public comment entries from a public Reddit user's comments feed. A '503' with a 'Retry-After' header means Reddit is temporarily throttling the request; wait that many seconds and retry. If source.type is redlib, public fields and credit weights are preserved.
+List Reddit user comments. Returns flat public comment entries from a public Reddit user's comments feed. The app source serves this listing when the native feed fails and populates comment scores. A '503' with a 'Retry-After' header means Reddit is temporarily throttling the request; wait that many seconds and retry. If source.type is app, the data was read through Reddit's authenticated app surface and the public fields and credit weights are preserved.
 
 ### `reddit_user_posts`
 
-List Reddit user posts. Returns public posts from a public Reddit user's submitted feed. A '503' with a 'Retry-After' header means Reddit is temporarily throttling the request; wait that many seconds and retry. If source.type is redlib, public fields and credit weights are preserved.
+List Reddit user posts. Returns public posts from a public Reddit user's submitted feed. The app source serves this listing when the native feed fails. A '503' with a 'Retry-After' header means Reddit is temporarily throttling the request; wait that many seconds and retry. If source.type is app, the data was read through Reddit's authenticated app surface and the public fields and credit weights are preserved.
+
+### `reddit_user_profile`
+
+Get a Reddit user profile. Returns the public profile of a Reddit user: username, karma, post and comment counts, trophy count, avatar, banner, description and account flags. This route reads Reddit's authenticated app surface, so it requires the app source to be enabled; a disabled source returns a retryable 503. An invalid username returns 400, an unknown or deleted user returns 404, and upstream blocks and rate limits return 503 with a 'Retry-After' header.
 
 ### `redfin_estimate`
 
@@ -13540,6 +15500,94 @@ Get ScreenRant top stories. Returns ScreenRant's main feed of latest stories, ab
 
 Get ScreenRant RSS sections. Lists the 34 ScreenRant sections that 'screenrant-headlines' accepts, spanning movies, TV, reality TV, comics, gaming, anime, books, interviews and videos. Each entry has a 'slug', a display 'name' and the section's feed 'url'.
 
+### `scryfall_advanced_filters`
+
+Discover Scryfall Advanced Search controls. Read Scryfall's current public Advanced Search form controls and their native values, labels, groups, and symbol suggestions. Includes card and printing filters, sets, formats, comparison operators, and display options.
+
+### `scryfall_autocomplete`
+
+Suggest Scryfall card names. Get candidate card names for a partial query. Use this to resolve a spelling before exact name lookup. Set include_extras to include names of extra cards such as tokens. An empty suggestion array is a valid response.
+
+### `scryfall_bulk`
+
+Get Scryfall bulk metadata or a file URL. Get download metadata for a Scryfall bulk file by dataset type or UUID. Use format=file for the official JSONL gzip URL. Use art_tags for illustration tags and oracle_tags for rules and gameplay tags.
+
+### `scryfall_bulk_index`
+
+List Scryfall bulk file metadata. List Scryfall bulk datasets with their types, freshness, sizes, content types, and download URLs. Discover card files, rulings, Oracle tags, and art tags here. This call returns metadata for the published files.
+
+### `scryfall_card`
+
+Get a Scryfall card printing by identifier. Get one printing by Scryfall UUID, set and collector number, or Multiverse, MTGO, Arena, TCGplayer, or Cardmarket ID. For collector lookup, send set and collector_number and optionally lang. For other kinds, send id. Image output returns the official URL for the selected face and version.
+
+### `scryfall_catalog`
+
+Get a Scryfall terms catalog. List the current values for a named Magic catalog, such as card names, supertypes, creature types, keyword abilities, land types, or watermarks. Use the returned vocabulary to build card searches and validate user inputs.
+
+### `scryfall_collection`
+
+Resolve a collection of Scryfall card identifiers. Resolve up to 75 card identifiers in one read. Each item uses one of eight accepted identifier shapes. The response keeps matching cards in source order and includes unresolved entries in not_found. Use this when you already have card IDs, names, or collector numbers.
+
+### `scryfall_filters`
+
+List Scryfall parameter values. Get the fixed Scryfall route options, including search modes, identifier namespaces, languages, card views, manifest orders, catalogs, bulk files, and tag types.
+
+### `scryfall_manifest`
+
+Get a Scryfall card manifest page. List a page of compact printing records with IDs, set codes, collector numbers, languages, and data and image update timestamps. Choose a printing language and sort by release or image update date. Follow the source paging fields for additional pages.
+
+### `scryfall_migration`
+
+Get a Scryfall ID migration. Get an individual migration by its migration UUID from the migrations list. Read the strategy, old identifier, date, and any replacement identifier to update references to the affected card.
+
+### `scryfall_migrations`
+
+List Scryfall ID migrations. List one page of Scryfall migration records so stored card identifiers can be reconciled after an ID is replaced or removed. Records include the migration ID, strategy, date, old card ID, and any replacement key provided by Scryfall.
+
+### `scryfall_named`
+
+Find a Scryfall card by name. Find one card by exact or fuzzy name. Supply exactly one of exact and fuzzy and optionally a set code to select a printing. Choose JSON for card details, plain text for readable rules text, or image for the selected printing image URL.
+
+### `scryfall_parse_mana`
+
+Parse a Magic mana cost. Parse a mana cost such as RUx into canonical symbols. Get the normalized cost, mana value, colors, and color classification. Use symbology to look up the meanings and artwork of individual symbols.
+
+### `scryfall_printing_tag`
+
+Get Scryfall Printing tag metadata. Read the public Tagger page for a known Printing tag slug. Returns the canonical page, title, description, and the source's card-name preview.
+
+### `scryfall_random`
+
+Get a random Scryfall card. Get one random printing, optionally limited by a Scryfall search expression. Use q for a color, set, type, tag, or any other native search expression. Choose JSON, plain text, or the official image URL.
+
+### `scryfall_rulings`
+
+Get official rulings for a Scryfall card. Get a card ruling list using a Scryfall UUID, collector number plus set, or Multiverse, MTGO, or Arena ID. Each ruling carries its publication date, source, and comment. An empty list means the card has no rulings.
+
+### `scryfall_search`
+
+Search Scryfall cards. Find Magic cards using Scryfall syntax for names, rules text, set types, rarities, legality, prices, languages, art tags, or Oracle tags. Combine q with uniqueness, sorting, inclusion switches, and page. JSON returns cards and paging fields. CSV returns text for the selected page.
+
+### `scryfall_set`
+
+Get a Scryfall set. Find a single Magic set by its set code, Scryfall UUID, or TCGplayer group ID. Returns set type, release date, card counts, icon and links when supplied. Use the sets index to discover set codes.
+
+### `scryfall_sets`
+
+List Scryfall sets. Get the Magic set index with set codes, release dates, set types, card counts, icons, and parent set codes where available. Use set_type as the native set taxonomy and use codes in card search or set lookup.
+
+### `scryfall_symbology`
+
+List Scryfall mana and game symbols. List recognized Magic symbols with their text, descriptions, mana values, and official artwork URLs. Use this to discover the symbols accepted in a mana cost or represented in card text.
+
+### `scryfall_tagger_filters`
+
+Discover public Scryfall Tagger kinds and relationship filters. Read the public Tagger configuration for artwork, card, and printing tag kinds, every relationship classifier, and the grouped relationship filters including hidden options. This endpoint discovers the taxonomy; tag records and assignment data are returned by scryfall-tags only for its public art and Oracle exports.
+
+### `scryfall_tags`
+
+List Scryfall art and Oracle tags. Page through one official tag export or look up a tag by UUID, exact slug, or exact published alias. Preserves native tag hierarchy, aliases, taggings, and annotations.
+
 ### `seatgeek_categories`
 
 List SeatGeek's event categories. Returns SeatGeek's full event-category tree (e.g. Sports > Baseball > MLB, Concerts, Theater), root and leaf nodes together. Each category's id is the value seatgeek-events-by-category's taxonomy_id parameter accepts.
@@ -13680,6 +15728,46 @@ Sephora store locator. Returns Sephora physical store locations near a coordinat
 
 Sephora search suggestions. Returns Sephora's own search-box type-ahead suggestions for a partial keyword: keyword-completion terms, matching products, and trending/related categories. Sephora's own upstream never returns a genuine zero-result state for a nonempty query -- a deliberately nonsense query still returns unrelated product suggestions.
 
+### `serebii_abilitydex_ability`
+
+Read a Serebii AbilityDex page. Returns one ability page as its data tables in source order: names, game text, in-depth effect, overworld effect and the Pokémon that have the ability. Each table keeps its title, cell text, links and image alt text.
+
+### `serebii_abilitydex_ability_list`
+
+List the abilities in Serebii's AbilityDex. Returns every ability id linked from Serebii's AbilityDex index, grouped by its A-L and M-Z menus, plus the distinct ids. Each id is the input for serebii-abilitydex-ability. Takes no query parameters.
+
+### `serebii_attackdex_move`
+
+Read a Serebii AttackDex move page. Returns one move page of a Serebii AttackDex edition as its data tables in source order: names, battle type, category, power, accuracy, PP, effect, move flags, game-specific data and the Pokémon that learn it by level up, TM, egg or tutor. Each table keeps its title, section, cell text, links and image alt text.
+
+### `serebii_attackdex_move_list`
+
+List the moves in a Serebii AttackDex edition. Returns every move id linked from one Serebii AttackDex edition's index, grouped by its A-Z menus, plus the distinct ids. Each id is the move value for serebii-attackdex-move in the same edition.
+
+### `serebii_itemdex_item`
+
+Read a Serebii ItemDex page. Returns one item page as its data tables in source order: names, category, game text, effects, purchase and sell prices, locations by game and the Pokémon that hold it in the wild. Each table keeps its title, cell text, links and image alt text.
+
+### `serebii_itemdex_item_list`
+
+List the items in Serebii's ItemDex. Returns every item id linked from Serebii's ItemDex index, grouped by the page's category menus (Poké Balls, Recovery, Hold Item, Evolutionary Items, Key Items, Berries and others) and its A-Z menus, plus the distinct ids. Each id is the input for serebii-itemdex-item. Takes no query parameters.
+
+### `serebii_news`
+
+Read Serebii news posts. Returns Serebii's dated news posts across games, anime, TCG and events: the latest-news front page by default, one month's archive with month=YYYY-MM (from 2008-07), or one day's post with date=YYYY-MM-DD. Each post keeps its title, permalink, source date/time label, author, intro lines and department stories with their titles, text lines, links and images in source order.
+
+### `serebii_pokedex_pokemon`
+
+Read a Serebii Pokédex species page. Returns one species page of a Serebii Pokédex edition as its data tables in source order: names, numbers, gender ratio, types, abilities, weaknesses, hold items, egg groups, evolution chain, forms, locations, flavor text, level-up/TM/egg/tutor move lists and base and max stats. Each table keeps its title, section, game tab (for pages that switch between games such as Legends: Z-A and Scarlet/Violet), cell text, line breaks, links and image alt text. Media is never downloaded.
+
+### `serebii_pokedex_pokemon_list`
+
+List the species in a Serebii Pokédex edition. Returns every species id linked from one Serebii Pokédex edition's index page, grouped by the page's own menus (regional National Dex ranges, A-Z ranges and the regional game Pokédex), plus the distinct ids. Each id is the pokemon value for serebii-pokedex-pokemon in the same edition: a three-digit National Dex number for rby through sm, or a name slug for swsh, sv and champions.
+
+### `serebii_pokemongo_eggs`
+
+Read Serebii Pokémon GO egg pools. Returns the complete native eggs.shtml table, including its distance and special-source section rows in published order. Preserves Pokémon/form names, type links, shiny labels, literal egg-distance labels and hatch CP. Section rows remain explicit; no hatch probabilities, encounter dates or availability windows are computed. Takes no query parameters.
+
 ### `serebii_pokemongo_event_categories`
 
 List Serebii Pokémon GO event category pages. Returns the nine native event category pages linked from the Pokémon GO event index.
@@ -13732,13 +15820,69 @@ List Serebii Pokémon GO event-only field research. Returns the rows from Serebi
 
 List events from a Serebii Pokémon GO category page. Returns the rows from one native Serebii Pokémon GO event category page, preserving source order and date labels.
 
+### `serebii_pokemongo_pokemon`
+
+Read a Serebii Pokémon GO Pokédex page. Returns one Pokémon GO species page as its data tables in source order: names, gender, types, flee rate, egg and buddy distances, second charge cost, maximum CP, evolution chain, costumes and forms, obtaining methods, fast, charge, event-only and Max moves with PvE and PvP values per form, base stats and the max stats by trainer level. Each table keeps its title, form label, cell text, links and image alt text. Media is never downloaded.
+
+### `serebii_pokemongo_pokemon_list`
+
+List the species in Serebii's Pokémon GO Pokédex. Returns every National Dex number linked from Serebii's Pokémon GO Pokédex index, grouped by regional range, plus the distinct numbers. Each number is the input for serebii-pokemongo-pokemon. Takes no query parameters.
+
+### `serebii_pokemongo_raid_bosses`
+
+Read Serebii Pokémon GO current raid bosses. Returns every native current boss table from raidbattles.shtml, preserving source tier headings, duration text, Pokémon identities, type links, shiny labels and published CP/capture values. Dates and values remain publisher strings; no timezone, future availability or local CP calculation is inferred. Illustration tables, editorial prose and media downloads are excluded. Takes no query parameters.
+
 ### `serebii_pokemongo_spotlight_hours`
 
 List Serebii Pokémon GO Spotlight Hour archive rows. Returns rows from Serebii's historical Spotlight Hour table. The source dates are labels and do not represent a current or future schedule.
 
+### `serebii_pokemongo_team_go_rocket`
+
+Read Serebii's Pokémon GO Team GO Rocket page. Returns the Team GO Rocket page as titled sections: the details text, balloons, grunt team quotes by type, and each leader's current lineup (Pokémon by slot) and obtainable Shadow Pokémon, with each section's text lines, links, images and data tables in source order. Takes no query parameters.
+
 ### `serebii_pokemongo_unown_events`
 
 List Serebii Pokémon GO Unown event locations. Returns the rows from Serebii's Unown Event Locations archive, including source date, event, locations, letters, and restrictions.
+
+### `serebii_scarletviolet_tera_raid_events`
+
+Read Serebii's Scarlet & Violet Tera Raid Battle events. Returns the Pokémon Scarlet & Violet Tera Raid Battle event page as titled sections, newest first: each event's dates, featured Pokémon, Tera types, star levels and rewards text, links and images in source order. Takes no query parameters.
+
+### `serebii_serial_codes`
+
+Read a game's Serebii serial code events. Returns one game's serial code (Mystery Gift code) event page as titled sections: each distribution's release dates and regions, how codes are obtained, shared codes where published, and the distributed Pokémon or items with their details tables, in source order.
+
+### `sevenbrew_categories`
+
+List 7 Brew menu categories. Lists the current 7 Brew menu categories with item counts, menus and sections, computed live from 7brew.com's own menu sheet. Use the values with 7brew-menu.
+
+### `sevenbrew_directory`
+
+Browse the 7 Brew store directory. Walks the 7 Brew store directory: no parameters returns states with store counts, state returns its cities, and state plus city returns the stores with address, phone and hours.
+
+### `sevenbrew_item`
+
+Get a 7 Brew menu item. Returns one 7 Brew menu item by its page path with every customization list: flavors (with sugar-free flags), sweetness levels, milk alternatives, toppings and suggested flavor combinations.
+
+### `sevenbrew_menu`
+
+List 7 Brew menu items. Lists 7 Brew menu items (drinks, bakery, canned) with category, section, description, image and option count. Filter by category, menu or section values from 7brew-categories. 7 Brew does not publish prices online.
+
+### `sevenbrew_nearby`
+
+Find 7 Brew stores near a place. Searches the 7 Brew store locator. Pass exactly one input: lat plus lng (with an optional radius in miles), a two-letter state, or a free-text city, ZIP code or address that the locator resolves to a place. Returns one page of stores with address, phone, hours, coordinates and distance in miles.
+
+### `sevenbrew_options`
+
+List 7 Brew customization options. Lists every 7 Brew customization value across the menu (flavors, sweetness, milk alternatives, toppings) with sugar-free flags and item counts.
+
+### `sevenbrew_store`
+
+Get a 7 Brew store. Returns one 7 Brew store page: address, coordinates, hours, phone, payment options, aggregate rating, featured drinks, FAQs, photos and listing links. Individual reviews are served by 7brew-store-reviews.
+
+### `sevenbrew_store_reviews`
+
+Get the reviews on a 7 Brew store page. Returns the reviews published on one 7 Brew store page (locations.7brew.com): each review's id, author name, star rating, text, date, platform (GOOGLEMYBUSINESS) and the store's replies, plus the store's aggregate rating over all reviews, the section title, whether the page shows the section, the Google "leave a review" link and the Google place id. The page carries the most recent reviews (50 on every store sampled); 7 Brew publishes no paging, sorting or filtering for them, so none is offered. A star-only review has an empty content. An unknown store is a 404.
 
 ### `sevennewsau_article`
 
@@ -14160,6 +16304,122 @@ Get Sky News video metadata. Returns one Sky News video's public metadata (title
 
 Get the Sky News videos hub. Lists recent videos from the Sky News videos hub. Takes no parameters. Each item has its title, URL, summary, author, lead image, publication time and type. An item's 'url' can be passed to 'skynews-video' to get that video's own metadata.
 
+### `skyscanner_carhire_airport_deals`
+
+Get Skyscanner car hire deals for an airport. Returns indicative daily prices, deal cards, monthly prices, rental-company ratings and raw page sections for an airport with a Skyscanner UK car-hire page.
+
+### `skyscanner_carhire_autosuggest`
+
+Look up Skyscanner car hire locations. Returns Skyscanner's car hire pick-up and drop-off location suggestions for a text query: airports, cities, train stations and districts, each with its entity_id, type, hierarchy and coordinates. City entity ids feed the car hire city deals endpoint.
+
+### `skyscanner_carhire_city_deals`
+
+Get Skyscanner car hire deals for a city. Returns the data on Skyscanner's car hire city page (skyscanner.net, UK market, GBP): indicative deal cards (car model, class, supplier, seats, bags, transmission, mileage policy, from-price per day and the results link with its car type), the cheapest month to hire, rental companies with ratings and from-prices, pick-up locations with prices, the most popular cars and fast facts (most popular company, average daily price, best time to book). Prices are recent indicative prices the page publishes, not live quotes; live car hire search is not available.
+
+### `skyscanner_currencies`
+
+List Skyscanner currencies. Returns every currency Skyscanner can price in, with its name, symbols, decimal digits, separators, symbol placement and whether it is a popular currency. Use a code as the currency parameter of the other Skyscanner endpoints.
+
+### `skyscanner_drops`
+
+List today's just-dropped fares from a city. Returns the fares Skyscanner is currently promoting as dropped for one departure city: destination, travel dates, duration, previous and current price, the display legs, the price difference with its percentage, the expiry and the itinerary context the flight search can replay. Origins with nothing on offer return an empty-state block instead of deals.
+
+### `skyscanner_flight_board`
+
+Get an airport's arrivals or departures board. Returns the whole board Skyscanner publishes for one airport: every arriving or departing flight with its airline, flight number, status, scheduled and estimated times (UTC and airport-local), terminal, gate, codeshares, operating and secondary flight numbers, and the link to the flight tracker. Both the arrivals and the departures list are always returned by the upstream; this endpoint selects the requested direction only.
+
+### `skyscanner_flight_status`
+
+Track a flight number. Returns the live status of a flight number: the status value, scheduled, estimated and actual departure and arrival times with airport-local renderings, departure and arrival airports, terminals, boarding gate, arrival gate, check-in counter, baggage belt, aircraft type, codeshares, the operating flight number and the last update time. A flight number with no matching flight returns no_results with an empty list.
+
+### `skyscanner_flights_explore`
+
+Explore Skyscanner destinations with indicative fares. Returns Skyscanner's explore view from one origin: every country (destination omitted, the "everywhere" search) or every city of one country (destination set to a country entity id), each with the cheapest and direct indicative fare, whether direct flights exist, an image, the explore tabs (buckets) it appears in and, for cities, the standard hotel price. Dates may be anytime, a month or a day, one way or return. Prices are cached indicative fares, not live quotes; use the flight search for live fares.
+
+### `skyscanner_flights_options`
+
+List the accepted Skyscanner values. Returns every closed value set the Skyscanner endpoints accept or return: cabin classes, bag filters, sorts, stops filters, emission levels, autosuggest place types, explore buckets and date formats, daily price groups, month price categories, traveller and leg limits, and the default market, locale and currency. Markets, locales and currencies have their own live endpoints; airlines, alliances and layover airports are per search and come back in each flight search's filter_stats. No upstream call.
+
+### `skyscanner_flights_price_calendar`
+
+Get a Skyscanner route's daily price calendar. Returns the cheapest indicative one-way fare for each day of about the next year on one route, as Skyscanner's date picker colours it, with the low/medium/high price group of each day, the group labels and the cheapest day. Takes sky ids (city codes such as LOND or airport codes such as LHR) from the autosuggest sky_id field; optionally narrow with from and to.
+
+### `skyscanner_flights_price_calendar_months`
+
+Get a Skyscanner route's cheapest fare per month. Returns the cheapest indicative fare for each month of about the next year on one route, with Skyscanner's month price category (lowest, low or unspecified). Takes entity ids (city or airport) from autosuggest; direct_only prices direct flights only.
+
+### `skyscanner_flights_search`
+
+Search live Skyscanner flight fares. Runs one live Skyscanner flight search (one way, return or multi-city) and waits for it to complete, then returns the itineraries with price, legs, segments, carriers, emissions, fare policy and each agent's price and booking link, plus the search's filter_stats (duration range, cheapest price per stops value, airlines, alliances, searched airports and layover airports). Use entity ids from the autosuggest endpoint. The website's result filters (stops, airlines, alliances, duration, departure windows, layover airports and duration, greener choices) and sorts are applied to the complete result set. Bags is a server-side fare filter. A search takes about 3 to 15 seconds.
+
+### `skyscanner_home_feed`
+
+Get the Skyscanner app home-feed components. Returns the ordered promotional components Skyscanner's app home screen renders for one market: each component's type, placement id, priority, creative and tracking ids, and its raw content (navigation cards, hero, graphic promos) as published. The surface is editorial advertising content, not fare data.
+
+### `skyscanner_hotels_autosuggest`
+
+Look up Skyscanner hotel destinations. Returns Skyscanner's hotel destination suggestions for a text query: cities, districts, landmarks, airports and individual hotels, each with the entity_id the hotel search and price insights take, its type, hierarchy, coordinates and, for cities, popular points of interest.
+
+### `skyscanner_hotels_detail`
+
+Get a Skyscanner hotel's details. Returns one hotel's details as its Skyscanner page shows them: name, stars, accommodation type, description, photo gallery with categories and video, amenities by category, check-in and check-out times, policies, address and coordinates, distance from the centre, chain, review score with sub-ratings, AI review summary by topic, a highlighted review and review photos.
+
+### `skyscanner_hotels_options`
+
+List the accepted Skyscanner hotel values. Returns every closed value set the Skyscanner hotel endpoints accept: hotel sorts, price types, star ratings, guest-rating thresholds, confident (free cancellation, breakfast) and discount types, the per-search filter parameters with the response key that lists their values, the hotel price filter option keys, review sorts, ratings, guest types and filter types, price-insight entity types and price levels, guest and paging limits and the default market, locale and currency. No upstream call.
+
+### `skyscanner_hotels_price_insights`
+
+Get Skyscanner hotel price insights and cheaper dates. Returns the hotel results page's price insight for a city, district, airport or hotel and dates: the typical nightly price band (20th and 80th percentile prices, outliers, median), the busiest-price month and, when a baseline nightly price is given, its price level (low, typical, high) and nearby stay dates with their median nightly price and the cheapest marked optimal.
+
+### `skyscanner_hotels_prices`
+
+Get a Skyscanner hotel's room prices from every partner. Runs the hotel page's live rate search for one hotel, dates and guests and returns every partner's room offers: room name and type, price per night and total with taxes and fees, cancellation, meal and payment features, partner ranking and the deal link, grouped by partner too. The response also returns the room filters (room groups, bed types, family-friendly, cancellation, meal plan, providers) with their values and the cheapest stay total.
+
+### `skyscanner_hotels_reviews`
+
+Get a Skyscanner hotel's guest reviews. Returns one page of a hotel's guest reviews with the reviewer's traveller type, rating, title, text (translated to the locale when needed), stay and review dates, provider, photos and owner replies, plus the review counts and the filter groups (traveller rating, language, traveller type, provider, topic tags) with counts and the sort options.
+
+### `skyscanner_hotels_search`
+
+Search Skyscanner hotels with live prices. Runs one live Skyscanner hotel search for a destination, dates and guests and waits for it to complete, then returns one page of hotels with stars, accommodation type, cheapest per-night and total price, review summary, images, location, distance, AI review summary, price band and every partner's offer with its deal link. The response also returns the search's filters (every option with its hotel count: accommodation types, amenities, meal plans, guest types, room types, chains, neighbourhoods, providers, labels, price ranges), sorts, neighbourhoods, points of interest, partners and map markers. Filters and sort are applied upstream, the way the website applies them. A search takes about 3 to 10 seconds.
+
+### `skyscanner_locales`
+
+List Skyscanner locales. Returns every Skyscanner site locale with its native name, default currency, script, right-to-left flag, web and app support and fallback locales. Use a code as the locale parameter of the other Skyscanner endpoints.
+
+### `skyscanner_markets`
+
+List Skyscanner markets. Returns every Skyscanner market (the country a search is priced for) with its code, translated and native name, default currency and locale, secondary locales, site domain, dialling code and distance unit. Use a code as the market parameter of the other Skyscanner endpoints.
+
+### `skyscanner_place_entities`
+
+Resolve Skyscanner place entity ids. Resolves numeric entity ids from Skyscanner place autosuggest to their canonical and alternate names in the requested locale, plus the entity type and country code. Ids that do not exist are omitted from the result; the request returns the total found.
+
+### `skyscanner_places_autosuggest`
+
+Look up Skyscanner airports, cities and countries. Returns Skyscanner's ranked place suggestions for a text query: airports, cities, countries and general places (towns or landmarks mapped to their nearest airport), each with the numeric entity_id the flight search, explore and month-calendar endpoints take, the sky_id the daily price calendar takes, IATA code, city, country, coordinates and the nearest airport for general places.
+
+### `skyscanner_savings_generator_destinations`
+
+List Savings Generator destinations. Returns the destination choices the public widget offers for one origin and travel month. Locale defaults to UK English.
+
+### `skyscanner_savings_generator_insights`
+
+Get Savings Generator route insights. Returns Skyscanner's public average-price, booking-time, weekly-change and alternative-destination JSON for an origin, destination and month. Preserves the source currencySymbol field exactly as returned.
+
+### `skyscanner_savings_generator_months`
+
+List Savings Generator travel months. Returns the public Savings Generator's travel-month choices as source {key,value} objects. Defaults to UK English and GBP display context.
+
+### `skyscanner_savings_generator_origins`
+
+List Savings Generator origin choices. Returns the public Savings Generator's origin choices as source {key,value} objects. Defaults to UK English and GBP display context.
+
+### `skyscanner_savings_generator_settings`
+
+List Savings Generator language and currency choices. Returns the public widget's supported locales (en-US, fr-FR, nl-NL, de-DE, es-ES, it-IT, ar-AE, en-GB, en-CA, en-AU, ko-KR, en-SG, en-IN) and currencies (GBP, USD, EUR, SAR, CAD, AED, KRW, SGD, INR, AUD).
+
 ### `skysports_article`
 
 Get a Sky Sports article. Returns a Sky Sports article by 'url', an HTTPS 'skysports.com' address with a sport news path such as '/football/news/<id>/<slug>': title, description, section, authors, publication and update times, image and body 'paragraphs'. The returned URL uses 'www.skysports.com', and query strings and fragments are discarded.
@@ -14275,6 +16535,54 @@ Get The Sydney Morning Herald top stories. Returns The Sydney Morning Herald's c
 ### `smh_sections`
 
 Get The Sydney Morning Herald sections. Lists every Sydney Morning Herald section accepted by /smh/headlines (96 sections from the site's own section menu), each with its slug, display name, and public section-front URL.
+
+### `snkrdunk_brands`
+
+List SNKRDUNK brands. Returns SNKRDUNK's brand list (1,163 brands on 2026-11-16, including trading-card brands such as pokemon, onepiece and bandai) with logo URLs. This is the complete value space of the search brand_ids and trading-card brand_id filters; q narrows the list by keyword.
+
+### `snkrdunk_categories`
+
+List SNKRDUNK search categories. Returns SNKRDUNK's search category tree (109 ids on 2026-11-16 across sneakers, apparel, bags, wallets, watches, trading cards, figures, accessories, games and footwear), each with its path, parent and depth. This is the complete value space of the search category_ids filter; q narrows the list by keyword.
+
+### `snkrdunk_filters`
+
+List SNKRDUNK filter values. Returns every accepted SNKRDUNK enum value: item conditions and grades (with their Japanese sales-chart ids), search sorts and stock modes, trading-card list tabs and orders, used-listing sorts, listing types, related-product types, price-chart ranges and markets, the display currencies SNKRDUNK can return, and the page-size limits. Category ids come from /snkrdunk/categories and brand ids from /snkrdunk/brands.
+
+### `snkrdunk_price_chart`
+
+Get a SNKRDUNK product's sale-price chart. Returns a trading-card or streetwear product's sale-price chart in JPY from SNKRDUNK's Japanese storefront: dated sale points for a range, which range tabs have data, and the chart's series options (conditions for market=used, sizes or quantities for market=new).
+
+### `snkrdunk_product`
+
+Get a SNKRDUNK product. Returns one SNKRDUNK product (trading card, box, sneaker or streetwear) by product code: name, product number, department, images, brands, model, categories, release date, lowest price, the per-condition (graded and raw card states) or per-size price table with listing counts and shipping fees, and the product's variations.
+
+### `snkrdunk_product_listings`
+
+List a SNKRDUNK product's listings. Returns one page of a product's seller listings: type=used lists individually photographed used and graded copies (filter by condition, sort by latest or lowest price); type=new lists brand-new listings for one size or quantity (size_id from /snkrdunk/product price_options) with ship-from country and seller transaction count.
+
+### `snkrdunk_product_related`
+
+List a SNKRDUNK trading card's related products. Returns the single cards included in a trading-card box or pack (type=single) or the boxes and packs related to a card or set (type=box), with each product's code, product number, lowest price and release date.
+
+### `snkrdunk_sales_history`
+
+Get a SNKRDUNK product's sales history. Returns one page of a trading-card or streetwear product's completed sales, newest first, in JPY from SNKRDUNK's Japanese storefront: sale price, sale date, size or quantity, condition or grade and whether the copy was used. Filter by condition (graded and raw card states) or by a jp_size_id from /snkrdunk/product.
+
+### `snkrdunk_search`
+
+Search SNKRDUNK products and listings. Searches SNKRDUNK across trading cards, sneakers, streetwear and other departments and returns catalog products and used listings with prices, conditions and links, the top-ranked products, related keywords, the condition/category/brand facets for the result set, and page info. Prices are in the currency SNKRDUNK chooses for the request region.
+
+### `snkrdunk_suggest`
+
+Get SNKRDUNK search suggestions. Returns the keyword suggestions SNKRDUNK's search box offers for a partial query.
+
+### `snkrdunk_trading_cards`
+
+List a brand's SNKRDUNK trading cards. Returns one page of a trading-card brand's catalog (single cards, boxes and packs, or both) with each product's code, product number, lowest asking price, listing and offer counts and release date.
+
+### `snkrdunk_trading_cards_used`
+
+List a brand's used SNKRDUNK trading-card listings. Returns one page of a trading-card brand's individually listed (used or graded) cards with listing id, product code, price, condition and sold state.
 
 ### `sofascore_categories`
 
@@ -14480,9 +16788,17 @@ SofaScore player season statistics. Returns a player's statistics for one compet
 
 SofaScore player ranking among all players in a season. Returns where a football player ranks against every other player of the competition season for about 78 statistics (goals, assists, rating, expected goals, passes, duels, distance covered and more): the 'value', the 'rank' (tied values share a rank), the number of ranked players ('count') and the tie-broken 'order'. Statistics are snake_case and sorted alphabetically. The 'type' enum accepts only 'overall', which is also the default; the other statistics views answer 404. Returns 404 for players without a ranking in that season, which includes basketball players.
 
+### `sofascore_player_statistics`
+
+SofaScore player statistics for every season. Returns a player's statistics for every competition season SofaScore tracks, newest first: the season and competition identity, the team the player represented, the season years and a snake_case metric map (appearances, minutes_played, rating, goals, assists, expected_goals and more; the metric set depends on the sport and the player's position). This is the all-seasons overview the SofaScore player page loads; for one known competition season use player-season-statistics. 'match_type' selects the view and defaults to 'overall'; football answers different numbers for 'overall', 'home' and 'away', while other sports were observed returning the same payload for all three. 'all_statistics' is SofaScore's own aggregate map and is present only when upstream supplies it (observed for basketball, absent for football). Returns 404 when SofaScore tracks no statistics for the player.
+
 ### `sofascore_player_statistics_seasons`
 
 SofaScore player statistics seasons. Lists the competitions and seasons a player has statistics for, with the statistics 'types' available for each season. Use a returned competition id ('unique_tournament_id'), season 'id' and one of its 'types' with player-season-statistics. The 'types' values are 'overall', 'home', 'away', 'regular_season', and 'playoffs'. Returns 404 for players with no tracked statistics (for example tennis players).
+
+### `sofascore_player_tournament_events`
+
+SofaScore player matches in one competition. Returns one page (30 matches) of a player's matches in one competition, most recent window first, each with the player's own numbers merged in: 'statistics' (rating, minutes and sport-specific metrics), 'incident_counts' (goals, assists, cards, penalty goals), 'on_bench' and 'played_for_team_id'. Requires the player id and a 'tournament_id' discovered from player-statistics-seasons or player-tournaments; 'page' is zero-based and 'has_next_page' drives older pages. A page past the end returns 404. An unknown competition id is not rejected upstream and can return the player's matches across competitions, so pass only discovered ids.
 
 ### `sofascore_player_tournaments`
 
@@ -14720,6 +17036,94 @@ SofaScore venue. Returns one venue (stadium or arena): name, capacity, city, cou
 
 SofaScore matches at a venue. Returns one page (up to 30) of the matches played ('direction' 'last', newest page first) or scheduled ('next') at a venue, as match summaries. Without 'tournament' and 'season' it lists every match at the venue, optionally narrowed by 'sport' ('all', or any key listed in the venue's 'sports', such as 'football', 'rugby', 'basketball', 'mma'); with both it lists that competition season's matches at the venue and 'sport' must be omitted. Hidden venues (see venue) have no venue-wide list and answer 404 without 'tournament' and 'season'. A direction with no matches, a sport the venue never hosted and a page past the last one also answer 404; follow 'has_next_page'.
 
+### `songkick_artist`
+
+Get a Songkick artist profile. Get the artist profile and its event records, published biography, live reviews, related artists and events, and photo or video previews. Use the canonical artist slug from search, rankings, or a published artist file.
+
+### `songkick_artist_calendar`
+
+Get a Songkick artist’s upcoming shows. List upcoming concerts from the artist’s tour calendar. Follow next_page to continue. Events retain published locations, times, and ticket links.
+
+### `songkick_artist_gigography`
+
+List a Songkick artist’s past concerts. List past concert records from the artist’s gigography, with venue, date and other published event fields. Provide a canonical artist slug and follow the next page when supplied.
+
+### `songkick_artist_media`
+
+List photos or videos for a Songkick artist. List the photo or video gallery associated with a public artist. Use the canonical artist slug and choose a kind. Returns source media IDs, detail links, thumbnails, and video embed URLs when supplied.
+
+### `songkick_event`
+
+Get a Songkick event. Get the native event record for a concert, festival occurrence or livestream. Provide the event slug and kind. Festival occurrences also require the parent series slug.
+
+### `songkick_festival`
+
+List events in a Songkick festival series. Return native MusicEvent records and the source’s upcoming and past occurrence groups and popular festival cards for a festival series. Use the canonical series slug from a directory or sitemap.
+
+### `songkick_festivals`
+
+List Songkick festivals and country filters. Read the festival directory with upcoming event data, popular festival cards, and native country slugs and labels. Leave country unset to discover labels or use a listed country slug to select its directory.
+
+### `songkick_filters`
+
+List Songkick parameter values. Get search types, music genres, global genre guide values, event kinds, media kinds, and artist leaderboards. Use songkick_metros for current periods and songkick_festivals for current festival country values.
+
+### `songkick_genre_guide`
+
+Get a Songkick global genre guide. Read the published worldwide venues, cities, and artist charts for one genre guide. Includes the nearby concerts and artist reviews published in the source page.
+
+### `songkick_leaderboard`
+
+Get a Songkick artist leaderboard. Read a page of the most popular or trending artists and return rank, canonical artist URL, and the published table cells. Follow the next page when supplied.
+
+### `songkick_livestreams`
+
+List upcoming Songkick livestream concerts. Read Songkick's public directory of upcoming livestream concerts and return its native MusicEvent records, including online attendance, event URLs and dates.
+
+### `songkick_media`
+
+Get a Songkick photo or video. Get a public photo or video record by media ID and kind. Returns the source caption, attribution, linked artist, and image or embed URL.
+
+### `songkick_metro_calendar`
+
+Get a Songkick metro calendar. List public events for a metro area by date range, genre, or a published period. Combine genre and period when that calendar advertises the genre. Without a genre or period filter, the response includes advertised filter values when present.
+
+### `songkick_metros`
+
+List Songkick metro areas and published periods. List current metro IDs, canonical slugs, genre routes and calendar periods from the source sitemap. Use the metro slug and a period from that metro to build an event calendar query.
+
+### `songkick_search`
+
+Search Songkick events and directories. Search upcoming or past concerts and festival occurrences, artists, venues, and cities. Leave type empty for mixed results. A festival result includes the occurrence ID and a full URL with its series and occurrence slugs. Returns the next page when the source publishes one.
+
+### `songkick_similar_concerts`
+
+Browse a Songkick similar-concert page. Read the public artist page heading and its named live concert sections. Returns published artist, local date, venue, artwork, and event links where available.
+
+### `songkick_sitemap`
+
+List Songkick’s published sitemap files. List the sitemap files published by Songkick and their modification dates when present. Use a returned path with songkick_sitemap_file for its resource URLs.
+
+### `songkick_sitemap_file`
+
+Read resource links in a Songkick sitemap file. Read the public resource URLs in one sitemap file currently published by Songkick. Titles and IDs can be resolved with the corresponding artist, venue, metro or event detail routes.
+
+### `songkick_suggestions`
+
+Get Songkick search suggestions. Return the native suggestions for a search term, including artists, cities, upcoming events, venues, past events, and top results.
+
+### `songkick_venue`
+
+Get a Songkick venue and calendar. Get a venue record and the concerts listed on its profile. Use the canonical venue slug from venue search or from a published venue URL.
+
+### `songkick_venue_calendar`
+
+List upcoming concerts at a Songkick venue. Get the venue’s upcoming concert calendar. Use the canonical venue slug and follow the source’s next page when present. The response preserves the original MusicEvent fields, including ticket offers when published.
+
+### `songkick_venue_gigography`
+
+List past concerts at a Songkick venue. Get past concert records from the venue’s gigography. Use the canonical venue slug and follow the source’s next page when present. Returns the native event dates, lineups, and venue data.
+
 ### `sonic_availability`
 
 List a Sonic Drive-In restaurant's order-ahead time slots. Returns the bookable order-ahead windows for one Sonic Drive-In restaurant, grouped by service channel and local date. Each window has a UTC start_time and end_time. Also returns the store's timezone, how long each window lasts (slot_duration_minutes), the prep/handoff buffer before the first bookable window (lead_time_minutes), and service_types -- every channel the store supports, which is a superset of the channels that currently have windows. fulfillment selects the request method and accepts exactly 'PICKUP' or 'DELIVERY'; note the per-window service_type is a separate, finer vocabulary and can be 'ORDER_AHEAD', 'CURBSIDE_PICKUP', 'DRIVE_THROUGH', 'STORE', 'PICKUP' or 'DELIVERY'. A closed or fully-booked restaurant returns an empty channels array with total_slots 0, not an error. An unknown store_id returns 404.
@@ -14852,6 +17256,10 @@ Get Speedrun game detail. Returns complete native game detail and context. Use g
 
 Get a Speedrun full-game leaderboard. Returns native places, tied runs and game/category/level context. top counts places, not runs. IDs come from game/category/level discovery; platform/region use catalog discovery. Game variables expose value IDs and scope; requested variables are checked against this board's native applicable-variable embedding. No local ranking or synthetic pagination is performed.
 
+### `speedrun_game_summary`
+
+Get Speedrun.com game activity statistics. Reads the website's own v2 game summary for one game ID: total/recent run counts (full-game, IL and challenge), total and active players, followers, guide and resource counts, run time, the game record, related games, platforms, series, forum counts, theme and public counts. User profiles, moderator assignments, donor boosts, forum threads and news posts are excluded. Source attribution: Speedrun.com.
+
 ### `speedrun_games`
 
 Search Speedrun.com games. Reads anonymous Speedrun.com v1 metadata and preserves native opaque identifiers, run context and pagination. Source attribution: Speedrun.com.
@@ -14888,6 +17296,30 @@ Get native top-one game record boards. Reads anonymous Speedrun.com v1 metadata 
 
 Discover Speedrun contextual resource options. Lists supported metadata embeds, contextual ordering directions and global timing method names by resource path. Game detail supplies per-game timing support. No upstream collection or account request is made.
 
+### `speedrun_run`
+
+Read native Speedrun run metadata. Returns one native run's game/category/level identity, timestamps, timing values, status and attribution references. Native nulls and metadata embed wrappers remain intact. Freeform comments/reviewer/video text, split content and embedded rules/community/media fields are excluded; media and account/profile resources are not fetched. A native404 is not an empty success.
+
+### `speedrun_runs`
+
+List native Speedrun run metadata. Reads one native /runs page, preserving native attempts, statuses, timings, attribution references, selected game metadata and pagination. A run need not be a current leaderboard record. Entity discovery and every-row membership checks prevent ignored filters from returning unrelated runs. Freeform comments/reviewer/video text, split content and embedded rules/community/media fields are excluded. Account-scoped user/guest/examiner selectors and player/profile embeds are not exposed. No local ranking, collection loop or synthetic cursor is added.
+
+### `speedrun_runs_options`
+
+Discover Speedrun run query options. Lists all supported native run status/order/direction and metadata-embed values, plus the existing game/category/level/platform/region discovery paths. Takes no input and makes no upstream request.
+
+### `speedrun_series`
+
+List Speedrun.com game series. Reads the anonymous Speedrun.com v1 series collection (franchise groupings such as Super Mario) with native names, abbreviation, weblink, assets, creation time and links, plus native pagination. The account-scoped moderator selector and moderators embed are not exposed. Source attribution: Speedrun.com.
+
+### `speedrun_series_detail`
+
+Get one Speedrun.com series. Reads one anonymous Speedrun.com v1 series by opaque ID: names, abbreviation, weblink, discord, moderator ID map, creation time, assets and links. Source attribution: Speedrun.com.
+
+### `speedrun_series_games`
+
+List the games in one Speedrun.com series. Reads the anonymous Speedrun.com v1 games of one series with the same native selectors, catalog validation and filter checks as game search. Source attribution: Speedrun.com.
+
 ### `speedrun_variables`
 
 Get native game variable definitions. Reads anonymous Speedrun.com v1 metadata and preserves native opaque identifiers, run context and pagination. Source attribution: Speedrun.com.
@@ -14911,6 +17343,30 @@ Get Sporting News top stories. Returns fresh top stories from the Sporting News 
 ### `sportingnews_sections`
 
 Get Sporting News sections. Lists the 44 Sporting News US sport, league and topic feeds that 'sportingnews-headlines' accepts. Each entry has a 'slug', a display 'name' and the feed 'url'. Off-season leagues such as 'club-world-cup' and 'softball' are listed and may return older items. Team feeds and non-US editions are not covered.
+
+### `sportscardspro_brand`
+
+List every set of a sports card brand. Lists every set SportsCardsPro tracks for one brand in one sport (for example all Topps baseball sets since 1951) with the set slugs sportscardspro-set takes, plus the brand's newest releases. Brand slugs come from sportscardspro-categories.
+
+### `sportscardspro_categories`
+
+List SportsCardsPro sports and their brands, sets and players. Lists SportsCardsPro's 11 sports categories with their slugs, or, given a category, that sport's card brands (the values sportscardspro-brand takes), its most popular sets, its popular set list and its most popular players with the search text for each.
+
+### `sportscardspro_price_history`
+
+Get a sports card's monthly price history. Returns the monthly price history behind a SportsCardsPro card page's chart: one series per price column (Ungraded, Grade 7, Grade 8, Grade 9, Grade 9.5 and PSA 10), each a list of dated prices, oldest first, plus the PSA and CGC population counts by grade 1 to 10. Look a card up by id, by its sportscardspro.com address, or by set and slug. Price data is SportsCardsPro's; cite it with a link when you display it.
+
+### `sportscardspro_product`
+
+Get a sports card's graded prices and recent sales. Returns one SportsCardsPro card page: the Ungraded, Grade 7, Grade 8, Grade 9, Grade 9.5 and PSA 10 prices with their latest change, the full price guide (Grade 1 to 6, BGS 10, BGS 10 Black, CGC 10, CGC 10 Pristine, SGC 10, TAG 10 and ACE 10), attributes (rookie card, publisher, card number, print run) and the most recent completed eBay sales per grade. Look a card up by id, by its sportscardspro.com address, or by set and slug. Price data is SportsCardsPro's; cite it with a link when you display it.
+
+### `sportscardspro_search`
+
+Search SportsCardsPro sports cards. Searches SportsCardsPro's sports-card price guide (baseball, basketball, football, hockey, soccer, racing, wrestling, UFC, tennis, golf and boxing cards) by player, card number or set and returns up to 100 cards: product id, name, set and set_uid, sport, image and the Ungraded, Grade 9 and PSA 10 prices. Narrow by set_uid or sport, drop variants, and sort by popularity, highest price or name. Pass a result's id to sportscardspro-product or sportscardspro-price-history. Price data is SportsCardsPro's; cite it with a link when you display it.
+
+### `sportscardspro_set`
+
+List the cards of a SportsCardsPro set. Lists the cards and sealed products of one SportsCardsPro set, 150 per page: id, name, card address, image, print run, the Ungraded, Grade 9 and PSA 10 prices and the ungraded price's latest change in dollars and percent. Filter to rookies, a card number, or sealed products, drop variants, sort by popularity, name, card number or price, and page with the returned cursor. Set slugs come from sportscardspro-brand and sportscardspro-categories. Price data is SportsCardsPro's; cite it with a link when you display it.
 
 ### `sportskeeda_article`
 
@@ -15103,6 +17559,86 @@ Search and paginate Sportskeeda Wiki pages. Returns catalog pages for one Wiki p
 ### `sportskeeda_wiki_summary`
 
 Get community counts for a Sportskeeda Wiki page. Returns accepted contributor and activity totals plus the open-issue count for one Wiki article. The source page slug is obtained from sportskeeda-wiki-pages.
+
+### `spothero_airport`
+
+SpotHero airport detail. Mirrors SpotHero's GET /api/v1/airports/{iata}/ with the site's include list: the airport's destination record (id, title, address, coordinates, timezone, city), its {airport_name, iata_code}, SEO titles and descriptions, monthly URL, Google places and deep links.
+
+### `spothero_airport_search`
+
+Search SpotHero airport parking with prices. Mirrors SpotHero's GET /v2/search/airport and returns its native payload as published: the airport (code, names, coordinates) and one page of its parking listings for a drop-off/pick-up window, each with availability, distance, the facility record (including shuttle and transportation details) and rates with quotes and value tags, plus the @next link and display and tracking blocks. Get valid codes from spothero-airports; page with the after value of @next.
+
+### `spothero_airports`
+
+List SpotHero airports. Mirrors SpotHero's GET /api/v1/airports/: every airport SpotHero serves with its city, IATA code, name and Google place ids. It is the complete value space for the iata parameter of spothero-airport and spothero-airport-search.
+
+### `spothero_cities`
+
+List SpotHero cities. Mirrors SpotHero's GET /api/v1/cities/: every SpotHero market (id, title, slug, coordinates, country code), or the markets nearest a coordinate when lat and lon are given. City ids feed spothero-city, spothero-destinations and the city slugs feed spothero-city-destination.
+
+### `spothero_city`
+
+SpotHero city detail and destination categories. Mirrors SpotHero's GET /api/v1/cities/{id}/: one market's display name, state, timezone, coordinates, search bounds, phone/support details, SEO copy and its destination_categories (title, slug, weight) — the categories offered on that city's page.
+
+### `spothero_city_destination`
+
+SpotHero destination by URL slugs. Mirrors SpotHero's GET /api/v1/cities/{city}/destinations/{slug}/: resolves the two slugs of a public spothero.com/destination/{city}/{slug} URL to the same destination record as spothero-destination.
+
+### `spothero_destination`
+
+SpotHero destination detail. Mirrors SpotHero's GET /api/v1/destinations/{id}/ with the site's include list: title, address, coordinates, timezone, city id and slug, category ids, relative URLs, event flags, Google places, deep links, SEO title and, for airports, the {airport_name, iata_code} object.
+
+### `spothero_destination_categories`
+
+List SpotHero destination categories. Returns the complete, live-verified set of 22 SpotHero destination categories (numeric id, slug, title) used by the category filter of spothero-destinations and by destination records' categories ids. Makes no upstream request; spothero-city lists which slugs a given city shows.
+
+### `spothero_destination_rates`
+
+SpotHero destination average parking prices. Mirrors SpotHero's GET /v2/midfunnel-rates/destinations/{id}/: the destination page's average parking price bands (commuter, overnight, weekend, event, monthly and airport low/high) and currency. A band of 0.00 means SpotHero shows no price for that mode.
+
+### `spothero_destinations`
+
+List SpotHero destinations. Mirrors SpotHero's GET /api/v1/destinations/: one page of destinations (venues, neighborhoods, airports, hotels, addresses...) filtered by city, category and a case-insensitive title substring, each with the site's include fields. Destination ids feed spothero-destination, spothero-destination-rates and spothero-events.
+
+### `spothero_event`
+
+SpotHero event detail. Mirrors SpotHero's GET /api/v1/events/{id}/ with the site's include list: title, start/end, recommended parking window, destination id, description, SEO title and description and the event's spothero.com search URL.
+
+### `spothero_events`
+
+List a SpotHero destination's events. Mirrors SpotHero's GET /api/v1/events/: one page of a destination's events (title, start/end, recommended parking window, SEO and search URLs), optionally limited to events starting between starts and ends. Use the parking window as starts/ends for spothero-transient-search.
+
+### `spothero_events_nearby`
+
+List upcoming SpotHero events near a point. Mirrors SpotHero's GET /api/v1/events/nearby/: the upcoming events nearest a coordinate, each with its parking window and destination record, plus the location SpotHero resolved the request to.
+
+### `spothero_events_search`
+
+Search SpotHero events. Mirrors SpotHero's GET /v2/events/search: free-text search over upcoming events (team, performer, venue), at most 10 results, each with its parking window, popularity score, event types and destination; with lat/lon, nearer events rank first.
+
+### `spothero_facility`
+
+SpotHero facility detail. Mirrors SpotHero's GET /api/v1/facilities/{id}/: one garage or lot's public record: title, operator, status, address(es) and coordinates, facility and parking type, hours of operation, height and vehicle restrictions, getting-here and redemption instructions, cancellation policy and images.
+
+### `spothero_facility_monthly`
+
+SpotHero facility monthly availability and prices. Mirrors SpotHero's GET /v2/search/monthly/{facility_id} and returns its native payload as published: one facility's monthly rates (quotes, access hours, contract terms), its monthly price range and availability for a monthly start date, plus the tracking block. A sold-out facility returns an empty rates list.
+
+### `spothero_facility_transient`
+
+SpotHero facility hourly/daily availability and price. Mirrors SpotHero's GET /v2/search/transient/{facility_id}, the listing drawer, and returns its native payload as published: one facility's availability, rates with quotes, amenities, redemption instructions and facility record for a parking window, plus the tracking block.
+
+### `spothero_monthly_search`
+
+Search SpotHero monthly parking with prices. Mirrors SpotHero's GET /v2/search/monthly and returns its native payload as published: one page of monthly parking listings around a coordinate for a monthly start date, each with availability, distance, the facility record and monthly rates with quotes, access hours and contract terms, plus the @next pagination link and the display and tracking blocks. Page with the after value of @next.
+
+### `spothero_search_params`
+
+Resolve a SpotHero search. Mirrors SpotHero's GET /api/v1/search-params/: SpotHero's own resolver from free text (venue, address, airport, city) or a coordinate to normalized search parameters — coordinates, default or echoed window, monthly/airport flags, the page type with its city and destination (id, title, airport flag) and the canonical spothero.com URL.
+
+### `spothero_transient_search`
+
+Search SpotHero hourly/daily parking with prices. Mirrors SpotHero's GET /v2/search/transient and returns its native payload as published: one page of hourly/daily parking listings around a coordinate for a parking window, each with availability, distance, the facility record (address, hours, amenities, images, rating) and rates with quotes (advertised and total price, fee items, quote meta and order), plus the @next pagination link and the display and tracking blocks. Page with the after and overflow_candidates values of @next.
 
 ### `spotify_album`
 
@@ -15646,7 +18182,7 @@ List a Substack publication's public contributors. Returns one page of the write
 
 ### `substack_publication_posts`
 
-List a Substack publication's public post archive. Returns one page of a publication's public post archive with title, subtitle, canonical URL, publish date, engagement counts, and whether each post is paywalled. search filters the publication's own posts full-text; a query with no matches returns an empty list rather than the unfiltered archive.
+List a Substack publication's public post archive. Returns one page of a publication's public post archive with title, subtitle, canonical URL, publish date, engagement counts, and whether each post is paywalled. search filters the publication's own posts full-text; a query with no matches returns an empty list rather than the unfiltered archive. The requested offset/limit window is bounded to at most 160 rows.
 
 ### `substack_publication_recommendations`
 
@@ -15716,6 +18252,38 @@ Get The Sun top stories. Returns the current top stories from The Sun. It takes 
 
 Get The Sun sections. Lists the The Sun sections that the headlines endpoint accepts, such as 'news', 'politics', 'royal-family', 'sport', 'showbiz', 'money', 'tech', 'fabulous', 'travel' and 'health'. Each entry has a 'slug', a display 'name' and a section 'url'.
 
+### `suno_contest`
+
+Get a Suno contest. Returns one public Suno contest landing page and, when public, its base song.
+
+### `suno_contests`
+
+List Suno contests. Lists every public Suno contest (remix, mashup and sample contests) with schedule, base songs and submission/winner playlist ids.
+
+### `suno_explore`
+
+Browse Suno's discovery shelves. Returns one page of a Suno discovery collection: staff-picked and editorial playlist shelves, the "Best of" genre shortcuts, curated collections, new albums, contests and new songs. Each shelf carries a 'feed_id' for suno-feed. Song entries are public metadata only (no lyrics, prompts or audio). Follow 'next_cursor' while 'has_more' is true.
+
+### `suno_feed`
+
+Page one Suno shelf or creator tab. Returns one page of a single Suno feed: a discovery shelf ('feed_id' from suno-explore, e.g. 'offline:new_songs', 'editorial-best-of', 'editorial-curated-collections', 'generic_playlist:<uuid>', 'album:<uuid>') or a creator tab ('user_songs', 'user_playlists', 'user_albums' with 'target_user_id' and optional 'sort_by').
+
+### `suno_genres`
+
+List Suno genre playlists. Lists Suno's editorial "Best of <genre>" playlists, which are the site's genre browse. Pass a returned 'playlist_id' to suno-playlist to read the songs.
+
+### `suno_playlist`
+
+Get a Suno playlist or album. Returns a public Suno playlist or album with one page of tracks. Request the next page until 'tracks' is empty or 'total_tracks' is reached.
+
+### `suno_profile`
+
+Get a Suno creator profile. Returns a public Suno creator profile with stats, playlists and one page of 20 songs. Use the returned 'user_id' with suno-feed's creator tabs.
+
+### `suno_song`
+
+Get a Suno song. Returns public catalog metadata for one Suno song: title, creator, style tags, duration, model, play/like/comment counts, cover art and albums. Lyrics, prompts and audio/video URLs are never returned.
+
 ### `swiggy_collections`
 
 List Swiggy's curated collections for a location. Returns the curated dish/cuisine collections Swiggy's own homepage surfaces for a latitude/longitude (e.g. "Idli", "Biryani", "Dosa"). Each collection's id is the value /swiggy/search's collection_id param takes to browse restaurants within it. The response also carries is_serviceable, which says whether Swiggy delivers to the requested coordinates at all: false means the coordinates are outside Swiggy's delivery coverage, so the empty collections list is a coverage answer rather than a location that simply has no curated collections.
@@ -15763,6 +18331,22 @@ Get one Taco Bell restaurant's full live catalog in a single call. Returns one T
 ### `taco_bell_stores`
 
 Find Taco Bell restaurants near a location. Returns Taco Bell US restaurants near a latitude/longitude, ordered by distance. Each store carries its store number, full postal address with coordinates, phone, distance, open status, timezone, today's published opening and closing hours, and Taco Bell's own per-store capability flags (breakfast, drive-thru, delivery, mobile ordering, open late, pickup shelves, Live Mas Cafe, online). A coordinate with no Taco Bell nearby returns an empty list rather than an error.
+
+### `taptap_app`
+
+Get one TapTap game's public catalogue detail. Returns one TapTap game's public catalogue metadata from its server-rendered page: title and alternate name, developer, the page's description, genre and every tag the page renders, platforms, supported languages, store/package metadata (version, file size, published/updated timestamps, download counter, whether it is a download offer and its currency), aggregate rating on the page's own 1-10 scale, and the page's Related Games list. Game ids come from taptap_top_charts, taptap_tag_games or a Related Games entry. An unknown numeric id returns 404 and a non-numeric id returns 400. Reviews, comments, posts, user/account data and images are never returned. The transport is the qualified production HTTP profile and only the site's server-rendered catalogue page is read.
+
+### `taptap_genres`
+
+List TapTap's complete genre directory. Returns the complete 16-genre TapTap directory observed on the site's /categories/all page on 2026-11-11: each genre's label, canonical slug and /tag/{slug} href. This is the discovery endpoint for the tag_slug input of taptap_tag_games, so a caller never has to hard-code the genre set. The directory is served from the pinned observed set; the route takes no input and makes no upstream request.
+
+### `taptap_tag_games`
+
+List one page of a TapTap tag's game listing. Returns one page of a TapTap tag listing: the tag's page heading, each rendered game card's id, title and tags, and the page's own next page number when it links one. tag_slug is open-ended, not a finite enum: the site accepts the genre slugs from taptap_genres and arbitrary game tags such as pvp or open world. Only tags the site serves as a server-rendered catalogue page can be read over this HTTP-first source; the site's other tags answer with its client-rendered shell and produce a 503 upstream error. Review and user content is never returned. The transport is the qualified production HTTP profile and only the site's server-rendered catalogue page is read.
+
+### `taptap_top_charts`
+
+List one page of TapTap's Top Charts ranking. Returns one page of TapTap's public Top Charts ranking: each row's rank, game id and title, the locale label the card prints, aggregate rating and genre tags, plus the page's own next page number when it links one. The site serves nine ranked games per page and its canonical first page is /top; a page past the last ranked page serves its own empty state, which is returned as an empty charts list rather than an error. The transport is the qualified production HTTP profile and only the site's server-rendered ranking page is read.
 
 ### `target_categories`
 
@@ -16254,7 +18838,7 @@ Get This Is Money sections. Lists the This Is Money sections that the headlines 
 
 ### `threads_post`
 
-Retrieve a public Threads post. Returns one public Threads post by 'username' (with or without a leading '@') and the post 'code' from its URL. The response has the post text, canonical URL, preview image URL, and the author's id, name and username. Replies and logged-in fields are not included. An unavailable post returns 404.
+Retrieve a public Threads post. Returns one public Threads post by 'username' (with or without a leading '@') and the post 'code' from its URL. The response includes the text, canonical URL, preview image, and author, plus post ID, timestamp, engagement counts, media, and topic when available. An unavailable post returns 404.
 
 ### `threads_post_replies`
 
@@ -16262,7 +18846,7 @@ Retrieve public replies to a Threads post. Returns the public replies currently 
 
 ### `threads_profile`
 
-Retrieve a public Threads profile. Returns a public Threads profile by 'username' (with or without a leading '@'): name, profile URL, biography, avatar URL, 'followers_count' and 'threads_count'. Counts are derived from the compact figures shown on the profile page. An unavailable profile returns 404.
+Retrieve a public Threads profile. Returns a public Threads profile by 'username' (with or without a leading '@'): name, profile URL, biography, avatar URL, 'followers_count' and 'threads_count'. Counts are derived from the compact figures shown on the profile page. The profile ID, verification state, and bio links are included when available. An unavailable profile returns 404.
 
 ### `threads_profile_media`
 
@@ -16286,7 +18870,7 @@ Discover public topic tags on a Threads profile. Returns every topic tag listed 
 
 ### `threads_search`
 
-Search public Threads posts. Returns the public first page of Threads search results for a query. 'sort' supports 'top' and 'recent'; 'pagination_limited' marks the logged-out login wall because search has no continuation cursor. Author and date filters in Threads require login and are not exposed here.
+Search public Threads posts. Returns the first public page of Threads search results for a query. Request 'top' or 'recent'. The response reports 'sort: top' and 'requested_sort: recent' when Threads redirects a Recent request to its default search page. 'pagination_limited' marks the login wall for more results.
 
 ### `threads_topic_search`
 
@@ -16419,10 +19003,6 @@ Retrieve TikTok Creative Center filter taxonomy. Returns the complete filter tax
 ### `tiktok_creative_center_hashtags`
 
 Retrieve TikTok Creative Center trending hashtags. Returns TikTok Creative Center's ranked trending hashtags for a country, period, and optional industry. TikTok gates this endpoint's full result set behind a logged-in TikTok One account: an anonymous request always receives at most 3 hashtags per filter combination regardless of country, period, or industry, so selecting an industry returns that industry's own ranked top three. See the filters endpoint for the complete country, period, and industry value lists.
-
-### `tiktok_creative_center_top_content`
-
-Retrieve TikTok Creative Center top content. Returns TikTok Creative Center's current Top Content set: four top-performing branded videos, each with the video object (anonymous MP4 and cover URLs), engagement metrics, the author profile and follower count, and (by default) the video's top comments plus keyword mention counts derived from them. The set is a daily snapshot and there is no pagination or historical query; the four titles rotate when the snapshot changes. Set include_comments=false for a smaller response with only video, author, and metrics.
 
 ### `tiktok_creative_center_videos`
 
@@ -17056,6 +19636,10 @@ Get an UberEats store menu. Returns the full menu for an UberEats store: section
 
 Get UberEats store reviews. Returns the reviews snapshot embedded in an UberEats store page: aggregate rating, review count, and a sample of recent reviews (reviewer name, text, and relative/absolute date). This is a single on-page snapshot, not a full paginated feed. A store with no written reviews returns an empty reviews list.
 
+### `ufcstats_stat_leaders`
+
+Read one UFC Record Book category page. Returns the ranked metric groups of one statleaders.ufc.com Record Book category page exactly as the page serves them: every group's displayed title, section, table columns and top-10 ranked rows (rank ties expanded into consecutive rows) with athlete names, profile links, the displayed metric value and the row's other displayed cells. The six categories are career (32 groups), fight (29), fight-comb (7), round (7), round-comb (7) and event (11). Filters mirror what the selected page's own form exposes: fighter_status (career only), weight_class (all six categories) and country (career, fight and round). A filter the selected category does not expose is rejected with an invalid-parameter error rather than ignored. The page has no pagination and no other representation; this endpoint does not aggregate or derive metrics. The transport uses the request profile pinned by the 2026-11-11 production qualification (complete all/all@fresh matrix for this server-rendered page class plus paced finalist draws).
+
 ### `ulta_categories`
 
 List Ulta Beauty storefront categories. Lists Ulta Beauty's own storefront category navigation: department, group, name, and a URL usable directly as GET /ulta/category's own category parameter. Closes the discovery gap of not already knowing a category path. department, if set, filters to just that department's entries. group is empty for a department's own top-level link or a group's own heading link, and set to that group's name for the leaf categories nested under it. The exact same real category can legitimately appear more than once under a different department/group when the site's own navigation cross-lists it.
@@ -17630,11 +20214,35 @@ Scrape a URL into markdown, HTML, links or metadata. Fetches a single public URL
 
 ### `web_search`
 
-Search the public web. Search Brave's public web results. limit (1-50, default 10) is honoured by reading up to 3 result pages; each successful result page read costs 3 credits, and optional page reads (5 credits each) remain scoped to each result host. country and language select the result locale (defaults us and en-us).
+Search the public web. Search the public web through Brave (its cloaked result links are resolved to their destinations), falling back to DuckDuckGo and then Yahoo when Brave yields no usable links; each hit names its provider. limit (1-50, default 10) is honoured by reading up to 3 result pages; each successful result page read costs 3 credits, and optional page reads (5 credits each) remain scoped to each result host. country and language select the result locale (defaults us and en-us).
 
 ### `web_techstack`
 
 Tech stack — detect what a website is built with. Fetches a public URL and fingerprints the web technologies it is built with — a BuiltWith / Wappalyzer-style detector. Returns a list of detected 'technologies', each with its 'categories', a 'confidence' ('high', 'medium', 'low'), an optional 'version', and the 'evidence' that matched. Covers JavaScript frameworks and libraries (React, Vue.js, Angular, Svelte, jQuery), web frameworks / static site generators (Next.js, Nuxt.js, Gatsby, Remix, SvelteKit, Astro, Hugo), CMS and website builders (WordPress, Drupal, Joomla, Ghost, Wix, Squarespace, Webflow), e-commerce (Shopify, WooCommerce, Magento, BigCommerce), analytics, ad pixels, and tag managers (Google Analytics, Google Tag Manager, Meta Pixel, LinkedIn, Bing, TikTok/Pinterest/Reddit pixels, Segment, Hotjar, Microsoft Clarity), CDNs, UI frameworks and fonts, payments (Stripe, PayPal, Klarna), live chat, marketing automation, A/B testing, consent management, CAPTCHAs (reCAPTCHA, hCaptcha, Turnstile), video, and search. It also inspects response headers to identify the web server (nginx, Apache, IIS), the CDN / hosting provider (Cloudflare, CloudFront, Fastly, Vercel, Netlify), and the server-side language / framework (PHP, ASP.NET, Ruby on Rails, Django, Laravel, Express). Results are directional, not exhaustive. The 'render' fetch strategy is one of 'browser' (headless browser that executes JavaScript — the default, so client-injected scripts like analytics, tag managers and pixels are detected), 'auto' (HTTP, escalating to a real browser only when blocked or JS-rendered), or 'http' (HTTP only, no JavaScript — fastest, but sees only the server HTML); defaults to 'browser'. Only public pages are supported; respect each site's terms of use and robots directives. Also returns 'unmatched_evidence' (when present) — third-party script/stylesheet host domains and a '<meta generator>' value the detector saw on the page but doesn't yet have a named signature for; useful for spotting a vendor worth requesting coverage for. 'is_infrastructure' flags a URL whose host looks like backend CDN/DNS/cloud-vendor infrastructure rather than a real, human-navigable website. 'reachable' is false only when the target could not be fetched at all (even after an automatic www./plain-HTTP retry) — 'technologies' may still be partially populated from DNS-based signals alone in that case, and 'failure_reason' explains what happened.
+
+### `webtoon_canvas`
+
+Browse WEBTOON Canvas series by genre tab. Returns one page of WEBTOON's (webtoons.com) Canvas catalogue, the user-published side of the site, for one genre tab and sort order: twenty series per page, each with its title number, title, genre label, creator name, the site's like counter, subscriber badge, COMPLETED/ON HIATUS status, thumbnail and URL. genre_tab is the site's own 26-value tab set (ALL plus 25 genres). A page past the end is served as the last page; page reports the page actually served and has_next_page reads the site's own paginator. Pass a title_no with type=canvas to webtoon-series for episodes.
+
+### `webtoon_comment_replies`
+
+List the replies to a WEBTOON comment. Returns one page of replies to one WEBTOON (webtoons.com) episode comment, oldest first as the site's widget shows them, with the same fields as webtoon-comments plus the parent comment's reply counters. comment_id is a comment's id from webtoon-comments. A well-formed id with no replies returns an empty list. Page with next_cursor.
+
+### `webtoon_comments`
+
+List the comments on a WEBTOON episode. Returns one page of an episode's comments on WEBTOON (webtoons.com), newest first or as the site's TOP list, from the anonymous community API the site's own comment widget reads. Each comment carries its id, body, language, timestamps, like and dislike counts, reply counters, attachment sections, settings and the commenter's public profile block (display name, community ids, masked user id, creator flag). The first TOP page also returns the site's highlighted top_comments. Page with next_cursor; read replies with webtoon-comment-replies. An unknown episode is a 404.
+
+### `webtoon_creator`
+
+Get a WEBTOON creator profile and their titles. Returns one WEBTOON (webtoons.com) creator's public community profile (nickname, bio, profile image, follower count, social links, last post times) plus that creator's titles in one catalogue language (title number, type, genres, title, thumbnail, latest episode and registration time, co-authors, serialisation status and URL). creator_id is the last path segment of a /p/community/<lang>/u/<id> profile link; webtoon-series returns it for bylines that link to a profile. An unknown creator id is a 404.
+
+### `webtoon_episode_likes`
+
+Get exact like counts for WEBTOON episodes. Returns exact like counts for up to 100 episodes of one WEBTOON (webtoons.com) series in one call, from the same anonymous like-count request the series page makes. Pass the episode numbers as a comma-separated list; type selects the Originals (w_) or Canvas (c_) content id. Each row carries the episode number, the site's content id, the like count and has_like_record, which is false when the site has no like record for that id (an unknown episode, an unknown title or the wrong type).
+
+### `webtoon_episodes_feed`
+
+Get a WEBTOON series' newest episodes from its RSS feed. Returns a WEBTOON (webtoons.com) Originals series' RSS feed as metadata: the series title, description, URL, image and last build time, plus the newest twenty episodes with episode number, title, viewer URL, exact publication time and byline. The feed's panel images are never returned. Works for a title in any catalogue language. Only Originals publish a feed, and Canvas title numbers are a separate namespace, so pass an Originals title number; an unknown one is a 404. Costs two upstream reads: the series page to find the canonical feed path, then the feed.
 
 ### `webtoon_genre`
 
@@ -17643,6 +20251,10 @@ List every series in one WEBTOON genre. Returns one WEBTOON (webtoons.com) genre
 ### `webtoon_genres`
 
 List WEBTOON's complete genre taxonomy. Returns the complete WEBTOON (webtoons.com) genre list: 17 genres, each with its slug (pass it to webtoon-genre), display label and listing URL. This is the discovery endpoint for the genre parameter, so a caller never has to hard-code the set.
+
+### `webtoon_locales`
+
+List WEBTOON's catalogue languages. Returns the WEBTOON (webtoons.com) catalogue languages from the site's own hreflang links: each locale's language code (pass it as the language parameter of webtoon-genres, webtoon-genre, webtoon-originals, webtoon-rankings, webtoon-search, webtoon-canvas and webtoon-creator), its hreflang value and home URL, and whether the API supports it. Each language is a separate catalogue with its own titles, schedule, charts and genre set.
 
 ### `webtoon_originals`
 
@@ -17658,7 +20270,7 @@ Search WEBTOON series by keyword. Returns one page of WEBTOON (webtoons.com) sea
 
 ### `webtoon_series`
 
-Get a WEBTOON series with a page of its episode list. Returns one WEBTOON (webtoons.com) series: title, genre, authors, summary, cover, the site's own view and subscribe counters, the release-day line, and a ten-episode page window (episode number, title, release date, thumbnail, viewer URL, UP badge). Take title_no from any listing endpoint's card. The page window is fixed at ten episodes and WEBTOON publishes no total episode count, so has_next_page is a window-size signal, not an exact remaining count. An unknown title number is a 404. Panel images and Fast Pass state are never returned.
+Get a WEBTOON series with a page of its episode list. Returns one WEBTOON (webtoons.com) series: title, genre, authors, summary, cover, the site's own view and subscribe counters, the release-day line, and a ten-episode page window (episode number, title, release date, thumbnail, viewer URL, UP badge). Take title_no from any listing endpoint's card. The page window is fixed at ten episodes and WEBTOON publishes no total episode count, so has_next_page reads the page's own paginator (a full window with a later page linked), not an exact remaining count, and page reports the page actually served: a page past the end is served as the last page. An unknown title number is a 404. Pass type=canvas for a Canvas title number (a separate namespace); the response reports the title's catalogue language and type, each episode's like counter, and the creators whose bylines link to a community profile. Panel images and Fast Pass state are never returned.
 
 ### `wendys_categories`
 
@@ -17832,6 +20444,14 @@ Get a Wall Street Journal article's content. Returns one Wall Street Journal art
 
 Get a Wall Street Journal author's profile and recent articles. Returns one Wall Street Journal author's profile (name, job title, bio, and social links when available) and the recent articles listed on their author page, read directly from the live page. The author page sits behind the same access wall as article pages, so a nonexistent author slug returns 404.
 
+### `wta_coach`
+
+Get a WTA coach profile. Returns the native coach profile, including the players coached with their dates. Unknown IDs return 404.
+
+### `wta_coaches`
+
+List the WTA coach directory. Returns one native page of the WTA coach directory with its pageInfo: each coach's id, names, country, birth date and place, headshot, biography, career dates and metadata, ordered by last name. Every published field is kept.
+
 ### `wta_countries`
 
 Discover WTA ranking country and region codes. Returns the source codes and labels used by player rankings. ALL omits the nationality filter. Team race rankings do not have a country selector.
@@ -17840,9 +20460,57 @@ Discover WTA ranking country and region codes. Returns the source codes and labe
 
 Discover WTA match-feed state selectors. Lists the accepted native state query values and labels. Query states U,L,C differ from raw response MatchState values; response values are retained unchanged.
 
+### `wta_player`
+
+Get a WTA player's identity. Returns the native player record: id, first/last/full name, country code, date of birth and metadata. Unknown IDs return 404.
+
+### `wta_player_detailed`
+
+Get a WTA player's full profile. Returns the native detailed profile: the player record plus the complete published biography (career highlights, titles, win/loss records, rankings, prize money, physical and equipment details, residence, social links). Every source field is kept. Unknown IDs return 404.
+
+### `wta_player_head_to_head`
+
+Get the WTA head-to-head of two players. Returns the native head-to-head: both players' full biographies, the win/loss summary and every meeting with tournament, round, score, seeds, ranks and points. sort, surface and finals_only are native filters. An unknown player returns 404; two players who never met return an empty summary and meeting list.
+
+### `wta_player_matches`
+
+Get a WTA player's match history. Returns one native page of a player's match history, each match with tournament context, round, score, opponent and partner, seeds, ranks, entry types, points and prize money. Filters are native: type, year, tournament_group_id, surface and finals_only. The resource has no pageInfo; an exhausted page returns an empty matches list.
+
+### `wta_player_performance`
+
+Get a WTA player's performance summary. Returns the native career and year-to-date summary: singles/doubles wins, losses, titles and tournaments played, plus WTA 125 and ITF title counts, with the source's own key spelling. Takes no query parameters.
+
+### `wta_player_ranking_history`
+
+Get a WTA player's ranking history. Returns the native ranking history: weeklyRankings (singles, doubles and race ranks per publication), yearlyRankings (year-end ranks) and topRankingsYearByYear (best rank per year). from/to bound the window and aggregation selects which collections are filled; an unselected collection comes back empty.
+
+### `wta_player_records`
+
+Get a WTA player's career records. Returns the native career records: byTournamentLevel, byTournament and bySurface, each with matches played, wins, losses, win percentage, titles, finals and best result. type, surface and level are native filters. The full record is large (about 150 KB).
+
+### `wta_player_search`
+
+Search the WTA player directory. Returns one native page of the WTA player directory with its pageInfo. name is matched by the source against first, last and full names (case-insensitive, Unicode spellings matched); nationality takes a code from country discovery; sort orders by last name. Rows keep every published field, including date of birth. Use the returned id with the other player routes.
+
+### `wta_player_tournament_groups`
+
+List the WTA tournaments a player has played. Returns the native list of tournament groups (id, name, level, metadata) the player has played, optionally for one season. These ids feed tournament_group_id on the match history and the tournament routes.
+
+### `wta_player_year`
+
+Get a WTA player's season statistics. Returns the native season statistics for one player and year: serve/return counts and percentages, match count, ranks and the tour-wide AggregateData averages/maxima/minima. surface and finals_only are native filters. A season without statistics returns the player with no stats object.
+
 ### `wta_rankings`
 
 Get WTA player or team rankings. Returns native ranks, points, tournament counts, movement and player identity. Player views preserve the actual published rankedAt value. Team rows retain both players and do not fabricate a ranking date.
+
+### `wta_season_stats`
+
+Read a WTA season statistics table. Reads the native statistics resource for one source-menu year and statistic. Preserves every published player row and statistic value, including nulls; no percentage, rank or position is computed. Use season-stats/options for the current statistics years, which differ from calendar years. page is native zero-based paging; page_size maps to native pageSize. Defaults match the native list: page 0, size 20, sort asc. No player-name, surface or tournament filter is offered by this resource.
+
+### `wta_season_stats_options`
+
+Discover WTA season statistics options. Returns current native statistics years and complete supported statistic/direction choices. The statistics hub supplies its current year and canonical table link, and that table supplies the year menu and serving/returning metric choices. Years refresh automatically through a five-minute metadata cache; calendar-year availability is not substituted. Takes no query parameters.
 
 ### `wta_tournament`
 
@@ -17868,6 +20536,14 @@ Read a WTA tournament's published entry list. Returns every published event and 
 
 Discover WTA tournament calendar seasons. Returns every season currently offered by the tournament calendar, preserving source order. Historical calendar availability does not imply ranking-date availability.
 
+### `wta_tournament_standings`
+
+Read a WTA tournament's group-stage standings resource. Returns the native standings resource: the tournament season context and standingInfo. Every season sampled on 2026-11-28 (WTA Finals 2019-2026, BJK Cup 2019) published standingInfo null; a non-null value is passed through unchanged. Use the tournament calendar and season discovery for IDs and years.
+
+### `wta_tournament_winners`
+
+List a WTA tournament's champions by season. Returns the native champions list of one tournament group, newest season first: each season's tournament metadata with the singles champion and doubles team (player records and seeds). year narrows it to one season; a season without champions returns 404.
+
 ### `wta_tournaments`
 
 Get WTA tournament calendar events. Returns one native page of up to100 events for a discovered calendar season, including lower tiers when no level is supplied. Level and surface filter the upstream resource. Event levels can differ from tournament-group defaults. Raw pageInfo is preserved even when numPages is zero with additional entries. Winners, player biographies and match details are outside this metadata response.
@@ -17876,13 +20552,33 @@ Get WTA tournament calendar events. Returns one native page of up to100 events f
 
 Retrieve an X post. Returns a public X post by numeric post id, including author, text, visible metrics, and a quoted post preview when present.
 
+### `x_post_detail`
+
+Retrieve full public X post detail. Returns the rich public payload for one X post: full text (including long-form note text), creation time, language, author, complete interaction counts (replies, reposts, likes, bookmarks, quotes, views), media attachments with dimensions and video URLs, hashtags, mentions, expanded URLs, and a quoted-post preview. Use this when 'x_post''s smaller page-parsed payload is not enough; it reads the same public post X's logged-out client receives and does not require login.
+
 ### `x_profile`
 
 Retrieve an X profile. Returns the public profile of an X account by 'username', with or without a leading '@': name, description, location, avatar and banner images, creation date, verification flags, and 'metrics' for followers, following, posts, likes, listed and media. 'verified_type' and 'affiliate_label' appear only when the account has them. Returns 404 when the profile is not public.
 
+### `x_profile_highlights`
+
+List public X profile highlights. Returns a page of an X profile's curated 'highlights' timeline: the posts X selects for the profile's Highlights area, not the chronological timeline. This feed is curated rather than real-time and can lag the profile's newest posts. Pass 'next_cursor' back as 'cursor' to fetch the next page; a page with 'has_more: false' and no 'next_cursor' is the end of the list.
+
 ### `x_profile_posts`
 
 List public X profile posts. Returns posts present in the first public profile page payload for an X username. The endpoint does not paginate replies, media-only tabs, or search results.
+
+### `x_trending`
+
+List public X trending posts. Returns the posts in X's logged-out trending timeline, newest first as X serves them. This is a post feed, not a trends/topic list: the payload carries no trend names, ranks, or categories. X returns one fixed set per call (no pagination cursor) and may include fewer than twenty posts.
+
+### `x_trends`
+
+List X trending topics for a location. Returns X's trending topics for one WOEID location: each trend's name, the search query and URL X links it to, whether it is promoted, and X's tweet-volume estimate when X supplies one. This is the topics list that complements 'x_trending' (which returns posts); it is not a paginated search. 'woeid' defaults to '1' (Worldwide); discover the complete accepted value space with 'x_trends_locations'. X returns one fixed set per call (no cursor) with up to fifty trends, and 'tweet_volume' is null for many trends.
+
+### `x_trends_locations`
+
+List or resolve X trends locations. Without coordinates, returns X's complete trends location catalog: each location's name, WOEID, place type, parent WOEID, country and ISO country code. Pass those WOEIDs to 'x_trends' for that location's trending topics. With both 'lat' and 'long', resolves the single nearest catalog location instead of listing the catalog; both coordinates are required together.
 
 ### `xbox_browse`
 
@@ -17926,19 +20622,19 @@ Get XDA RSS sections. Lists the XDA sections accepted by 'xda-headlines', includ
 
 ### `xiaohongshu_explore`
 
-Anonymous Xiaohongshu explore/channel feed. Returns one page of the anonymous Xiaohongshu explore feed as normalized note cards: note id, a ready-to-call note_url carrying its short-lived xsec_token, type, title, cover image, like count, and a public author card. Omit channel_id for the upstream default recommendation feed; use channel_id with an id from the channels list returned by this endpoint for a category feed. The upstream serves one server-rendered page per channel (typically 20-33 cards) and has no credential-free cursor, so there is no pagination. Search, user profiles, comments, and note detail without a feed token are not available on this anonymous surface. The xsec_token in note_url is short-lived; call /xiaohongshu/note promptly with the returned note_url, and re-run this endpoint for a fresh token when it expires.
+Anonymous Xiaohongshu explore/channel feed. Returns one page of the anonymous Xiaohongshu explore feed as normalized note cards: note id, a note_url carrying its short-lived xsec_token, type, title, cover image, like count, a public author card, and the site that produced the cards. Omit channel_id for the upstream default recommendation feed; use channel_id with an id from the channels list returned by this endpoint for a category feed. The upstream serves one server-rendered page per channel (typically 20-35 cards) and has no credential-free cursor, so there is no pagination. Search, user profiles, comments, and note detail without a feed token are not available on this anonymous surface. The xsec_token in note_url is short-lived; call /xiaohongshu/note promptly with the returned note_url, and re-run this endpoint for a fresh token when it expires. The mainland site serves its feed only to mainland-China network regions and redirects everyone else to its international sibling, so source chooses which site answers: mainland (default) reads only the mainland feed and reports that regional redirect as an upstream 503; international reads only the international feed; auto reads the mainland feed and falls back to the international one only when that regional redirect is the reason it failed. The response's source field always names the site that actually answered, and the two sites are different corpora with no shared notes, so a caller that needs mainland cards must not accept source=rednote. International cards carry https://www.rednote.com/discovery/item/<id> note_urls, which /xiaohongshu/note does not accept; read them with /rednote/note.
 
 ### `xiaohongshu_note`
 
-Anonymous Xiaohongshu note detail. Returns one public Xiaohongshu note normalized from the site's server-rendered page state: note id, type, title, description text (including hashtags), topic tags, image URLs, an optional stable video URL with duration, publish time, author card, and public interaction counters. Pass url with the note_url returned by /xiaohongshu/explore. The URL must be an xiaohongshu.com /explore/<id> or /discovery/item/<id> link carrying its xsec_token; a note id alone is not accessible anonymously, and a stale token returns not-found, so re-run /xiaohongshu/explore to mint a fresh one. Comments are not included because the anonymous page state does not carry them.
+Anonymous Xiaohongshu note detail. Returns one public Xiaohongshu note normalized from the site's server-rendered page state: note id, type, title, description text (including hashtags), topic tags, image URLs, an optional stable video URL with duration, publish time, author card, and public interaction counters. Pass url with the note_url returned by /xiaohongshu/explore. The URL must be an xiaohongshu.com /explore/<id> or /discovery/item/<id> link carrying its xsec_token; a note id alone is not accessible anonymously, and a stale token returns not-found, so re-run /xiaohongshu/explore to mint a fresh one. Comments are not included because the anonymous page state does not carry them. Note detail is served to the mainland-China network region only; a request from another region is reported as an upstream error, distinct from the not-found a stale token returns.
 
 ### `xiaohongshu_note_comments`
 
-Anonymous Xiaohongshu note comments. Returns one page of a public note's comments using a browser-minted signed request, with no account or login. Pass the note_url returned by /xiaohongshu/explore (it carries the required xsec_token). Each item includes the comment id, text, like/sub-comment counters, creation time, IP location when the site exposes it, a public author card, and up to five replies. has_more and cursor continue pagination: pass the returned cursor to fetch the next page. Comments are read from the anonymous signed API, so a stale note token returns an upstream error; re-run /xiaohongshu/explore for a fresh note_url. Search results and profiles are not exposed because they require login.
+Anonymous Xiaohongshu note comments. Returns one page of a public note's comments using a browser-minted signed request, with no account or login. Pass the note_url returned by /xiaohongshu/explore (it carries the required xsec_token). Each item includes the comment id, text, like/sub-comment counters, creation time, IP location when the site exposes it, a public author card, and up to five replies. has_more and cursor continue pagination: pass the returned cursor to fetch the next page. Comments are read from the anonymous signed API, so a stale note token returns an upstream error; re-run /xiaohongshu/explore for a fresh note_url. Search results and profiles are not exposed because they require login. Comments are served to the mainland-China network region only; another region is reported as an upstream error.
 
 ### `xiaohongshu_search_suggest`
 
-Anonymous Xiaohongshu search suggestions. Returns search suggestions for a partially typed keyword using a browser-minted signed request. Suggestions come from the site's own anonymous suggestion API and require no account or login. Each item carries the suggested text plus optional highlight flags and the suggestion's search type. Only the suggestion list is returned; search *results* need a logged-in session and are not exposed. The signer is a shared browser worker, so this endpoint is slower than the plain page endpoints (roughly a browser-backed request, not a single HTTP call); if no signer worker is available it returns 503.
+Anonymous Xiaohongshu search suggestions. Returns search suggestions for a partially typed keyword using a browser-minted signed request. Suggestions come from the site's own anonymous suggestion API and require no account or login. Each item carries the suggested text plus optional highlight flags and the suggestion's search type. Only the suggestion list is returned; search *results* need a logged-in session and are not exposed. The signer is a shared browser worker, so this endpoint is slower than the plain page endpoints (roughly a browser-backed request, not a single HTTP call); if no signer worker is available it returns 503. Suggestions are served to the mainland-China network region only; another region is reported as an upstream error.
 
 ### `yahoo_autos_article`
 
@@ -18530,7 +21226,7 @@ Search Yelp businesses. Searches Yelp businesses for a term and location.
 
 ### `yoox_categories`
 
-List YOOX categories. Lists YOOX categories grouped by department ('women', 'men' and 'kids'), each with its name, slug and URL. Every category slug is valid as 'category' in YOOX search. Calls can take up to about 80 seconds, and a call that cannot finish, or one made while YOOX shows its maintenance page, returns '503'.
+List YOOX categories. Lists YOOX categories grouped by department ('women', 'men' and 'kids'), each with its name, slug and URL. Every category slug is valid as 'category' in YOOX search. The department pages are read together; if YOOX refuses some of them, the response holds the rest, sets 'partial' to true and names the missing ones in 'unavailable_departments'. Calls can take up to about 80 seconds, and a call that reads no department, including while YOOX shows its maintenance page, returns '503'.
 
 ### `yoox_designers`
 
@@ -18703,6 +21399,30 @@ Get ZDNet top stories. Returns the latest ZDNet top stories with no parameters. 
 ### `zdnet_sections`
 
 Get ZDNet sections. Lists the ZDNet topic and content-type sections accepted by 'zdnet-headlines', such as 'artificial-intelligence', 'security', 'smartphones', 'vpn', 'how-to' and 'deals'. Each has a 'slug', a display 'name' and a feed 'url'. Takes no parameters.
+
+### `zedge_browse`
+
+Browse Zedge wallpapers, ringtones or notification sounds. Returns one page of Zedge's public catalog with the same filters as zedge.net's browse pages: categories (see zedge-categories), tags/keywords, wallpaper colors, sort, free/paid or credit price range, audio duration and uploader type. Metadata and image links only; audio download URLs and asset bytes are never returned. Follow 'next' while 'has_more' is true.
+
+### `zedge_categories`
+
+List Zedge categories. Lists the category ids zedge-browse accepts, per catalog (wallpapers have 24, ringtones and notification sounds 28), straight from Zedge's own category query.
+
+### `zedge_creators`
+
+Search Zedge creators. Returns one page of public Zedge uploader profiles (name, avatar, verified flag, profile link), optionally matching a keyword.
+
+### `zedge_item`
+
+Get a Zedge item. Returns public metadata for one Zedge wallpaper, ringtone, notification sound or live wallpaper: title, description, category, tags, upload date, download count, price and creator. No asset bytes or download URLs.
+
+### `zedge_tags`
+
+Suggest Zedge tags. Returns Zedge's own tag suggestions for a partial keyword. Pass a suggestion to zedge-browse 'tags'.
+
+### `zedge_trending_searches`
+
+List Zedge trending searches. Returns Zedge's current trending search keywords for each catalog (wallpapers, live wallpapers, ringtones, notification sounds).
 
 ### `zillow_autocomplete`
 
