@@ -1,6 +1,6 @@
 # Crawlora MCP tool catalog
 
-Every tool the Crawlora MCP server exposes (5373), generated from [`tools.json`](./tools.json); do not edit manually. See the [README](./README.md) for setup and an index by platform.
+Every tool the Crawlora MCP server exposes (5405), generated from [`tools.json`](./tools.json); do not edit manually. See the [README](./README.md) for setup and an index by platform.
 
 ## Tools
 
@@ -2040,6 +2040,22 @@ Get a Chess.com club profile. Returns the public profile data for one caller-sel
 
 Get Chess.com country metadata. Returns the Published-Data API country profile fields only: self URL, country name, and code. Player and club indexes are not requested. This independent service is not affiliated with Chess.com.
 
+### `chesscom_country_clubs`
+
+List Chess.com clubs for a country. Returns the Published-Data API URLs of the clubs Chess.com lists for one country or Chess.com region code. Feed a club URL ID to the club routes. This standalone service is not affiliated with Chess.com. Do not use these results for AI model training or dataset creation.
+
+### `chesscom_country_players`
+
+List Chess.com players for a country. Returns the usernames Chess.com lists for one country or Chess.com region code. The source caps large countries (the International XX list returns 10,000 usernames with a source comment). This standalone service is not affiliated with Chess.com. Do not use these results for AI model training or dataset creation.
+
+### `chesscom_enums`
+
+List Chess.com enum values. Returns the closed value sets the Chess.com routes accept: the ten titles for /chesscom/titled/{title}, the eleven leaderboard sections for the leaderboards section filter, and the Chess.com region codes (XA Canary Islands, XB Basque Country, XC Catalonia, XE England, XG Galicia, XK Kosovo, XO Olympic, XP Paralympic, XS Scotland, XT Chinese Taipei, XW Wales, XX International) accepted beside ISO 3166-1 codes by the country routes. No source request is made.
+
+### `chesscom_leaderboards`
+
+Get Chess.com leaderboards. Returns the top 50 players of every Chess.com leaderboard section (daily, daily960, live_rapid, live_blitz, live_bullet, live_bughouse, live_blitz960, live_threecheck, tactics, rush, battle) with every published field: rank, score, username, name, title, country, avatar, trend and win/loss/draw counts. The optional section filter returns one section only; the full response is about 290 KB. This standalone service is not affiliated with Chess.com. Do not use these results for AI model training or dataset creation.
+
 ### `chesscom_match`
 
 Get a Chess.com team match. Returns the public source details for one caller-selected team match ID. This standalone service is not affiliated with Chess.com. Do not use these results for AI model training or dataset creation.
@@ -2115,6 +2131,14 @@ Chess.com daily puzzle. Returns the current public Chess.com puzzle, including i
 ### `chesscom_puzzle_random`
 
 Chess.com random daily puzzle. Returns one random public Chess.com daily puzzle using the upstream /pub/puzzle/random resource. The upstream may cache its random choice briefly. No player/account data is requested. This independent service is not affiliated with Chess.com.
+
+### `chesscom_streamers`
+
+List Chess.com streamers. Returns the Chess.com streamer directory with every published field: username, avatar, profile URL, Twitch URL, live flag, community-streamer flag and per-platform stream and channel URLs. The response is about 235 KB. This standalone service is not affiliated with Chess.com. Do not use these results for AI model training or dataset creation.
+
+### `chesscom_titled_players`
+
+List Chess.com titled players. Returns the usernames of every Chess.com account holding one title (GM, WGM, IM, WIM, FM, WFM, NM, WNM, CM or WCM). Feed a username to the player routes for its profile. This standalone service is not affiliated with Chess.com. Do not use these results for AI model training or dataset creation.
 
 ### `chesscom_tournament`
 
@@ -9992,13 +10016,57 @@ Discover Levels.fyi sitemap links and pages. Reads one Levels.fyi sitemap docume
 
 Read the Levels.fyi top-paying companies for a job family. Returns the source's own ranking of companies by median total compensation for one job family and country: rank order in source order, with each company's name, slug, median total compensation and icon. Pass a job_family_slug from levelsfyi-job-families and a country_id from levelsfyi-locations, which the source requires (it answers 400 without one, so there is no default market). An unknown job family is an honest empty ranking rather than an error.
 
+### `lichess_broadcast`
+
+Get a Lichess broadcast tournament. Returns one official broadcast tournament by its eight-character ID: tour metadata and description, every round with its ID, slug, start time and state, the default round ID, and player photos keyed by FIDE ID. Requests use the shared cross-replica serial gate and honor Lichess's 60-second minimum cooldown after HTTP 429.
+
+### `lichess_broadcast_round`
+
+Get a Lichess broadcast round. Returns one broadcast round by its eight-character round ID: round state and times, the parent tour, the study settings and every game with players (name, title, rating, FIDE ID, federation, clock), current FEN, last move and status. The source URL's tournament and round slugs are ignored by Lichess, so only the round ID is accepted. Person-level records (usernames, names, ratings) are returned as published under the maintainer's 2026-11-23 approval. Requests use the shared cross-replica serial gate and honor Lichess's 60-second minimum cooldown after HTTP 429.
+
+### `lichess_broadcast_round_pgn`
+
+Export a Lichess broadcast round as PGN. Returns the PGN of every game in one broadcast round, with the number of games. clocks and comments (both default true) control the [%clk] and analysis comments. The export is bounded by the service's 8 MB response cap. Requests use the shared cross-replica serial gate and honor Lichess's 60-second minimum cooldown after HTTP 429.
+
+### `lichess_broadcasts_search`
+
+Search Lichess broadcasts. Searches Lichess's official broadcast tournaments by free-text term and returns the source paginated results (24 per page, pages 1 through 20) with tour and round records. Requests use the shared cross-replica serial gate and honor Lichess's 60-second minimum cooldown after HTTP 429.
+
+### `lichess_broadcasts_top`
+
+List top Lichess broadcasts. Returns Lichess's official over-the-board broadcast listing: active and upcoming events on page 1 and paginated past events (24 per page, pages 1 through 5; Lichess rejects deeper pages as too old). Each item carries the source tour ID, name, slug, info (format, time control, location, players), tier, dates, image and current round. Requests use the shared cross-replica serial gate and honor Lichess's 60-second minimum cooldown after HTTP 429.
+
 ### `lichess_cloud_eval`
 
 Get a cached Lichess cloud evaluation. Returns the source's cached evaluation for one position. The API is public and position-based; it does not return player or game-account records. The source recommends requesting individual positions rather than using this route for bulk downloads.
 
+### `lichess_crosstable`
+
+Get the Lichess crosstable of two users. Returns the all-time head-to-head score of two users: each user's points and the total number of games. Person-level records (usernames, names, ratings) are returned as published under the maintainer's 2026-11-23 approval. Requests use the shared cross-replica serial gate and honor Lichess's 60-second minimum cooldown after HTTP 429.
+
 ### `lichess_enums`
 
-List Lichess public read enums. Returns the complete closed difficulty, side-to-move, tablebase and cloud-evaluation variant, standard DTC, and batch-size values from the current public API specification. Puzzle angle/theme is an open source string; Lichess does not expose a finite theme catalog in the REST API.
+List Lichess public read enums. Returns the complete closed difficulty, side-to-move, tablebase and cloud-evaluation variant, standard DTC, and batch-size values from the current public API specification, plus leaderboard_perf_types (the 13 /lichess/leaderboard perfType values), user_perf_types (the 14 /lichess/user/perf perf values), swiss_statuses (created, started, finished for /lichess/team/swiss) and ranges (minimum, maximum and default of every bounded numeric gap-route parameter). Puzzle angle/theme is an open source string; Lichess does not expose a finite theme catalog in the REST API.
+
+### `lichess_fide_player`
+
+Get a FIDE player record. Returns Lichess's copy of one public FIDE player record by FIDE ID: name, federation, birth year, title, gender, standard/rapid/blitz ratings and photo. Person-level records (usernames, names, ratings) are returned as published under the maintainer's 2026-11-23 approval. Requests use the shared cross-replica serial gate and honor Lichess's 60-second minimum cooldown after HTTP 429.
+
+### `lichess_fide_search`
+
+Search FIDE players. Searches Lichess's copy of the FIDE player directory by name and returns matching records with FIDE ID, name, federation, birth year, title and ratings. Person-level records (usernames, names, ratings) are returned as published under the maintainer's 2026-11-23 approval. Requests use the shared cross-replica serial gate and honor Lichess's 60-second minimum cooldown after HTTP 429.
+
+### `lichess_leaderboard`
+
+Get a Lichess leaderboard. Returns the top nb (1 through 100) players of one speed or variant leaderboard. perfType is one of ultraBullet, bullet, blitz, rapid, classical, chess960, crazyhouse, antichess, atomic, horde, kingOfTheHill, racingKings, threeCheck; correspondence has no leaderboard. Person-level records (usernames, names, ratings) are returned as published under the maintainer's 2026-11-23 approval. Requests use the shared cross-replica serial gate and honor Lichess's 60-second minimum cooldown after HTTP 429.
+
+### `lichess_leaderboards`
+
+List Lichess top-10 leaderboards. Returns the top 10 players of every Lichess speed and variant (bullet, blitz, rapid, classical, ultraBullet and the variants), each with username, title and the perf's rating and progress. Person-level records (usernames, names, ratings) are returned as published under the maintainer's 2026-11-23 approval. Requests use the shared cross-replica serial gate and honor Lichess's 60-second minimum cooldown after HTTP 429.
+
+### `lichess_opening_masters`
+
+Query the Lichess masters opening explorer. Returns masters-database opening statistics for a position: white/draw/black totals, the most common next moves with average rating, the opening name and top games with player names and ratings. fen (default start position) plus optional UCI play moves select the position; since/until bound the month range; moves (0 through 256, default 12) and topGames (0 through 15, default 15) bound the lists. Anonymous in-cluster access was verified on 2026-11-28. Requests use the shared cross-replica serial gate and honor Lichess's 60-second minimum cooldown after HTTP 429.
 
 ### `lichess_puzzle`
 
@@ -10032,9 +10100,53 @@ Get the Lichess server version. Returns the deployed Lichess server build date a
 
 List public Lichess simultaneous exhibitions. Returns public created, started, and finished Simuls with source variants, lifecycle fields, applicant/pairing counts, host ID/name/rating/online state, and user-authored name/text fields. Only pending listings are OAuth-specific and are omitted. Requests use the shared serial gate and honor Lichess's 60-second minimum cooldown after 429.
 
+### `lichess_swiss`
+
+Get a Lichess Swiss tournament. Returns one Swiss tournament by its eight-character ID: creator, start time, name, clock, variant, round progress, player counts, status, next round and entry conditions. Requests use the shared cross-replica serial gate and honor Lichess's 60-second minimum cooldown after HTTP 429.
+
 ### `lichess_tablebase`
 
 Query the Lichess tablebase. Returns tablebase information and legal moves for one FEN using the selected public ruleset. Supported variants are standard, atomic, and antichess. No game or player account is involved.
+
+### `lichess_team_swiss`
+
+List a Lichess team's Swiss tournaments. Returns a team's Swiss tournaments from the source NDJSON stream, bounded by max (1 through 100, default 100). Optional filters: status (created, started, finished), createdBy (username) and exact name. Requests use the shared cross-replica serial gate and honor Lichess's 60-second minimum cooldown after HTTP 429.
+
+### `lichess_teams`
+
+List popular Lichess teams. Returns the source's paginated list of popular teams (15 per page) with team ID, name, description, open state, leader(s), member count and flair, plus page and result counts. Requests use the shared cross-replica serial gate and honor Lichess's 60-second minimum cooldown after HTTP 429.
+
+### `lichess_teams_search`
+
+Search Lichess teams. Searches Lichess teams by keyword (sent upstream as text) and returns the paginated team records (15 per page) with page and result counts. Requests use the shared cross-replica serial gate and honor Lichess's 60-second minimum cooldown after HTTP 429.
+
+### `lichess_tournament`
+
+Get a Lichess Arena tournament. Returns one Arena tournament by its eight-character ID: settings, podium, current duels, statistics and one page of the standings (page 1 through 200, 10 players per page). Person-level records (usernames, names, ratings) are returned as published under the maintainer's 2026-11-23 approval. Requests use the shared cross-replica serial gate and honor Lichess's 60-second minimum cooldown after HTTP 429.
+
+### `lichess_tournament_results`
+
+Get Lichess Arena tournament results. Returns an Arena tournament's ranked players (rank, score, rating, username, title, flair, performance) from the source NDJSON stream, bounded by nb (1 through 200, default 100). sheet adds each player's score sheet. Person-level records (usernames, names, ratings) are returned as published under the maintainer's 2026-11-23 approval. Requests use the shared cross-replica serial gate and honor Lichess's 60-second minimum cooldown after HTTP 429.
+
+### `lichess_tournaments`
+
+List current Lichess Arena tournaments. Returns the source's created, started and finished Arena tournament lists with IDs, creator, clock, variant, perf, schedule, player counts, start/finish times and finished-event winners. Requests use the shared cross-replica serial gate and honor Lichess's 60-second minimum cooldown after HTTP 429.
+
+### `lichess_tv_channels`
+
+List Lichess TV channels. Returns every Lichess TV channel (best, the speeds, the variants, bot and computer) with the featured game's ID, color, rating and player. Person-level records (usernames, names, ratings) are returned as published under the maintainer's 2026-11-23 approval. Requests use the shared cross-replica serial gate and honor Lichess's 60-second minimum cooldown after HTTP 429.
+
+### `lichess_user`
+
+Get a Lichess user profile. Returns one public Lichess user: ID, username, perfs, flair, title, created/seen times, play time, counts, profile, streamer and patron state. trophies adds trophies, rank adds global ranks per perf and profile=false omits the profile block. Person-level records (usernames, names, ratings) are returned as published under the maintainer's 2026-11-23 approval. Requests use the shared cross-replica serial gate and honor Lichess's 60-second minimum cooldown after HTTP 429.
+
+### `lichess_user_perf`
+
+Get a Lichess user's perf statistics. Returns one user's statistics for one perf: Glicko rating and deviation, game count, progress, rank, percentile, highest/lowest ratings, best wins, worst losses, result counts and streaks. perf is one of ultraBullet, bullet, blitz, rapid, classical, correspondence, chess960, crazyhouse, antichess, atomic, horde, kingOfTheHill, racingKings, threeCheck. Person-level records (usernames, names, ratings) are returned as published under the maintainer's 2026-11-23 approval. Requests use the shared cross-replica serial gate and honor Lichess's 60-second minimum cooldown after HTTP 429.
+
+### `lichess_user_rating_history`
+
+Get a Lichess user's rating history. Returns one user's rating history per perf as the source's [year, month (0-based), day, rating] points. Users without rated history return an empty list. Person-level records (usernames, names, ratings) are returned as published under the maintainer's 2026-11-23 approval. Requests use the shared cross-replica serial gate and honor Lichess's 60-second minimum cooldown after HTTP 429.
 
 ### `limitless_card`
 
@@ -19671,6 +19783,22 @@ Get an UberEats store menu. Returns the full menu for an UberEats store: section
 ### `ubereats_store_reviews`
 
 Get UberEats store reviews. Returns the reviews snapshot embedded in an UberEats store page: aggregate rating, review count, and a sample of recent reviews (reviewer name, text, and relative/absolute date). This is a single on-page snapshot, not a full paginated feed. A store with no written reviews returns an empty reviews list.
+
+### `ufc_event`
+
+Get one UFC event's full fight card. Returns one event's complete fight card from the UFC live-stats feed the www.ufc.com event pages load (d29dxerjsp82wz.cloudfront.net/api/v3/event/live/{event_fmid}.json). event is either an event page slug from /ufc/events (resolved through the event page's own drupalSettings.eventLiveStats.event_fmid) or the numeric event id directly. The feed's LiveEventDetail object is returned unchanged: event id, name, start time, time zone, status, organization and location, and the FightCard array with each fight's FightId (the value /ufc/fights/{fight_id} accepts), order, status, card segment with its start time and broadcaster, both fighters (names, birthplace, fighting-out-of, record, date of birth, age, stance, weight, height, reach, UFC athlete link, weight classes, corner, weigh-in, outcome and bonus flags), the result (method, ending round, time, strike, target, position, submission, notes, fight-of-the-night and judges' fight scores), weight class, accolades, referee, rule set and the FightNightTracking action log. An unknown slug or id is 404.
+
+### `ufc_events`
+
+List UFC events from the www.ufc.com events directory. Returns one page of the www.ufc.com/events directory: the upcoming events list (served on page 0 only) and eight past events per page, newest first. Each event card carries the event slug (the value /ufc/events/{event} accepts), URL, site node id, headline, the displayed date line, main card, prelims and early prelims start times (displayed text and Unix seconds), venue, city, state or province and country, the event id from the card's Fight Card link when present (past events), the displayed action links, the card's bout carousel (segment, bout label and corner headshot images) and the How to Watch start times and ticket sale windows the card lists. page is the directory's own zero-based Load More page (0 to 1000); the source renders a Load More link on every page, so an empty past list marks the end of the directory (page 100 held UFC 1 on 2026-11-28). The directory has no other filters.
+
+### `ufc_fight`
+
+Get one UFC fight's live statistics. Returns one fight's document from the UFC live-stats feed (d29dxerjsp82wz.cloudfront.net/api/v3/fight/live/{fight_id}.json), unchanged: the event summary, FightId, order, status, the OfficialStats flag, card segment fields, both fighters, the result including the judges' per-round RoundScores, weight class, accolades, referee, rule set, FightStats (per-fighter fight totals: knockdowns, total, significant, head, body, leg, distance, clinch and ground strikes attempted and landed with accuracy, takedowns, submission attempts, reversals and the position and control times) and RoundStats (the same statistics per fighter per round). fight_id is a FightId from a /ufc/events/{event} fight card; an upcoming fight returns empty statistics arrays and an unknown id is 404.
+
+### `ufc_rankings`
+
+Get the official UFC rankings. Returns the www.ufc.com/rankings page's two ranking systems as the page renders them: "media" (the media-panel rankings, 13 tables: men's and women's pound-for-pound plus 11 weight divisions) and "meta" (the data-model META rankings, 11 weight-division tables). Each table carries the displayed division name, the caption athlete (the division champion with its displayed designation, or the pound-for-pound top rank), and every ranked row in page order with the displayed rank (co-ranked rows are kept, never collapsed), athlete name, athlete slug and profile URL, and the displayed movement indicator (increase or decrease with the number of places, or the NR not-previously-ranked marker). Each system also carries its displayed last-updated note and the page's own methodology text. The page has no filters or pagination.
 
 ### `ufcstats_stat_leaders`
 
