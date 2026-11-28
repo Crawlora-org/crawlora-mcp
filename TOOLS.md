@@ -1,6 +1,6 @@
 # Crawlora MCP tool catalog
 
-Every tool the Crawlora MCP server exposes (5364), generated from [`tools.json`](./tools.json); do not edit manually. See the [README](./README.md) for setup and an index by platform.
+Every tool the Crawlora MCP server exposes (5373), generated from [`tools.json`](./tools.json); do not edit manually. See the [README](./README.md) for setup and an index by platform.
 
 ## Tools
 
@@ -11764,6 +11764,10 @@ Get National Post top stories. Returns the latest 10 National Post stories acros
 
 Get National Post sections. Lists the 45 National Post section slugs accepted by 'nationalpost-headlines', such as 'canada', 'opinion', 'hockey' and 'gift-guide', each with its display 'name' and category page 'url'. Links that leave nationalpost.com (Financial Post, Driving.ca, puzzles, classifieds, e-paper) and the paid Sponsored categories are not included.
 
+### `nba_all_time_leaders`
+
+NBA all-time leader grids. Returns the all-time leaders for nineteen statistics at once: one table per statistic (GPLeaders, PTSLeaders, ASTLeaders, STLLeaders, OREBLeaders, DREBLeaders, REBLeaders, BLKLeaders, FGMLeaders, FGALeaders, FG_PCTLeaders, TOVLeaders, FG3MLeaders, FG3ALeaders, FG3_PCTLeaders, PFLeaders, FTMLeaders, FTALeaders and FT_PCTLeaders), each row carrying PLAYER_ID, PLAYER_NAME, the statistic, its rank and IS_ACTIVE_FLAG. top_x sets how many players each table lists.
+
 ### `nba_box_score`
 
 NBA traditional box score for one game. Returns the traditional box score for one game: both teams and, per team, one row per player with player id, name, jersey number, position, starter flag, minutes, points, rebounds, assists and field goals made. The player ids are the source's stable player identity used by the player-statistics routes.
@@ -11779,6 +11783,10 @@ NBA defensive box score. Returns the v2 defensive box score for one game: each t
 ### `nba_box_score_four_factors`
 
 NBA four-factors box score for one game. Returns the four-factors box score for one game. Verified statistic keys are effectiveFieldGoalPercentage, freeThrowAttemptRate, teamTurnoverPercentage, offensiveReboundPercentage, oppEffectiveFieldGoalPercentage and oppFreeThrowAttemptRate.
+
+### `nba_box_score_matchups`
+
+NBA player-versus-player defensive matchups for one game. Returns the tracked defensive matchups for one game. For each team, every offensive player lists the defenders who guarded him, and each pairing carries the source's own statistics keys: matchupMinutes, matchupMinutesSort, partialPossessions, percentageDefenderTotalTime, percentageOffensiveTotalTime, percentageTotalTimeBothOn, switchesOn, playerPoints, teamPoints, matchupAssists, matchupPotentialAssists, matchupTurnovers, matchupBlocks, the matchup field-goal, three-point and free-throw counts and percentages, helpBlocks, the help field-goal counts and shootingFouls. The upstream ignores period filters on this class, so the whole game is always returned.
 
 ### `nba_box_score_misc`
 
@@ -11804,9 +11812,25 @@ NBA usage box score for one game. Returns the usage box score for one game: each
 
 NBA league-wide player listing for a season. Returns the league's complete player listing for a season (the CommonAllPlayers table). Verified columns are PERSON_ID, DISPLAY_FIRST_LAST, ROSTERSTATUS, TEAM_ID, TEAM_NAME, TEAM_ABBREVIATION and PLAYERCODE. This is the widest player listing in the family; use nba-players when you want the index with roster attributes, and this route when you need the historical-to-current player set.
 
+### `nba_cup_standings`
+
+NBA Cup (in-season tournament) standings. Returns the NBA Cup standings for one season: every team with its conference, Cup group, clinch indicator and flags (clinchedIstKnockout, clinchedIstGroup, clinchedIstWildcard), group, wildcard and knockout ranks, wins, losses, pct, games behind, point differential, points for and against, and its Cup games with opponent, location, status and outcome. Team rows keep the source's own keys. The first Cup season was 2023-24.
+
 ### `nba_draft_combine_anthro`
 
 NBA draft combine anthropometric measurements. Returns one draft class's combine anthropometric measurements (the DraftCombinePlayerAnthro table). Verified columns are PLAYER_ID, FIRST_NAME, LAST_NAME, POSITION, HEIGHT_WO_SHOES, WEIGHT, WINGSPAN, STANDING_REACH, HAND_LENGTH and HAND_WIDTH. The draft year is required: the endpoint has no all-years mode that was verified.
+
+### `nba_draft_combine_drills`
+
+NBA draft combine strength and agility drills. Returns the draft combine drill results for one draft class: one row per prospect with TEMP_PLAYER_ID, PLAYER_ID, FIRST_NAME, LAST_NAME, PLAYER_NAME, POSITION, STANDING_VERTICAL_LEAP, MAX_VERTICAL_LEAP, LANE_AGILITY_TIME, MODIFIED_LANE_AGILITY_TIME, THREE_QUARTER_SPRINT and BENCH_PRESS. A prospect who skipped a drill has a null value.
+
+### `nba_draft_combine_spot_shooting`
+
+NBA draft combine spot shooting. Returns the draft combine shooting results for one draft class: one row per prospect with TEMP_PLAYER_ID, PLAYER_ID, FIRST_NAME, LAST_NAME, PLAYER_NAME and POSITION, then made, attempted and percentage columns for each court spot (corner left, break left, top of the key, break right, corner right) at fifteen-foot, college and NBA range, for example FIFTEEN_CORNER_LEFT_MADE, COLLEGE_TOP_KEY_MADE and NBA_BREAK_RIGHT_MADE, followed by the off-dribble and on-the-move drill columns. Columns keep the source's own names.
+
+### `nba_draft_history`
+
+NBA draft history. Returns draft picks, one row per pick, with PERSON_ID, PLAYER_NAME, SEASON, ROUND_NUMBER, ROUND_PICK, OVERALL_PICK, DRAFT_TYPE, the drafting team (TEAM_ID, TEAM_CITY, TEAM_NAME, TEAM_ABBREVIATION), the player's ORGANIZATION and ORGANIZATION_TYPE, and PLAYER_PROFILE_FLAG. Omit season to list every draft since 1947; each optional filter narrows the list.
 
 ### `nba_enums`
 
@@ -11819,6 +11843,14 @@ NBA franchise history, including defunct teams. Returns every franchise's histor
 ### `nba_game_detail`
 
 NBA game summary detail from nba.com. Returns one game's summary detail from nba.com's game page, read from the page's embedded JSON state: status and clock, game duration, attendance and sellout flag, venue id, name, city, state, country and timezone, the officiating crew with names and jersey numbers, series text, and each team's per-period scoring with a derived game total. Use nba-box-score for per-player statistics; this route is the game-level summary the box score does not carry.
+
+### `nba_game_finder`
+
+NBA league game finder. Searches NBA games and returns one row per team-game (player_or_team=T, the default) or per player-game (P) with SEASON_ID, TEAM_ID, TEAM_ABBREVIATION, TEAM_NAME, GAME_ID, GAME_DATE, MATCHUP, WL, MIN and the full box-score line (PTS, FGM, FGA, FG_PCT, FG3M, FG3A, FG3_PCT, FTM, FTA, FT_PCT, OREB, DREB, REB, AST, STL, BLK, TOV, PF, PLUS_MINUS); player rows add PLAYER_ID and PLAYER_NAME. Every filter is optional and each one changed the result in a differential replay. The gt_ (inclusive at-least), lt_ (strict below) and eq_ thresholds compare individual player box-score lines, also in team mode, where a team-game row is kept when one of its players meets the threshold.
+
+### `nba_game_rotation`
+
+NBA game substitution rotation. Returns each team's player stints for one game: one row per stint with the player's check-in and check-out times (IN_TIME_REAL and OUT_TIME_REAL, in tenths of a second from tip-off), the points he scored during the stint (PLAYER_PTS), the team's point differential over it (PT_DIFF) and his usage rate (USG_PCT). The response holds two tables, AwayTeam and HomeTeam, keyed by the source's own column names. A game id the source does not know answers 200 with empty tables.
 
 ### `nba_games`
 
@@ -11847,6 +11879,10 @@ Returns the league's team hustle table: contested shots, deflections, charges dr
 ### `nba_league_game_log`
 
 NBA game log for a season, by team or by player. Returns every game in a season as the league's game log. With player_or_team=T each row is one team-game and carries GAME_ID, TEAM_ID, GAME_DATE, MATCHUP, WL, MIN, PTS, PLUS_MINUS and VIDEO_AVAILABLE; with player_or_team=P each row is one player-game (the same identity columns plus PLAYER_ID and PLAYER_NAME) and the payload grows to several hundred KB. direction orders the log newest-first (DESC) or chronologically (ASC).
+
+### `nba_league_leaders`
+
+NBA league leaders over every category, aggregation, pool and season type. Returns the league-leaders table for one ranked statistic: one row per player with PLAYER_ID, RANK, PLAYER, TEAM_ID, TEAM, GP, MIN, the shooting, rebounding and playmaking columns, EFF, AST_TOV and STL_TOV. Unlike nba-team-stats-leaders this route covers the full verified value space: 22 ranked categories, the Totals, PerGame and Per48 aggregations, the S, Rookies and RS player pools, the PlayIn season type, career leaders through season=All Time, and the active-player filter that applies to career leaders.
 
 ### `nba_lineup_shot_chart`
 
