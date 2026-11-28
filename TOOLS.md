@@ -9050,7 +9050,7 @@ Get one itch.io sale. Reads one native sale or bundle-offer page (/s/{id}/{slug}
 
 ### `itchio_sales`
 
-List itch.io sales and bundles. Reads the native sales, bundles or co-op bundles listing with the Goals filter: each promotion's id, type, title, path, author, discount, deal text, prices, end date, platforms, thumbnails and fundraising goal, plus the sales page's Editor's Picks.
+List itch.io sales and bundles. Reads the native sales, bundles or co-op bundles listing with the Goals filter: each promotion's id, type, title, path, author, discount, deal text, prices, end date, platforms, thumbnails and fundraising goal, plus the sales page's Editor's Picks. During site-wide sale events (such as Black Friday) itch.io replaces the default sales listing with a sale explorer; the response then carries the event header and its discounted project cards in event and games, and items is empty.
 
 ### `itchio_search`
 
