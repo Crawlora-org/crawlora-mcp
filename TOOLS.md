@@ -1,6 +1,6 @@
 # Crawlora MCP tool catalog
 
-Every tool the Crawlora MCP server exposes (5521), generated from [`tools.json`](./tools.json); do not edit manually. See the [README](./README.md) for setup and an index by platform.
+Every tool the Crawlora MCP server exposes (5524), generated from [`tools.json`](./tools.json); do not edit manually. See the [README](./README.md) for setup and an index by platform.
 
 ## Tools
 
@@ -6174,7 +6174,7 @@ List the FlickReels home page's shelves. Returns every shelf the FlickReels (fli
 
 ### `flickreels_movie`
 
-Get a FlickReels title with its full episode list. Returns one FlickReels (flickreels.net) title: the site's own title, cover, synopsis, episode count, release date and tag labels, the complete episode list (number, chapter id, title, duration in seconds and locked flag), and the detail page's own related shelf. The route is slug+id keyed, so pass both values from the same card; an id-only request or a wrong slug is a 404. Episode cover images are signed with an expiring token and are deliberately not returned, and no playable media is ever exposed.
+Get a FlickReels title with its full episode list. Returns one FlickReels (flickreels.net) title: the site's own title, cover, synopsis, episode count, release date and tag labels, the complete episode list (number, chapter id, title, duration in seconds and locked flag), and the detail page's own related shelf. The route is slug+id keyed, so pass both values from the same card; an id-only request or a wrong slug is a 404. Episode cover images are signed with an expiring token and are returned as the site sent them in each episode's extras; every other upstream member a typed field does not model is returned in extras too.
 
 ### `flickreels_shelf`
 
@@ -11004,6 +11004,10 @@ List MaxPreps schools near a ZIP code. Returns the MaxPreps schools around one f
 
 MaxPreps scoreboard contest ids by date. Returns the scoreboard for one context (National, State, Section, StateDivision, Association, League or DMA) and one genderSport and level: the yesterday/today/tomorrow scoreboard canonical URLs and the contest ids grouped by date. Use the ids to discover which games exist on a date; this route returns the id index, not the contest detail.
 
+### `maxpreps_season_brackets`
+
+MaxPreps playoff brackets for a state sport season. Returns the tournament brackets and tournaments one state publishes for one sport season (for example Florida football Varsity 26-27): per bracket the id, name, type, team count, bracket and quadrant labels, publish and PDF dates, flags and canonical bracket URL, and per tournament the id, name, dates, city, state and flags. A state with no brackets for that season returns empty lists. The sportSeasonId comes from maxpreps-school-seasons or maxpreps-team and the stateCode from maxpreps-states; every upstream field is returned, and any field the typed data does not model is in the response extras object.
+
 ### `maxpreps_season_navigation`
 
 MaxPreps season navigation tree. Returns the season navigation tree for one allSeasonId: the resolved season name and the site's own navigation sections (Football Home, Teams, Players, States, Scores, Rankings, Stat leaders, Photos, Playoffs, Videos, Record Book, News, Live Streams) with their links. Use it to resolve the season an allSeasonId belongs to and the sport/season pages the site itself links.
@@ -11039,6 +11043,14 @@ MaxPreps team roster counts. Returns one team season's roster counts only: wheth
 ### `maxpreps_team_schedule`
 
 MaxPreps team schedule and results. Returns one team season's full schedule with results: each contest's date, site, state, per-team scores (b1..b30), result, home/away type, forfeit/TBA flags, contest state (Pregame, ContestInProgress, Boxscore, ScoreNotReported) and the derived fields the site renders (title, contest alias, canonical URL, overtime, tournament and bracket identity).
+
+### `maxpreps_team_season_game_stats`
+
+MaxPreps team season per-game stats rollup. Returns one team season's per-game stat rollup grouped as group (for example Offense) then subgroup (for example Passing), each with a table: column descriptors (name, header, display name, season overall value, sort flag and direction, column type) and one row per contest whose cells align by index with the columns; cells carry the value, an optional contest or opponent link and an optional school acronym. Stat groups differ by sport. A team season without published stats returns not found. The teamId and sportSeasonId come from maxpreps-school-seasons, maxpreps-team or maxpreps-school-search; every upstream field is returned, and any field the typed data does not model is in the response extras object.
+
+### `maxpreps_team_season_stats`
+
+MaxPreps team season stats rollup. Returns one team season's team-level stat rollup grouped as group (for example Offense, Defense, Special Teams, Scoring) then subgroup (for example Passing, Rushing) then stat. Each stat carries its name, header, display name, the team's overall value, the league value (null when the source has none) and the national comparison value, plus the sort flag and direction, and the rollup's last-updated stamp. Stat groups differ by sport. A team season without published stats returns not found. The teamId and sportSeasonId come from maxpreps-school-seasons, maxpreps-team or maxpreps-school-search; every upstream field is returned, and any field the typed data does not model is in the response extras object.
 
 ### `maxpreps_team_stat_leaders`
 
@@ -12758,7 +12770,7 @@ Search NFHS Network state associations and sections. Returns one page of state h
 
 ### `nfhs_event`
 
-Get one NFHS Network event. Returns one game or event by key with its full schedule, sport, game type, gender, level, scores, status, postseason flag, participant teams and publisher identities. Broadcast ingest data, VOD keys, tickets and contact fields are not part of this contract. The site reads event detail from the echo service first and falls back to unity; this route mirrors that order. Use nfhs-events to discover the event key first.
+Get one NFHS Network event. Returns one game or event by key with its full schedule, sport, game type, gender, level, scores, status, postseason flag, participant teams and publisher identities. Broadcast, VOD, ticket, ingest, payment-code and contact fields that the typed record does not model are returned unchanged in the extras object. The site reads event detail from the echo service first and falls back to unity; this route mirrors that order. Use nfhs-events to discover the event key first.
 
 ### `nfhs_events`
 
@@ -12782,7 +12794,7 @@ Get one NFHS Network publisher. Returns one publisher record by key: identity, t
 
 ### `nfhs_school`
 
-Get one NFHS Network school. Returns one school by its key or slug with identity, mascot, acronym, address, city, state, coordinates, colours, logo, network/subscription flags, publisher and producer keys and share image. Contact fields, subscriber emails and Pixellot device mappings are not part of this contract. Use nfhs-schools or nfhs-suggest to discover the key or slug first.
+Get one NFHS Network school. Returns one school by its key or slug with identity, mascot, acronym, address, city, state, coordinates, colours, logo, network/subscription flags, publisher and producer keys and share image. Contact fields, subscriber emails, Pixellot device mappings and the school-profile answers are returned unchanged in the extras object. Use nfhs-schools or nfhs-suggest to discover the key or slug first.
 
 ### `nfhs_schools`
 
@@ -13906,19 +13918,19 @@ Get one Papa John's store. Returns one Papa John's store's published profile: ad
 
 ### `partiful_city_facets`
 
-Get one facet of one Partiful region. Returns one facet of one Partiful (partiful.com) region: the requested slug, the facet value Partiful reports for it, its label, the month and date-range labels, the facet's featured events, the date and category facets Partiful offers alongside it, and the other regions it links. Each event carries its id, title, start and end time, timezone, status, cover image, canonical URL and venue name plus approximate city and neighborhood. The slug is validated locally against the complete fifteen-value set (events, today, tomorrow, this-week, this-weekend, thanksgiving, fall, popups, food, free-events, live-music, parties, run-clubs, trivia, lgbtq) because Partiful answers an unknown slug with a 200 that silently degrades to its unfiltered ANYTIME view; the response's facet value must match the slug, or the call fails as an upstream error rather than returning the wrong list. A slug Partiful does not serve for that region is reported as a 400 naming both values. Facet availability is per-region and seasonal, which is why the response carries the arrays rather than a fixed per-region promise. Private-party data is never returned.
+Get one facet of one Partiful region. Returns one facet of one Partiful (partiful.com) region: the requested slug, the facet value Partiful reports for it, its label, the month and date-range labels, the facet's featured events, the date and category facets Partiful offers alongside it, and the other regions it links. Each event carries its id, title, start and end time, timezone, status, cover image, canonical URL and venue name plus approximate city and neighborhood. The slug is validated locally against the complete fifteen-value set (events, today, tomorrow, this-week, this-weekend, thanksgiving, fall, popups, food, free-events, live-music, parties, run-clubs, trivia, lgbtq) because Partiful answers an unknown slug with a 200 that silently degrades to its unfiltered ANYTIME view; the response's facet value must match the slug, or the call fails as an upstream error rather than returning the wrong list. A slug Partiful does not serve for that region is reported as a 400 naming both values. Facet availability is per-region and seasonal, which is why the response carries the arrays rather than a fixed per-region promise. Every upstream field the typed shape does not model is returned in each record's extras object.
 
 ### `partiful_city_feed`
 
-Get one region's Partiful discover feed. Returns one Partiful (partiful.com) region's public discover feed: the region code and label, its trending carousel, every themed carousel, a flat feed of up to twenty featured events, and the category facets Partiful currently offers for that region. Each event carries its id, title, start and end time, timezone, status, cover image, canonical URL and venue name plus approximate city and neighborhood; pass an id to partiful-event for the full public event. This is a curated discovery feed, never a complete city catalogue: Partiful publishes a fixed slab and there is no page, cursor or offset parameter, so a page parameter is not accepted and coverage is only what Partiful chose to feature. Private-party data is never returned: guest lists, attendees, invite/RSVP state, ownerIds, host contacts, exact street addresses and RSVP counters are dropped, and non-public events are filtered out. Regions come from partiful-explore-cities.
+Get one region's Partiful discover feed. Returns one Partiful (partiful.com) region's public discover feed: the region code and label, its trending carousel, every themed carousel, a flat feed of up to twenty featured events, and the category facets Partiful currently offers for that region. Each event carries its id, title, start and end time, timezone, status, cover image, canonical URL and venue name plus approximate city and neighborhood; pass an id to partiful-event for the full public event. This is a curated discovery feed, never a complete city catalogue: Partiful publishes a fixed slab and there is no page, cursor or offset parameter, so a page parameter is not accepted and coverage is only what Partiful chose to feature. Every upstream field the typed shape does not model is returned in each record's extras object; non-public events are still filtered out. Regions come from partiful-explore-cities.
 
 ### `partiful_event`
 
-Get one public Partiful event. Returns one publicly listed Partiful (partiful.com) event: title, host-authored description, start and end time, timezone, status, cover image, canonical URL, venue name plus approximate city and neighborhood, host display names, the page's own advertised offers with a free signal, and the public events Partiful suggests. Take event_id from partiful-city-feed, partiful-city-facets or partiful-explore-cities; ids are twenty alphanumeric characters and are validated locally. An unknown id is a 404, and an event that is not public or requires a password is answered as a 404 because it belongs to the invite-link surface. Privacy is a hard scope limit: guest lists, attendee names and phone numbers, invite/RSVP state, ownerIds, host ids and contacts, exact street addresses and aggregate RSVP counters are never returned.
+Get one public Partiful event. Returns one publicly listed Partiful (partiful.com) event: title, host-authored description, start and end time, timezone, status, cover image, canonical URL, venue name plus approximate city and neighborhood, host display names, the page's own advertised offers with a free signal, and the public events Partiful suggests. Take event_id from partiful-city-feed, partiful-city-facets or partiful-explore-cities; ids are twenty alphanumeric characters and are validated locally. An unknown id is a 404, and an event that is not public or requires a password is answered as a 404 because it belongs to the invite-link surface. Nothing is stripped: host objects, ownerIds, RSVP counters, ticketing, the street address and the rest of the page props are returned in extras, mirroring the upstream object.
 
 ### `partiful_explore_cities`
 
-List the three regions Partiful's Explore hub features. Returns the top of Partiful's (partiful.com) public Explore surface: the three regions its hub features (New York City, Los Angeles, San Francisco), each with the carousel's own title, subtitle, icon and featured events. Every event carries its id, title, start and end time, timezone, status, cover image, canonical partiful.com URL, and venue name plus approximate city and neighborhood. Private-party fields are never returned: guest lists, attendee names and phone numbers, invite/RSVP state, ownerIds, host contacts, exact street addresses and aggregate RSVP counters are dropped, and events flagged isPublic false or requiring a password are filtered out. This is also the discovery endpoint for the region parameter: its region codes are the complete nine-value set (NYC, LA, SF, CHI, ATX, BOS, DC, MIA, LON). Explore is a curated discovery feed, not a city catalogue: there is no pagination anywhere on this surface.
+List the three regions Partiful's Explore hub features. Returns the top of Partiful's (partiful.com) public Explore surface: the three regions its hub features (New York City, Los Angeles, San Francisco), each with the carousel's own title, subtitle, icon and featured events. Every event carries its id, title, start and end time, timezone, status, cover image, canonical partiful.com URL, and venue name plus approximate city and neighborhood. Every upstream field the typed shape does not model is returned in each record's extras object; events flagged isPublic false or requiring a password are still filtered out. This is also the discovery endpoint for the region parameter: its region codes are the complete nine-value set (NYC, LA, SF, CHI, ATX, BOS, DC, MIA, LON). Explore is a curated discovery feed, not a city catalogue: there is no pagination anywhere on this surface.
 
 ### `patreon_creator`
 
@@ -15134,11 +15146,11 @@ Discover global RateMyProfessors professor department filters. Read the native d
 
 ### `ratemyprofessors_professor_profile`
 
-Get a RateMyProfessors professor profile. Get a professor profile with its school, department, rating totals, rating distribution, difficulty, course references and teacher tag counts. Use professor search to find a Relay ID and the ratings route for individual reviews.
+Get a RateMyProfessors professor profile. Get a professor profile with its school, department, rating totals, rating distribution, difficulty, course references, teacher tag counts, the mandatory-attendance and taken-for-credit tallies, the removed-review note count and the most useful review. Use professor search to find a Relay ID and the ratings route for individual reviews.
 
 ### `ratemyprofessors_professor_ratings`
 
-List RateMyProfessors professor ratings. Read one forward page of professor ratings with the source review text, scores, class, tags and paging metadata. Use the optional exact course name from the professor courses route to scope reviews.
+List RateMyProfessors professor ratings. Read one forward page of professor ratings with the source review text, scores, class, tags, course type, the professor's note on the review and paging metadata. Use the optional exact course name from the professor courses route to scope reviews.
 
 ### `ratemyprofessors_professor_search`
 
@@ -18846,7 +18858,7 @@ List Suno contests. Lists every public Suno contest (remix, mashup and sample co
 
 ### `suno_explore`
 
-Browse Suno's discovery shelves. Returns one page of a Suno discovery collection: staff-picked and editorial playlist shelves, the "Best of" genre shortcuts, curated collections, new albums, contests and new songs. Each shelf carries a 'feed_id' for suno-feed. Song entries are public metadata only (no lyrics, prompts or audio). Follow 'next_cursor' while 'has_more' is true.
+Browse Suno's discovery shelves. Returns one page of a Suno discovery collection: staff-picked and editorial playlist shelves, the "Best of" genre shortcuts, curated collections, new albums, contests and new songs. Each shelf carries a 'feed_id' for suno-feed. Song entries carry the typed catalog fields plus an 'extras' object with every other upstream field (lyrics in metadata.prompt, prompt text, audio/video URLs, viewer-state flags). Follow 'next_cursor' while 'has_more' is true.
 
 ### `suno_feed`
 
@@ -18866,7 +18878,7 @@ Get a Suno creator profile. Returns a public Suno creator profile with stats, pl
 
 ### `suno_song`
 
-Get a Suno song. Returns public catalog metadata for one Suno song: title, creator, style tags, duration, model, play/like/comment counts, cover art and albums. Lyrics, prompts and audio/video URLs are never returned.
+Get a Suno song. Returns public catalog metadata for one Suno song: title, creator, style tags, duration, model, play/like/comment counts, cover art and albums. Every upstream field is returned: lyrics, prompt text and audio/video URLs sit in 'extras' next to the typed catalog fields.
 
 ### `swiggy_collections`
 
