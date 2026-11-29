@@ -1,6 +1,6 @@
 # Crawlora MCP tool catalog
 
-Every tool the Crawlora MCP server exposes (5485), generated from [`tools.json`](./tools.json); do not edit manually. See the [README](./README.md) for setup and an index by platform.
+Every tool the Crawlora MCP server exposes (5503), generated from [`tools.json`](./tools.json); do not edit manually. See the [README](./README.md) for setup and an index by platform.
 
 ## Tools
 
@@ -272,6 +272,10 @@ List Allbirds sitemaps. Lists the child sitemaps in the Allbirds store's sitemap
 
 Get Allbirds store metadata. Returns storefront metadata for Allbirds (https://www.allbirds.com). The storefront URL is fixed server-side, so no 'url' parameter is accepted.
 
+### `allrecipes_author`
+
+Get an AllRecipes author profile. Returns an AllRecipes author or editorial-team profile: name, job title, short and full biography, photo, social links, and the latest recipes and articles listed on the profile. Get the URL from a recipe's authors or reviewed_by fields. The page lists a fixed set of work with no further pages.
+
 ### `allrecipes_categories`
 
 Browse AllRecipes categories. Discover native AllRecipes A–Z category links with alphabetical groups. Pass a returned full URL to allrecipes_taxonomy. No input or pagination.
@@ -282,11 +286,15 @@ Browse AllRecipes cuisines. Browse the native AllRecipes World Cuisine root: chi
 
 ### `allrecipes_recipe`
 
-Get an AllRecipes recipe. Returns an AllRecipes recipe: title, description, author, prep/cook/total time, servings, category, cuisine, ingredients, step-by-step instructions, nutrition facts, and aggregate rating. Parsed from the recipe page's own schema.org/Recipe structured data.
+Get an AllRecipes recipe. Returns an AllRecipes recipe: title, description, authors, prep/cook/total time, servings and yield, category and cuisine, breadcrumbs, ingredients (raw and split into quantity, unit and name), step-by-step instructions with photos, nutrition facts and the full nutrition label, aggregate rating, sample reviews, cook's notes, editorial intro, photo gallery, video, the document id for the reviews endpoint, and related recipes. Parsed from the recipe page's schema.org/Recipe structured data and its own markup.
+
+### `allrecipes_reviews`
+
+List AllRecipes recipe reviews. Returns one page of a recipe's reader reviews: star rating, text (plain and as published), quick-reaction chips, helpful and reply counts, reviewer display name and profile link, posted and edited times, and attached photos. Sort by newest, oldest, most helpful, most positive or least positive; filter by star rating and by reviews with photos; page with the returned next_cursor. Identify the recipe by doc_id (from the recipe, search or taxonomy endpoints) or by its URL.
 
 ### `allrecipes_search`
 
-Search AllRecipes recipes. Searches AllRecipes by keyword, returning each matching recipe's id, title, ratings count, thumbnail image, and canonical URL (pass straight to the recipe endpoint's url param). AllRecipes' public search page returns a single, uncapped-by-us result page with no further pagination.
+Search AllRecipes recipes. Searches AllRecipes by keyword, returning each matching recipe's id, document id, title, ratings count, star rating, tag, thumbnail image, and canonical URL (pass straight to the recipe endpoint's url param), plus the non-recipe article cards on the page. Pages of 24 cards: pass offset (0, 24, 48 ...) or the previous next_offset; an offset past the end is an empty result.
 
 ### `allrecipes_taxonomy`
 
@@ -4348,6 +4356,10 @@ Get one Discord App Directory listing. Returns the full public App Directory lis
 
 List the Discord App Directory categories. Returns every App Directory category id usable as discord-apps category_id (1-10) with Discord's localized name for the five listed categories (4 Entertainment, 6 Games, 8 Moderation and Tools, 9 Social, 10 Utilities), whether Discord lists it, and its live app count. Ids 1, 2, 3, 5 and 7 are not named by Discord but filter live.
 
+### `discord_app_collections`
+
+List the Discord App Directory collections. Returns the App Directory's editorial collections (Promoted Games, Card Games, Chill Together, Bot Games and others), each with its ordered entries: the full application listing of every entry (name, descriptions, icon, flags, tags, categories, install links, activity configuration, directory entry and linked games), the entry's position, type and banner image hash, and the collection's title, position, platform flags and surface. Optional surface (web directory or in-app launcher), platform bit flags and locale for category names.
+
 ### `discord_app_rpc`
 
 Get public metadata of any Discord application. Returns the public RPC metadata Discord serves for any application id, including apps that are not listed in the App Directory: name, description, icon and cover image, verified, monetized and discoverable flags, tags, bot account, support server id, install parameters and links, terms and privacy links and flags.
@@ -4362,15 +4374,23 @@ Search or browse the Discord App Directory. Returns one page of Discord's public
 
 ### `discord_invite`
 
-Look up a Discord invite. Returns public server metadata for a Discord invite code or link: server name, description, icon/banner/splash links, features, verification and NSFW level, boost tier and count, vanity code, server tag, approximate member and online counts, target channel and expiry. Mirrors the discord.com invite page request. Only server invites are returned; inviter and user data are never included.
+Look up a Discord invite. Returns public server metadata for a Discord invite code or link: server name, description, icon/banner/splash links, features, verification and NSFW level, boost tier and count, vanity code, server tag, approximate member and online counts, target channel and expiry, plus the invite's full guild profile object (tag and badge, traits, visibility, game activity) and every other field Discord returns, including an inviter when Discord serves one. Mirrors the discord.com invite page request. Only server invites are returned.
 
 ### `discord_server`
 
-Get a Discord server directory page. Returns the public Server Directory page of one Discord server: about text, keywords, category ids and primary category, preferred locale, creation date, social links, reasons to join, member and online counts and image links.
+Get a Discord server directory page. Returns the public Server Directory page of one Discord server: about text, keywords, category ids with names and the primary category, preferred locale, creation date, social links, reasons to join, member and online counts, image links, publication flags and the page's SEO data.
 
 ### `discord_servers`
 
-Browse the Discord Server Directory. Returns one page (12 servers) of Discord's public Server Directory (discord.com/servers) for a category and optional search text: server id, name, description, icon, member and online counts and directory link. Follow 'next_offset' for more.
+Browse the Discord Server Directory. Returns one page (12 servers) of Discord's public Server Directory (discord.com/servers) for a category and optional search text: server id, name, description, icon, member and online counts, verified and partnered flags, features, locale, banner and splash links and directory link, plus the directory's per-category server counts. Follow 'next_offset' for more.
+
+### `discord_template`
+
+Get a Discord server template. Returns a public Discord server template (discord.new link) by code: name, description, usage count, creator, creation and update times, source server id and the serialized source server (roles, channels, categories and settings the template creates). Unknown codes return 404.
+
+### `discord_widget`
+
+Get a Discord server widget. Returns the public widget of a Discord server that has enabled it: server name, instant invite link, presence count, the voice channels it lists and up to 100 online members with their username, status, avatar link and current activity. Discord anonymizes member ids to list positions. Servers without an enabled widget return 404.
 
 ### `dollartree_blog_article`
 
@@ -8218,7 +8238,7 @@ List Hearthstone card gallery filters. Returns the card gallery's current filter
 
 ### `hearthstone_cards`
 
-List Hearthstone cards. Returns a card-gallery page with native constructed, Battlegrounds, Mercenaries, and card-back filters. Dynamic filter values are discoverable from hearthstone_filters; sort mappings are returned there as well. The default view is all-class Standard with page size 450.
+List Hearthstone cards. Returns a card-gallery page with native constructed, Battlegrounds, Mercenaries and Arena filters; the response is the source payload unchanged (cards, cardCount, pageCount, page). Dynamic filter values are discoverable from hearthstone_filters; sort mappings are returned there as well. The default view is all-class Standard with page size 450. Only controls the source acts on are exposed; unknown slug values return an empty page.
 
 ### `hearthstone_deck`
 
@@ -10336,6 +10356,10 @@ Get the real-time status of Lichess users. Returns the online, playing and strea
 
 Get a Pokémon TCG card print. Returns one card print's game text (HP, type, stage, ability, attacks, weakness, resistance, retreat), regulation mark, rarity and TCGplayer/Cardmarket prices. Japanese sets need lang=jp (original text) or lang=jp-en (English translation).
 
+### `limitless_card_page`
+
+Get a Pokémon TCG card's legality, prints and decklists. Returns the parts of a Limitless card page that the card detail route does not carry: artist, regulation mark, legality in Standard, Expanded and their Japanese forms (all_formats=true adds every block and historic format), every international and Japanese print with TCGplayer and Cardmarket prices, the latest tournament decklists that play the card with the total counts and the buy-button prices.
+
 ### `limitless_cards`
 
 Search the Limitless Pokémon TCG card database. Searches the card database with plain names or the Limitless search syntax (type:fire hp>200 format:standard artist:...) and returns set, number, name, energy type, category, rarity and USD/EUR prices with the result total. lang=jp searches Japanese prints; jp-en uses English translations of them.
@@ -10343,6 +10367,10 @@ Search the Limitless Pokémon TCG card database. Searches the card database with
 ### `limitless_deck`
 
 Get a Pokémon TCG deck archetype. Returns one archetype: its variants, total earnings and points, top-8 highlights, core cards with inclusion rates, latest tournament results with decklist IDs, recorded stream matches and most successful players.
+
+### `limitless_deck_cards`
+
+Get a Pokémon TCG archetype's average card counts. Returns the mean number of copies of every card across an archetype's tournament decklists in one format (the archetype's Cards tab): Pokémon, Trainer and Energy sections with the average count, set, number, print and TCGplayer/Cardmarket prices, the decklist count, the archetype's variants and every format that has decklists. Without format the most recent format is shown; variant narrows to one variant.
 
 ### `limitless_decklist`
 
@@ -10380,9 +10408,17 @@ Get the Limitless online metagame. Returns the archetype breakdown of online tou
 
 List Limitless online metagame filter values. Returns the live game, format and set-window values of the play.limitlesstcg.com metagame for one game and format: every format with its group, every set window with its rotation year (PTCG standard) and the default set, and whether the game supports combining deck variants. Set windows differ per format, so pass the format you want to browse.
 
+### `limitless_online_organizer`
+
+Get a Limitless online tournament organizer. Returns one online tournament organizer's public profile from play.limitlesstcg.com: name, description (text and HTML) with its links, contact and social links, logo, the series it runs and every in-progress, upcoming and completed tournament with registrations or winners. Organizer IDs come from the organizer_id of /limitless/online/tournaments and the organizer of /limitless/online/schedule.
+
 ### `limitless_online_pairings`
 
 Get a Limitless online tournament's pairings. Returns every match of an online tournament with round, phase, table or bracket label, both players, the winner and a result class (player1, player2, tie, double_loss, bye, tardiness_loss, pending, unknown).
+
+### `limitless_online_schedule`
+
+List upcoming, ongoing or completed Limitless online tournaments. Returns the online tournament platform's upcoming, ongoing or completed tournament list across every game with the site's own filters: game, format, platform and type (online, in-person, 3v3 and tags). Upcoming rows carry the registration count, capacity and registration link; completed rows carry the winner; every row keeps the data attributes the page publishes. Completed supports a time window (7days, 4weeks, 3months, any number of days, weeks or months, or all) and paging. Use /limitless/online/tournaments for the platform's JSON listing of finished events by game, format and organizer.
 
 ### `limitless_online_standings`
 
@@ -10415,6 +10451,10 @@ Search the Pokémon TCG Pocket card database. Searches the Limitless Pokémon TC
 ### `limitless_tournament`
 
 Get a Pokémon TCG tournament's standings. Returns one tournament's name, date, country, player count, format and final standings with each player's archetype and decklist ID. Global events have masters, seniors and juniors divisions; City League events (source=japan) have one.
+
+### `limitless_tournament_cards`
+
+Get a Pokémon TCG tournament's average card counts. Returns the mean number of copies of every card in one archetype's decklists at a global tournament (the event's Cards tab): Pokémon, Trainer and Energy sections with the average count, set, number, print and TCGplayer/Cardmarket prices, the number of decklists behind it and the list of every archetype that has decklists at the event. Without deck the page shows the event's most played archetype. City League events have no cards tab.
 
 ### `limitless_tournament_statistics`
 
@@ -18048,9 +18088,13 @@ List SpotHero destinations. Mirrors SpotHero's GET /api/v1/destinations/: one pa
 
 SpotHero event detail. Mirrors SpotHero's GET /api/v1/events/{id}/ with the site's include list: title, start/end, recommended parking window, destination id, description, SEO title and description and the event's spothero.com search URL.
 
+### `spothero_event_details`
+
+SpotHero event types and popularity. Mirrors SpotHero's GET /v2/events/{id} and returns its native record as published: title, start/end, recommended parking window, SEO URL, popularity score, event types (such as All Sports, NHL, Night, Weekday) and the destination summary (id, title, city, time zone, coordinates). spothero-event returns the booking-site record with SEO copy; this route adds the event types and popularity.
+
 ### `spothero_events`
 
-List a SpotHero destination's events. Mirrors SpotHero's GET /api/v1/events/: one page of a destination's events (title, start/end, recommended parking window, SEO and search URLs), optionally limited to events starting between starts and ends. Use the parking window as starts/ends for spothero-transient-search.
+List SpotHero events. Mirrors SpotHero's GET /api/v1/events/: one page of events (title, start/end, recommended parking window, SEO and search URLs) filtered by destination, city and start window and sorted by start, end or title. Every filter is optional; with none the whole event calendar is listed oldest first. Use the parking window as starts/ends for spothero-transient-search.
 
 ### `spothero_events_nearby`
 
@@ -18060,13 +18104,25 @@ List upcoming SpotHero events near a point. Mirrors SpotHero's GET /api/v1/event
 
 Search SpotHero events. Mirrors SpotHero's GET /v2/events/search: free-text search over upcoming events (team, performer, venue), at most 10 results, each with its parking window, popularity score, event types and destination; with lat/lon, nearer events rank first.
 
+### `spothero_facilities_lookup`
+
+Look up many SpotHero facilities by id. Mirrors SpotHero's GET /api/v1/facilities/?ids=: the public display record of up to 100 facilities in one call (address, coordinates, hours, restrictions, status, redemption instructions), the same record spothero-facility returns for one id. Ids SpotHero does not list are absent from the results.
+
 ### `spothero_facility`
 
 SpotHero facility detail. Mirrors SpotHero's GET /api/v1/facilities/{id}/: one garage or lot's public record: title, operator, status, address(es) and coordinates, facility and parking type, hours of operation, height and vehicle restrictions, getting-here and redemption instructions, cancellation policy and images.
 
+### `spothero_facility_details`
+
+SpotHero facility policies and redemption instructions. Mirrors SpotHero's GET /v2/facilities/{id} and returns its native record as published: the common block (vehicle and oversize policy, clearance and dimension limits, operator disclosures and terms links, inventory type, hours, images, navigation tip, barcode type), the transient and airport redemption instructions (illustrated steps and shuttle details) and the monthly price bounds. It carries no live prices; use the facility transient and monthly routes for those.
+
 ### `spothero_facility_monthly`
 
 SpotHero facility monthly availability and prices. Mirrors SpotHero's GET /v2/search/monthly/{facility_id} and returns its native payload as published: one facility's monthly rates (quotes, access hours, contract terms), its monthly price range and availability for a monthly start date, plus the tracking block. A sold-out facility returns an empty rates list.
+
+### `spothero_facility_reviews`
+
+SpotHero facility customer reviews. Mirrors SpotHero's GET /api/v1/reviews/?facility_id=: one page (10, newest first) of a facility's public customer reviews as SpotHero publishes them: id, created time, star rating, comment, the rating prompts the customer ticked (such as Clean facility or Friendly staff) and the reviewed rental (id, daily or monthly type, window, vehicle make and model, venue). The total review count is returned and a page past the last answers 404.
 
 ### `spothero_facility_transient`
 
@@ -18075,6 +18131,18 @@ SpotHero facility hourly/daily availability and price. Mirrors SpotHero's GET /v
 ### `spothero_monthly_search`
 
 Search SpotHero monthly parking with prices. Mirrors SpotHero's GET /v2/search/monthly and returns its native payload as published: one page of monthly parking listings around a coordinate for a monthly start date, each with availability, distance, the facility record and monthly rates with quotes, access hours and contract terms, plus the @next pagination link and the display and tracking blocks. Page with the after value of @next.
+
+### `spothero_performer`
+
+SpotHero performer by id. Mirrors SpotHero's GET /api/v1/performers/{id}/: one performer's id and name.
+
+### `spothero_performers`
+
+List SpotHero performers. Mirrors SpotHero's GET /api/v1/performers/: one page of the performer directory (artists, teams, festivals and shows that have event parking pages) with id and name, alphabetical, 33,634 performers on 2026-11-29. The directory has no text filter; use spothero-performers-search to find a performer by name.
+
+### `spothero_performers_search`
+
+Search SpotHero performers. Mirrors SpotHero's GET /v2/performers/search: free-text search over performers (artist, team, festival), at most 10 results, each with its name, performer id and spothero.com performer parking page URL.
 
 ### `spothero_search_params`
 
@@ -20736,9 +20804,13 @@ List one WEBTOON chart. Returns one fixed WEBTOON (webtoons.com) chart: thirty r
 
 Search WEBTOON series by keyword. Returns one page of WEBTOON (webtoons.com) search results, grouped into the page's own ORIGINALS and CANVAS sections. Each card carries its title number, title, authors, genre path segment, absolute URL, thumbnail, WEBTOON's own view counter, UP badge, adult flag and normalized webtoon_type; pass a card's title_no to webtoon-series for episode metadata. scope selects the site's own tab: all (the default) is a combined preview of at most 12 cards per section and cannot be paged, while originals and canvas serve up to 30 cards per page and return an empty sections list for a page past the end. A keyword that matches nothing is a valid 200 with no sections. Search cards carry no genre label, so genre is the hyphenated path segment from the card's own href (map it through webtoon-genres for webtoon-genre) and is empty for canvas cards.
 
+### `webtoon_search_suggest`
+
+Get WEBTOON search-box suggestions with exact read counts. Returns the suggestions WEBTOON's own search box shows as a visitor types (webtoons.com): matching series with title number, title, authors, representative genre, EXACT read count as an integer (the page cards only print strings such as 1.2B), square thumbnail, adult flag and badges, plus matching creators with the series they are credited on. Pass a series' title_no to webtoon-series. keyword matches series titles and creator names; start (1-based) and display (1 to 100, default 10) are forwarded to the site, which applies them to titles and creators separately, so they shift both lists rather than paging one. A keyword that matches nothing is a valid 200 with empty lists. Each language suggests from its own catalogue.
+
 ### `webtoon_series`
 
-Get a WEBTOON series with a page of its episode list. Returns one WEBTOON (webtoons.com) series: title, genre, authors, summary, cover, the site's own view and subscribe counters, the release-day line, and a ten-episode page window (episode number, title, release date, thumbnail, viewer URL, UP badge). Take title_no from any listing endpoint's card. The page window is fixed at ten episodes and WEBTOON publishes no total episode count, so has_next_page reads the page's own paginator (a full window with a later page linked), not an exact remaining count, and page reports the page actually served: a page past the end is served as the last page. An unknown title number is a 404. Pass type=canvas for a Canvas title number (a separate namespace); the response reports the title's catalogue language and type, each episode's like counter, and the creators whose bylines link to a community profile. Panel images and Fast Pass state are never returned.
+Get a WEBTOON series with a page of its episode list. Returns one WEBTOON (webtoons.com) series: title, genre, authors, summary, cover, the site's own view and subscribe counters, the release-day line, and a ten-episode page window (episode number, title, release date, thumbnail, viewer URL, UP badge). Take title_no from any listing endpoint's card. The page window is fixed at ten episodes; episode_count is the page's own total ("86 Episodes") with total_pages, and has_next_page reads the page's paginator. sort=oldest lists from episode 1. page reports the page actually served: a page past the end is served as the last page. The response also carries the paywall note, first-episode link, keywords, square cover, the credited roles from the author-info panel with their social links, the creators' other works and the "You may also like" rail. An unknown title number is a 404. Pass type=canvas for a Canvas title number (a separate namespace); the response reports the title's catalogue language and type, each episode's like counter, and the creators whose bylines link to a community profile. Panel images and Fast Pass state are never returned.
 
 ### `wendys_categories`
 
