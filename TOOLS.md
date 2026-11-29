@@ -1,6 +1,6 @@
 # Crawlora MCP tool catalog
 
-Every tool the Crawlora MCP server exposes (5430), generated from [`tools.json`](./tools.json); do not edit manually. See the [README](./README.md) for setup and an index by platform.
+Every tool the Crawlora MCP server exposes (5461), generated from [`tools.json`](./tools.json); do not edit manually. See the [README](./README.md) for setup and an index by platform.
 
 ## Tools
 
@@ -2112,10 +2112,6 @@ Get Chess.com player online status. Returns the documented five-minute online-st
 
 Get live games by time control. Returns one source-native finished live-game archive for the caller-selected player and base-time/increment pair. This standalone service is not affiliated with Chess.com. Do not use these results for AI model training or dataset creation.
 
-### `chesscom_player_live_games_base_time`
-
-Get live games by base time. Returns one source-native finished live-game archive using the documented path variant where increment is omitted. This standalone service is not affiliated with Chess.com. Do not use these results for AI model training or dataset creation.
-
 ### `chesscom_player_matches`
 
 Get a player’s team-match records. Returns finished, in-progress and registered team-match records for one caller-selected player. This standalone service is not affiliated with Chess.com. Do not use these results for AI model training or dataset creation.
@@ -2864,6 +2860,10 @@ Count Craigslist matches per category. Returns how many postings match a query i
 
 List a Craigslist category's filters. Returns the complete filter schema of one Craigslist category or hub exactly as its search page declares it: every filter with its request parameter name, label, type (select, multi, boolean, range, text or group), every option value, the two parameter names of range filters (such as min_bedrooms and max_bedrooms), nested group members, the sort options and the category's hub names (sub-category pages such as e-bikes, which are also valid category values). Use the names and values it returns as extra query parameters of craigslist_search. Subarea options differ by area.
 
+### `craigslist_hubs`
+
+List every category and hub of one Craigslist area. Returns the complete category abbreviations and hub names one Craigslist area offers, read from the area's categories-and-hubs sitemap (sitemap-categories-and-hubs-area-{abbr}.xml, which the site advertises in robots.txt). categories holds about 130 abbreviations such as sss or bia; hubs holds the area's named sub-category search pages such as e-bikes or mountain-bikes (about 90 in sfbay, fewer in small areas). Every value is a valid category for craigslist_search and craigslist_category_filters. area is required, so each call covers one area.
+
 ### `craigslist_likely_categories`
 
 Find likely Craigslist categories for a query. Returns the category ids the Craigslist search box proposes for a query in an area, for example sss for a bicycle query. The ids are values of the category parameter of craigslist_search and appear in craigslist_categories. An empty list is a valid answer.
@@ -2871,6 +2871,10 @@ Find likely Craigslist categories for a query. Returns the category ids the Crai
 ### `craigslist_locations`
 
 Resolve a point to a Craigslist area. Resolves a latitude and longitude to the Craigslist area and subarea that serve it, with the nearest city, state or country code, postal code and search radius. The area_slug is the area value of craigslist_search and the other Craigslist tools.
+
+### `craigslist_nearby_postal`
+
+List the postal codes nearest a point on Craigslist. Returns the postal codes closest to a latitude and longitude, nearest first, each with its city, region, country, distance and radius in miles and the Craigslist area and subarea that serve it (read from the site's codegeo lookup). A point Craigslist has no coverage for returns an empty list. Use a returned postal as the postal parameter of craigslist_search and craigslist_category_counts, and the area slug to scope other calls.
 
 ### `craigslist_new_postings`
 
@@ -10076,6 +10080,18 @@ Read the Levels.fyi top-paying companies for a job family. Returns the source's 
 
 Get a Lichess broadcast tournament. Returns one official broadcast tournament by its eight-character ID: tour metadata and description, every round with its ID, slug, start time and state, the default round ID, and player photos keyed by FIDE ID. Requests use the shared cross-replica serial gate and honor Lichess's 60-second minimum cooldown after HTTP 429.
 
+### `lichess_broadcast_pgn`
+
+Export all rounds of a Lichess broadcast as PGN. Returns every game of every round of a broadcast tournament as PGN, bounded by the shared response size cap, plus the game count. clocks and comments choose whether [%clk] and [%eval] comments are kept. Person-level records (usernames, names, ratings) are returned as published under the maintainer's 2026-11-23 approval. Requests use the shared cross-replica serial gate and honor Lichess's 60-second minimum cooldown after HTTP 429.
+
+### `lichess_broadcast_player`
+
+Get one player of a Lichess broadcast. Returns one broadcast player with the FIDE record summary and every game they played in the event (round, game ID, opponent, color, time control, points and rating change). playerId is the FIDE ID, or the name when the player has none; take it from the broadcast player list. Person-level records (usernames, names, ratings) are returned as published under the maintainer's 2026-11-23 approval. Requests use the shared cross-replica serial gate and honor Lichess's 60-second minimum cooldown after HTTP 429.
+
+### `lichess_broadcast_players`
+
+List the players of a Lichess broadcast. Returns the players of a broadcast tournament by ID as source JSON records: name, title, rating, FIDE ID, federation, games played, score, rating changes, performances and rank. An event without a published player list returns the source error. Person-level records (usernames, names, ratings) are returned as published under the maintainer's 2026-11-23 approval. Requests use the shared cross-replica serial gate and honor Lichess's 60-second minimum cooldown after HTTP 429.
+
 ### `lichess_broadcast_round`
 
 Get a Lichess broadcast round. Returns one broadcast round by its eight-character round ID: round state and times, the parent tour, the study settings and every game with players (name, title, rating, FIDE ID, federation, clock), current FEN, last move and status. The source URL's tournament and round slugs are ignored by Lichess, so only the round ID is accepted. Person-level records (usernames, names, ratings) are returned as published under the maintainer's 2026-11-23 approval. Requests use the shared cross-replica serial gate and honor Lichess's 60-second minimum cooldown after HTTP 429.
@@ -10083,6 +10099,18 @@ Get a Lichess broadcast round. Returns one broadcast round by its eight-characte
 ### `lichess_broadcast_round_pgn`
 
 Export a Lichess broadcast round as PGN. Returns the PGN of every game in one broadcast round, with the number of games. clocks and comments (both default true) control the [%clk] and analysis comments. The export is bounded by the service's 8 MB response cap. Requests use the shared cross-replica serial gate and honor Lichess's 60-second minimum cooldown after HTTP 429.
+
+### `lichess_broadcast_teams`
+
+Get the team standings of a Lichess broadcast. Returns the team leaderboard of a team-event broadcast by ID as source JSON records, or an empty list for an individual event. Requests use the shared cross-replica serial gate and honor Lichess's 60-second minimum cooldown after HTTP 429.
+
+### `lichess_broadcasts`
+
+List official Lichess broadcasts. Returns official broadcasts as source JSON records (tour, rounds, group, default round), active ones first sorted by tier, then finished ones by most recent sync, bounded by nb (1 through 100, default 20). live restricts the list to broadcasts with a round in progress and html converts each description from markdown to HTML. Requests use the shared cross-replica serial gate and honor Lichess's 60-second minimum cooldown after HTTP 429.
+
+### `lichess_broadcasts_by_user`
+
+List the Lichess broadcasts created by a user. Returns the public broadcasts a user created, newest first, 24 per page, with the source pagination (current page, next and previous page, result and page counts). Lichess rejects pages beyond 20 as too old. The source html option is not exposed: it changed nothing in the by-user listing on 2026-11-29. Person-level records (usernames, names, ratings) are returned as published under the maintainer's 2026-11-23 approval. Requests use the shared cross-replica serial gate and honor Lichess's 60-second minimum cooldown after HTTP 429.
 
 ### `lichess_broadcasts_search`
 
@@ -10108,9 +10136,17 @@ List Lichess public read enums. Returns the complete closed difficulty, side-to-
 
 Get a FIDE player record. Returns Lichess's copy of one public FIDE player record by FIDE ID: name, federation, birth year, title, gender, standard/rapid/blitz ratings and photo. Person-level records (usernames, names, ratings) are returned as published under the maintainer's 2026-11-23 approval. Requests use the shared cross-replica serial gate and honor Lichess's 60-second minimum cooldown after HTTP 429.
 
+### `lichess_fide_ratings`
+
+Get the rating history of a FIDE player. Returns the historical standard, rapid and blitz ratings of a FIDE player by numeric FIDE ID as source series, each point encoded by the source as an integer (year, month and rating). Person-level records (usernames, names, ratings) are returned as published under the maintainer's 2026-11-23 approval. Requests use the shared cross-replica serial gate and honor Lichess's 60-second minimum cooldown after HTTP 429.
+
 ### `lichess_fide_search`
 
 Search FIDE players. Searches Lichess's copy of the FIDE player directory by name and returns matching records with FIDE ID, name, federation, birth year, title and ratings. Person-level records (usernames, names, ratings) are returned as published under the maintainer's 2026-11-23 approval. Requests use the shared cross-replica serial gate and honor Lichess's 60-second minimum cooldown after HTTP 429.
+
+### `lichess_game`
+
+Export one Lichess game. Returns one game by ID as a source JSON record with players, ratings, status, winner, clock, moves, opening and analysis summary. Accepts the 8-character game ID or the 12-character full ID. Ongoing games are delayed by three moves. Flags choose the moves, full PGN, tags, clocks, evaluations, accuracy, opening, division and annotations. Person-level records (usernames, names, ratings) are returned as published under the maintainer's 2026-11-23 approval. Requests use the shared cross-replica serial gate and honor Lichess's 60-second minimum cooldown after HTTP 429.
 
 ### `lichess_leaderboard`
 
@@ -10123,6 +10159,10 @@ List Lichess top-10 leaderboards. Returns the top 10 players of every Lichess sp
 ### `lichess_opening_masters`
 
 Query the Lichess masters opening explorer. Returns masters-database opening statistics for a position: white/draw/black totals, the most common next moves with average rating, the opening name and top games with player names and ratings. fen (default start position) plus optional UCI play moves select the position; since/until bound the month range; moves (0 through 256, default 12) and topGames (0 through 15, default 15) bound the lists. Anonymous in-cluster access was verified on 2026-11-28. Requests use the shared cross-replica serial gate and honor Lichess's 60-second minimum cooldown after HTTP 429.
+
+### `lichess_player_autocomplete`
+
+Autocomplete Lichess usernames. Returns usernames that start with the term, up to the source limit. object returns user records instead of plain usernames, names returns usernames with their preferred casing, and team, tour and swiss restrict the search to the members of a team, an Arena tournament or a Swiss tournament; teacher keeps only players with a teacher role. Person-level records (usernames, names, ratings) are returned as published under the maintainer's 2026-11-23 approval. Requests use the shared cross-replica serial gate and honor Lichess's 60-second minimum cooldown after HTTP 429.
 
 ### `lichess_puzzle`
 
@@ -10156,13 +10196,49 @@ Get the Lichess server version. Returns the deployed Lichess server build date a
 
 List public Lichess simultaneous exhibitions. Returns public created, started, and finished Simuls with source variants, lifecycle fields, applicant/pairing counts, host ID/name/rating/online state, and user-authored name/text fields. Only pending listings are OAuth-specific and are omitted. Requests use the shared serial gate and honor Lichess's 60-second minimum cooldown after 429.
 
+### `lichess_streamers`
+
+List the Lichess users who are streaming live. Returns the users currently streaming on Twitch or YouTube as source JSON records: username, title, flair, stream service, status line and language, and the streamer profile (name, headline, description, links, image). Person-level records (usernames, names, ratings) are returned as published under the maintainer's 2026-11-23 approval. Requests use the shared cross-replica serial gate and honor Lichess's 60-second minimum cooldown after HTTP 429.
+
+### `lichess_studies`
+
+List the public studies of a Lichess user. Returns the public (non-unlisted) studies of a user as source JSON records (ID, name, creation and update times), most recently updated first as the source streams them. topics adds each study's topics. The source has no native limit, so max (1 through 1000, default 100) caps the rows returned by this service. Person-level records (usernames, names, ratings) are returned as published under the maintainer's 2026-11-23 approval. Requests use the shared cross-replica serial gate and honor Lichess's 60-second minimum cooldown after HTTP 429.
+
+### `lichess_study_chapter_pgn`
+
+Export one chapter of a public Lichess study as PGN. Returns one chapter of a public study as PGN by study and chapter ID, with the study and chapter names and annotator tags. clocks, comments, variations and orientation choose what the PGN includes. Person-level records (usernames, names, ratings) are returned as published under the maintainer's 2026-11-23 approval. Requests use the shared cross-replica serial gate and honor Lichess's 60-second minimum cooldown after HTTP 429.
+
+### `lichess_study_pgn`
+
+Export all chapters of a public Lichess study as PGN. Returns every chapter of a public study as PGN with the study and chapter names, annotator and opening tags, bounded by the shared response size cap, plus the chapter count. clocks, comments, variations and orientation choose what the PGN includes. Person-level records (usernames, names, ratings) are returned as published under the maintainer's 2026-11-23 approval. Requests use the shared cross-replica serial gate and honor Lichess's 60-second minimum cooldown after HTTP 429.
+
 ### `lichess_swiss`
 
 Get a Lichess Swiss tournament. Returns one Swiss tournament by its eight-character ID: creator, start time, name, clock, variant, round progress, player counts, status, next round and entry conditions. Requests use the shared cross-replica serial gate and honor Lichess's 60-second minimum cooldown after HTTP 429.
 
+### `lichess_swiss_games`
+
+Export one player's games of a Lichess Swiss tournament. Returns one player's games of a Swiss tournament as source JSON records in chronological order, capped at 500 games. player is required because the whole-tournament stream is unbounded. A player who did not take part returns an empty list. Flags choose the moves, full PGN, tags, clocks, evaluations, accuracy, opening and division. Person-level records (usernames, names, ratings) are returned as published under the maintainer's 2026-11-23 approval. Requests use the shared cross-replica serial gate and honor Lichess's 60-second minimum cooldown after HTTP 429.
+
+### `lichess_swiss_results`
+
+Get the results of a Lichess Swiss tournament. Returns the ranked players of a Swiss tournament by ID as source JSON records (rank, points, tie break, rating, username, performance), best rank first, bounded by nb (1 through 200, default 100). Results of an ongoing tournament can change between rows. Person-level records (usernames, names, ratings) are returned as published under the maintainer's 2026-11-23 approval. Requests use the shared cross-replica serial gate and honor Lichess's 60-second minimum cooldown after HTTP 429.
+
+### `lichess_swiss_trf`
+
+Export a Lichess Swiss tournament as a TRF file. Returns the Tournament Report File (FIDE TRF) of a Swiss tournament by ID: the tournament header lines and one line per player with rating, points and per-round results. The response carries the TRF text and its line count. Person-level records (usernames, names, ratings) are returned as published under the maintainer's 2026-11-23 approval. Requests use the shared cross-replica serial gate and honor Lichess's 60-second minimum cooldown after HTTP 429.
+
 ### `lichess_tablebase`
 
 Query the Lichess tablebase. Returns tablebase information and legal moves for one FEN using the selected public ruleset. Supported variants are standard, atomic, and antichess. No game or player account is involved.
+
+### `lichess_team`
+
+Get one Lichess team. Returns the public info of one team by ID: name, description, open state, leaders, member count and flair. Person-level records (usernames, names, ratings) are returned as published under the maintainer's 2026-11-23 approval. Requests use the shared cross-replica serial gate and honor Lichess's 60-second minimum cooldown after HTTP 429.
+
+### `lichess_team_arena`
+
+List the Arena tournaments of a Lichess team. Returns the Arena tournaments relevant to a team as source JSON records, newest start first, bounded by max (1 through 100, default 100). status, createdBy and exact name filter the list. Person-level records (usernames, names, ratings) are returned as published under the maintainer's 2026-11-23 approval. Requests use the shared cross-replica serial gate and honor Lichess's 60-second minimum cooldown after HTTP 429.
 
 ### `lichess_team_swiss`
 
@@ -10180,9 +10256,17 @@ Search Lichess teams. Searches Lichess teams by keyword (sent upstream as text) 
 
 Get a Lichess Arena tournament. Returns one Arena tournament by its eight-character ID: settings, podium, current duels, statistics and one page of the standings (page 1 through 200, 10 players per page). Person-level records (usernames, names, ratings) are returned as published under the maintainer's 2026-11-23 approval. Requests use the shared cross-replica serial gate and honor Lichess's 60-second minimum cooldown after HTTP 429.
 
+### `lichess_tournament_games`
+
+Export one player's games of a Lichess Arena tournament. Returns one player's games of an Arena tournament as source JSON records, in the source order, capped at 500 games. player is required because the whole-tournament stream is unbounded and an unknown player would silently widen to every game. Flags choose the moves, full PGN, tags, clocks, evaluations, accuracy, opening and division. Person-level records (usernames, names, ratings) are returned as published under the maintainer's 2026-11-23 approval. Requests use the shared cross-replica serial gate and honor Lichess's 60-second minimum cooldown after HTTP 429.
+
 ### `lichess_tournament_results`
 
 Get Lichess Arena tournament results. Returns an Arena tournament's ranked players (rank, score, rating, username, title, flair, performance) from the source NDJSON stream, bounded by nb (1 through 200, default 100). sheet adds each player's score sheet. Person-level records (usernames, names, ratings) are returned as published under the maintainer's 2026-11-23 approval. Requests use the shared cross-replica serial gate and honor Lichess's 60-second minimum cooldown after HTTP 429.
+
+### `lichess_tournament_teams`
+
+Get the team standing of a Lichess team battle. Returns the teams of an Arena team-battle tournament by ID, best rank first, each with its score and top players. A tournament that is not a team battle returns the source error. Person-level records (usernames, names, ratings) are returned as published under the maintainer's 2026-11-23 approval. Requests use the shared cross-replica serial gate and honor Lichess's 60-second minimum cooldown after HTTP 429.
 
 ### `lichess_tournaments`
 
@@ -10192,9 +10276,25 @@ List current Lichess Arena tournaments. Returns the source's created, started an
 
 List Lichess TV channels. Returns every Lichess TV channel (best, the speeds, the variants, bot and computer) with the featured game's ID, color, rating and player. Person-level records (usernames, names, ratings) are returned as published under the maintainer's 2026-11-23 approval. Requests use the shared cross-replica serial gate and honor Lichess's 60-second minimum cooldown after HTTP 429.
 
+### `lichess_tv_games`
+
+List the best ongoing games of a Lichess TV channel. Returns the best ongoing games of one TV channel as source JSON records with players, ratings, clocks and moves, bounded by nb (1 through 30, default 10). The channel is a key from /lichess/enums tv_channels: best (Top Rated), the speeds, the variants, bot and computer. Flags choose the moves, full PGN, tags, clocks and opening. Person-level records (usernames, names, ratings) are returned as published under the maintainer's 2026-11-23 approval. Requests use the shared cross-replica serial gate and honor Lichess's 60-second minimum cooldown after HTTP 429.
+
 ### `lichess_user`
 
 Get a Lichess user profile. Returns one public Lichess user: ID, username, perfs, flair, title, created/seen times, play time, counts, profile, streamer and patron state. trophies adds trophies, rank adds global ranks per perf and profile=false omits the profile block. Person-level records (usernames, names, ratings) are returned as published under the maintainer's 2026-11-23 approval. Requests use the shared cross-replica serial gate and honor Lichess's 60-second minimum cooldown after HTTP 429.
+
+### `lichess_user_activity`
+
+Get the activity feed of a Lichess user. Returns the data behind a user's activity feed: one entry per day interval with games per speed (wins, losses, draws and rating progress), puzzles, tournaments, follows, posts, teams and streaming flags, newest first. Person-level records (usernames, names, ratings) are returned as published under the maintainer's 2026-11-23 approval. Requests use the shared cross-replica serial gate and honor Lichess's 60-second minimum cooldown after HTTP 429.
+
+### `lichess_user_current_game`
+
+Get the ongoing or last game of a Lichess user. Returns the ongoing game of a user, or the last game played when none is in progress, as one source JSON record. Ongoing games are delayed by three moves. Flags choose the moves, full PGN, tags, clocks, evaluations, accuracy, opening, division and annotations. Person-level records (usernames, names, ratings) are returned as published under the maintainer's 2026-11-23 approval. Requests use the shared cross-replica serial gate and honor Lichess's 60-second minimum cooldown after HTTP 429.
+
+### `lichess_user_games`
+
+Export games of a Lichess user. Exports a user's games as source JSON records, newest first, bounded by max (1 through 100, default 20). Filters narrow by time (since and until epoch milliseconds), opponent (vs), rated or casual, speed or variant (perfType, one or more comma-separated values), color, computer analysis and ongoing or finished state; flags add the full PGN, clocks, evaluations, accuracy, opening, division, annotations and the last FEN. The anonymous source stream is throttled to 20 games per second. Person-level records (usernames, names, ratings) are returned as published under the maintainer's 2026-11-23 approval. Requests use the shared cross-replica serial gate and honor Lichess's 60-second minimum cooldown after HTTP 429.
 
 ### `lichess_user_perf`
 
@@ -10203,6 +10303,18 @@ Get a Lichess user's perf statistics. Returns one user's statistics for one perf
 ### `lichess_user_rating_history`
 
 Get a Lichess user's rating history. Returns one user's rating history per perf as the source's [year, month (0-based), day, rating] points. Users without rated history return an empty list. Person-level records (usernames, names, ratings) are returned as published under the maintainer's 2026-11-23 approval. Requests use the shared cross-replica serial gate and honor Lichess's 60-second minimum cooldown after HTTP 429.
+
+### `lichess_user_tournaments_created`
+
+List Arena tournaments created by a Lichess user. Returns the Arena tournaments a user created as source JSON records (ID, name, clock, variant, schedule, player count, status, winner), newest start first, bounded by nb (1 through 100, default 20). status filters by one or more comma-separated states: created, started or finished. The anonymous source stream is throttled to 20 tournaments per second. Person-level records (usernames, names, ratings) are returned as published under the maintainer's 2026-11-23 approval. Requests use the shared cross-replica serial gate and honor Lichess's 60-second minimum cooldown after HTTP 429.
+
+### `lichess_user_tournaments_played`
+
+List Arena tournaments played by a Lichess user. Returns the Arena tournaments a user played as source JSON records, each with the tournament and the player's games, score and rank, newest start first, bounded by nb (1 through 100, default 20). performance adds the player's performance rating. The anonymous source stream is throttled to 20 tournaments per second. Person-level records (usernames, names, ratings) are returned as published under the maintainer's 2026-11-23 approval. Requests use the shared cross-replica serial gate and honor Lichess's 60-second minimum cooldown after HTTP 429.
+
+### `lichess_users_status`
+
+Get the real-time status of Lichess users. Returns the online, playing and streaming flags of up to 100 users by username, in the order the source lists them, with name, title, flair and patron fields. withSignal adds the network signal 1 (poor) to 4 (great), withGameIds adds the ID of the game being played and withGameMetas adds its id, time control and variant. Users that do not exist are omitted by the source. Person-level records (usernames, names, ratings) are returned as published under the maintainer's 2026-11-23 approval. Requests use the shared cross-replica serial gate and honor Lichess's 60-second minimum cooldown after HTTP 429.
 
 ### `limitless_card`
 
@@ -11762,7 +11874,7 @@ Get an MTGGoldfish decklist. Returns one deck's full list by numeric deck id: ev
 
 ### `mtggoldfish_deck_search`
 
-Search MTGGoldfish decks. Searches MTGGoldfish's tournament and user-submitted decks by deck name, format, player, date range and up to two contained cards, and returns each deck's id, name, date, source event, format and author. Follow has_more with page.
+Search MTGGoldfish decks. Searches MTGGoldfish's tournament and user-submitted decks by deck name, format, player, date range and up to two contained cards, and returns each deck's id, name, date, source event, format and author. Alternatively pass query, the site's Advanced Query syntax (format:modern c=r usd<=200 date>=30d), instead of the simple filters. Follow has_more with page.
 
 ### `mtggoldfish_filters`
 
@@ -11787,6 +11899,10 @@ Get an MTGGoldfish price index. Returns one MTGGoldfish price index (a format's 
 ### `mtggoldfish_price_list`
 
 Get an MTGGoldfish price list. Returns one MTGGoldfish price list: for each set of the list's format group, the priced cards by rarity with their current paper or MTGO price and a rising or falling marker.
+
+### `mtggoldfish_search`
+
+Search MTGGoldfish cards, decks and tournaments. Runs MTGGoldfish's site search. mode=cards returns one row per matching card name, mode=printings (the default) every matching printing with set, rarity, collector number and paper price, mode=decks the matching deck archetypes with format and colors, and mode=tournaments the matching events with date and format. Each page has 20 rows and reports the total; follow has_more with page. sort_by (name, set, rarity) and sort_direction apply to the two card modes only. An empty result is a valid 200. Use /mtggoldfish/card, /mtggoldfish/archetype or /mtggoldfish/tournament for a row.
 
 ### `mtggoldfish_set`
 
@@ -12330,7 +12446,7 @@ List NetShort's label taxonomy. Returns NetShort's (netshort.com) label taxonomy
 
 ### `netshort_home`
 
-Get NetShort's home shelves. Returns the NetShort (netshort.com) home page's five curated shelves (Trending Now, New Releases, Highly Recommended, Exclusive Originals and one editorial shelf), each with its display name, its "see all" link and 11-12 titles. Every title carries its shortPlayId, library id, name, episode path, cover, synopsis, episode count, finished flag and labels. Pass language to read a different locale's catalogue: the site offers 17 locales and each is a separate library, so shelves and ids differ per locale. Take a title id from any card and pass it to netshort-title; take a label id and name from netshort-genres for netshort-label.
+Get NetShort's home shelves. Returns the NetShort (netshort.com) home page's five curated shelves (Trending Now, New Releases, Highly Recommended, Exclusive Originals and one editorial shelf), each with its display name, its "see all" link and 11-12 titles. Every title carries its shortPlayId, library id, name, episode path, cover, synopsis, episode count, finished flag, locale and labels. The page's separate hero carousel (initialSwiperData, 10 titles in English and 5 to 6 in the other locales) is returned as hero. Pass language to read a different locale's catalogue: the site offers 17 locales and each is a separate library, so shelves and ids differ per locale. Take a title id from any card and pass it to netshort-title; take a label id and name from netshort-genres for netshort-label.
 
 ### `netshort_hot`
 
@@ -12342,7 +12458,7 @@ List one page of a NetShort label listing. Returns one page of one NetShort (net
 
 ### `netshort_plots`
 
-List one page of NetShort's whole catalogue. Returns one page of NetShort's (netshort.com) complete catalogue in the site's plot-index order: 24 titles per page with the site's own totalCount (11,575 titles in the 2026-11-07 capture), page number and page size. Use it to walk the whole library; consecutive pages do not overlap. Pages are 1-based path segments: page 1 is the canonical un-suffixed URL and page 0 is rejected locally. A page past the end answers HTTP 404 upstream, so has-next is only ever a full-page signal — walk until a 404. Pass language for one of the site's 17 locale catalogues.
+List one page of NetShort's whole catalogue. Returns one page of NetShort's (netshort.com) complete catalogue in the site's plot-index order: 24 titles per page with the site's own totalCount (11,575 titles in the 2026-11-07 capture), page number and page size. Each card carries its locale and /full-episodes path. The plot index also returns its own 10-label strip as featured_labels (type-1 label ids). Use it to walk the whole library; consecutive pages do not overlap. Pages are 1-based path segments: page 1 is the canonical un-suffixed URL and page 0 is rejected locally. A page past the end answers HTTP 404 upstream, so has-next is only ever a full-page signal — walk until a 404. Pass language for one of the site's 17 locale catalogues.
 
 ### `netshort_popular_labels`
 
@@ -12354,7 +12470,7 @@ Search NetShort's catalogue by keyword. Returns one page of NetShort (netshort.c
 
 ### `netshort_title`
 
-Get one NetShort title with its episode window. Returns one NetShort (netshort.com) title: shortPlayId, library id, name, canonical episode path, cover, synopsis, label list, the site's own like and chase counters (display strings such as 282.6K, not exact integers), publish time, delisted flag, and the episode window the page carries (40 videoEpisodeInfos with episode id, number, lock flag and cover). has_more_episodes reports a full 40-episode window, so a longer series continues past it. An unknown title id is a 404. Play URLs and the site's shortPlayAddress fields are never returned.
+Get one NetShort title with its episode window. Returns one NetShort (netshort.com) title: shortPlayId, library id, name, canonical episode path, cover, synopsis, label list, the site's own like and chase counters (display strings such as 282.6K, not exact integers), publish time, delisted flag, the title's own locale and its /hotseries landing path, and every episode the page carries (episode id, number, lock flag, cover and the episode's own page path; 40, 46 and 90 episodes were measured, so the list is not capped). It also returns the 17 locale editions of the title (locale, iso code, the locale's own name, the edition's own title id, path and episode count), the page's recommendation rail as catalogue cards, and the episode the page opens on (id, number, in-app coin price, duration in seconds and its creation, upload, update and publish times). has_more_episodes is true only when the page's declared episode total exceeds the episodes listed. An unknown title id is a 404. Signed play URLs, subtitle files and the site's shortPlayAddress fields are never returned.
 
 ### `netshort_toplist`
 
@@ -13726,7 +13842,7 @@ List every Peacock sports hub. Returns every sports hub page Peacock (peacocktv.
 
 ### `peacock_title`
 
-Get one Peacock title with its seasons and episodes. Returns one Peacock (peacocktv.com) title: its type (series, movie, episode or live event), title, synopsis, cast, directors, producers, genres, age rating, media type, availability, advertised season and episode counts, offer window, cover artwork, the complete nested season and episode list for a series, and the site's recommendation rail. Take the slug from any peacock-collection card. A series nests every season and every episode in this one document, measured up to 13 seasons and 256 episodes, so the whole series arrives in a single call. A slug that does not resolve is a 404; playout URLs, DRM and entitlement state are never returned.
+Get one Peacock title with its seasons and episodes. Returns one Peacock (peacocktv.com) title: its type (series, movie, episode or live event), title, synopsis, cast, directors, producers, genres, age rating, media type, availability, advertised season and episode counts, offer window, cover artwork, the complete nested season and episode list for a series, and the site's recommendation rail. Take the slug from any peacock-collection card. It also returns Peacock's asset id and the merlin, provider and Gracenote series ids for joining to other catalogues, the channel, classification and audience rating, genre and sub-genre pairs, the movie runtime, year and content id, the title's clips and, per episode, its id, long title, credits and offer window. A series nests every season and every episode in this one document, measured up to 13 seasons and 256 episodes, so the whole series arrives in a single call. A slug that does not resolve is a 404; playout URLs, DRM and entitlement state are never returned.
 
 ### `peacock_vod_channels`
 
@@ -16786,7 +16902,7 @@ List SNKRDUNK filter values. Returns every accepted SNKRDUNK enum value: item co
 
 ### `snkrdunk_market`
 
-List a SNKRDUNK sneaker or streetwear market feed. Returns one page of 12 rows from a SNKRDUNK English-storefront market feed: trending (hottest), selling under retail (underRetail), new drops (newDrop), price drops (priceDown), the release calendar (releaseCalendar) or all products (all). Sneakers carry all six feeds; streetwear carries hottest, newDrop, releaseCalendar and all. Each row has the product code for /snkrdunk/product, name, lowest ask with its formatted price, listing and offer counts, thumbnail, release time and the new-release and below-retail flags. Department, feed and currency values come from /snkrdunk/filters (market_departments, market_currencies).
+List a SNKRDUNK sneaker or streetwear market feed. Returns one page of 12 rows from a SNKRDUNK English-storefront market feed: trending (hottest), selling under retail (underRetail), new drops (newDrop), price drops (priceDown), the release calendar (releaseCalendar) or all products (all). Sneakers carry all six feeds; streetwear carries hottest, newDrop, releaseCalendar and all; trading-cards carries only hottest (one fixed list of 24 rows, no currency, country or paging). Each row has the product code for /snkrdunk/product, name, lowest ask with its formatted price, listing and offer counts, thumbnail, release time and the new-release and below-retail flags. Department, feed and currency values come from /snkrdunk/filters (market_departments, market_currencies).
 
 ### `snkrdunk_price_chart`
 
@@ -19876,6 +19992,14 @@ Get an UberEats store menu. Returns the full menu for an UberEats store: section
 
 Get UberEats store reviews. Returns the reviews snapshot embedded in an UberEats store page: aggregate rating, review count, and a sample of recent reviews (reviewer name, text, and relative/absolute date). This is a single on-page snapshot, not a full paginated feed. A store with no written reviews returns an empty reviews list.
 
+### `ufc_athlete`
+
+Get one UFC athlete page. Returns one www.ufc.com/athlete/{slug} page: the profile header (name, nickname, division and status tags, displayed record, wins by knockout and by submission, headshot), the last fight card, every statistic block the page renders (striking and takedown accuracy with landed and attempted counts, significant strikes landed and absorbed per minute, takedown and submission averages per 15 minutes, striking and takedown defense, knockdown average, average fight time, significant strikes by position and by target, wins by method), the fight record (three fights per page, newest first, each with the result, round, time, method, date, linked opponents, event slug and event id of its Fight Card link), the bio fields (status, place of birth, trains at, age, height, weight, octagon debut, reach, leg reach and any other field the page shows), the fighter facts, the UFC history paragraphs and the Q and A. Personal fields such as place of birth and age are returned as published under the maintainer's 2026-11-23 approval. page is the fight record's own zero-based Load More page (0 to 200); an empty fights list marks the end of the record. An unknown slug is 404.
+
+### `ufc_athletes`
+
+List UFC athletes from the www.ufc.com athletes directory. Returns one page of the www.ufc.com/athletes/all directory (11 athletes per page, alphabetical by last name; about 3,200 athletes on 2026-11-29). Each card carries the athlete slug (the value /ufc/athletes/{slug} accepts), profile URL, name, nickname, weight class, the displayed record ("2-2-0 (W-L-D)"), the front headshot and card-back image URLs and the social links the card lists. search is the directory's own name search box (for example silva, 33 results on 2026-11-29); total is the directory's displayed athlete count for that search. page is the directory's zero-based Load More page (0 to 1000); the source renders a Load More link whenever more cards exist, and an empty list marks the end. The source silently serves page 0 for an invalid page, so this service rejects non-integer, negative, empty or repeated values itself. The directory has no weight-class, status or gender filter: those exist only on other ufc.com views, so the weight class is returned per card.
+
 ### `ufc_event`
 
 Get one UFC event's full fight card. Returns one event's complete fight card from the UFC live-stats feed the www.ufc.com event pages load (d29dxerjsp82wz.cloudfront.net/api/v3/event/live/{event_fmid}.json). event is either an event page slug from /ufc/events (resolved through the event page's own drupalSettings.eventLiveStats.event_fmid) or the numeric event id directly. The feed's LiveEventDetail object is returned unchanged: event id, name, start time, time zone, status, organization and location, and the FightCard array with each fight's FightId (the value /ufc/fights/{fight_id} accepts), order, status, card segment with its start time and broadcaster, both fighters (names, birthplace, fighting-out-of, record, date of birth, age, stance, weight, height, reach, UFC athlete link, weight classes, corner, weigh-in, outcome and bonus flags), the result (method, ending round, time, strike, target, position, submission, notes, fight-of-the-night and judges' fight scores), weight class, accolades, referee, rule set and the FightNightTracking action log. An unknown slug or id is 404.
@@ -21678,7 +21802,7 @@ Search Zedge creators. Returns one page of public Zedge uploader profiles (name,
 
 ### `zedge_item`
 
-Get a Zedge item. Returns public metadata for one Zedge wallpaper, ringtone, notification sound or live wallpaper: title, description, category, tags, upload date, download count, price and creator. No asset bytes or download URLs.
+Get a Zedge item. Returns public metadata for one Zedge wallpaper, ringtone, notification sound or live wallpaper: title, description, category, tags, upload date, download count, price and creator, plus the artwork extras: the micro thumbnail placeholder, ringtone gradient colours, the landscape variant, and the per-time-of-day and per-battery-level images of dynamic wallpapers. No asset bytes or download URLs.
 
 ### `zedge_tags`
 

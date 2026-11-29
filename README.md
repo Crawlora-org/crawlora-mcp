@@ -7,7 +7,7 @@
 [![crawlora-mcp MCP server](https://glama.ai/mcp/servers/Crawlora-org/crawlora-mcp/badges/score.svg)](https://glama.ai/mcp/servers/Crawlora-org/crawlora-mcp)
 
 **Crawlora MCP** is a **hosted** Model Context Protocol server that gives AI clients and
-agents **5430 structured public‑web‑data tools** across 576 platform groups — search, maps,
+agents **5461 structured public‑web‑data tools** across 576 platform groups — search, maps,
 e‑commerce, recipes, social, finance, travel, games, events, app stores, media, and reviews — each returning clean,
 normalized **JSON** instead of HTML to parse.
 
@@ -155,7 +155,7 @@ Any client that speaks **Streamable HTTP** can use the generic config in
 
 ## Run it locally (open‑source server)
 
-This repo also ships a small **stdio** MCP server (`index.mjs`) that exposes the same **5430
+This repo also ships a small **stdio** MCP server (`index.mjs`) that exposes the same **5461
 tools**, each wrapping the Crawlora REST API (`https://api.crawlora.net/api/v1`) with your
 `CRAWLORA_API_KEY`. Useful if you'd rather run the server yourself than use the hosted endpoint.
 
@@ -208,7 +208,7 @@ Every account includes **2,000 free credits / month** with no credit card requir
 
 ---
 
-## What you can call (5430 tools / 576 platform groups)
+## What you can call (5461 tools / 576 platform groups)
 
 See [`tools.json`](./tools.json) or your MCP client UI for exact schemas, the [index of every tool by platform](#tools) at the end of this README, and [`TOOLS.md`](./TOOLS.md) for each tool's description. Below is an overview by category:
 
@@ -232,7 +232,7 @@ See [`tools.json`](./tools.json) or your MCP client UI for exact schemas, the [i
 
 ## Why Crawlora MCP?
 
-- **One key, 5430 tools** — search, commerce, social, gaming, finance, and more behind a single MCP endpoint.
+- **One key, 5461 tools** — search, commerce, social, gaming, finance, and more behind a single MCP endpoint.
 - **Structured JSON, not HTML** — every tool returns normalized fields, so an agent can use the result without writing a parser.
 - **Hosted or local** — connect to the hosted Streamable HTTP endpoint with no install, or run the open-source stdio server from this repo with `npx` or Docker.
 - **Free to start** — 2,000 credits per month with no credit card.
@@ -254,7 +254,7 @@ See [`LICENSE`](LICENSE). The Crawlora MCP service itself is a hosted SaaS gover
 
 ## Tools
 
-All 5430 tools by platform, generated from [`tools.json`](./tools.json). [`TOOLS.md`](./TOOLS.md) has the description of every tool.
+All 5461 tools by platform, generated from [`tools.json`](./tools.json). [`TOOLS.md`](./TOOLS.md) has the description of every tool.
 
 <!-- BEGIN MCP.SO TOOLS: generated from tools.json; do not edit manually -->
 - **1stdibs** (4): `firstdibs_categories`, `firstdibs_designers`, `firstdibs_product`, `firstdibs_search`
@@ -335,7 +335,7 @@ All 5430 tools by platform, generated from [`tools.json`](./tools.json). [`TOOLS
 - **cbr** (5): `cbr_article`, `cbr_author`, `cbr_headlines`, `cbr_news`, `cbr_sections`
 - **cbsnews** (5): `cbsnews_article`, `cbsnews_author`, `cbsnews_headlines`, `cbsnews_news`, `cbsnews_sections`
 - **cbssports** (5): `cbssports_article`, `cbssports_author`, `cbssports_headlines`, `cbssports_news`, `cbssports_sections`
-- **chesscom** (32): `chesscom_club_matches`, `chesscom_club_members`, `chesscom_club_profile`, `chesscom_country`, `chesscom_country_clubs`, `chesscom_country_players`, `chesscom_enums`, `chesscom_leaderboards`, `chesscom_match`, `chesscom_match_board`, `chesscom_match_live`, `chesscom_match_live_board`, `chesscom_player_clubs`, `chesscom_player_game_archives`, `chesscom_player_game_month`, `chesscom_player_game_month_pgn`, `chesscom_player_games`, `chesscom_player_games_to_move`, `chesscom_player_is_online`, `chesscom_player_live_games`, `chesscom_player_live_games_base_time`, `chesscom_player_matches`, `chesscom_player_profile`, `chesscom_player_stats`, `chesscom_player_tournaments`, `chesscom_puzzle`, `chesscom_puzzle_random`, `chesscom_streamers`, `chesscom_titled_players`, `chesscom_tournament`, `chesscom_tournament_round`, `chesscom_tournament_round_group`
+- **chesscom** (31): `chesscom_club_matches`, `chesscom_club_members`, `chesscom_club_profile`, `chesscom_country`, `chesscom_country_clubs`, `chesscom_country_players`, `chesscom_enums`, `chesscom_leaderboards`, `chesscom_match`, `chesscom_match_board`, `chesscom_match_live`, `chesscom_match_live_board`, `chesscom_player_clubs`, `chesscom_player_game_archives`, `chesscom_player_game_month`, `chesscom_player_game_month_pgn`, `chesscom_player_games`, `chesscom_player_games_to_move`, `chesscom_player_is_online`, `chesscom_player_live_games`, `chesscom_player_matches`, `chesscom_player_profile`, `chesscom_player_stats`, `chesscom_player_tournaments`, `chesscom_puzzle`, `chesscom_puzzle_random`, `chesscom_streamers`, `chesscom_titled_players`, `chesscom_tournament`, `chesscom_tournament_round`, `chesscom_tournament_round_group`
 - **chewy** (14): `chewy_brands`, `chewy_categories`, `chewy_category`, `chewy_facets`, `chewy_gtin_lookup`, `chewy_inventory`, `chewy_item_attributes`, `chewy_product`, `chewy_product_questions`, `chewy_product_reviews`, `chewy_products`, `chewy_search`, `chewy_suggest`, `chewy_variants`
 - **chicagotribune** (5): `chicagotribune_article`, `chicagotribune_author`, `chicagotribune_headlines`, `chicagotribune_news`, `chicagotribune_sections`
 - **chick-fil-a** (8): `chick_fil_a_content`, `chick_fil_a_content_taxonomy`, `chick_fil_a_faq`, `chick_fil_a_location`, `chick_fil_a_locations`, `chick_fil_a_menu`, `chick_fil_a_menu_item`, `chick_fil_a_menu_taxonomy`
@@ -357,7 +357,7 @@ All 5430 tools by platform, generated from [`tools.json`](./tools.json). [`TOOLS
 - **costco** (6): `costco_categories`, `costco_product`, `costco_product_availability`, `costco_product_reviews`, `costco_search`, `costco_warehouses`
 - **courtlistener** (3): `courtlistener_courts`, `courtlistener_people`, `courtlistener_search`
 - **courtyard** (28): `courtyard_activity`, `courtyard_asset`, `courtyard_asset_estimate`, `courtyard_asset_transactions`, `courtyard_collection_attributes`, `courtyard_event`, `courtyard_events`, `courtyard_leaderboard`, `courtyard_market`, `courtyard_market_facet_values`, `courtyard_market_search`, `courtyard_ownership`, `courtyard_pack`, `courtyard_pack_catalog`, `courtyard_pack_pulls`, `courtyard_pack_stock`, `courtyard_packs`, `courtyard_price_card`, `courtyard_price_categories`, `courtyard_price_category`, `courtyard_price_guide`, `courtyard_price_search`, `courtyard_price_set`, `courtyard_price_sets`, `courtyard_recent_pulls`, `courtyard_recently_listed`, `courtyard_transaction`, `courtyard_user`
-- **craigslist** (11): `craigslist_areas`, `craigslist_categories`, `craigslist_category_counts`, `craigslist_category_filters`, `craigslist_likely_categories`, `craigslist_locations`, `craigslist_new_postings`, `craigslist_new_postings_index`, `craigslist_posting`, `craigslist_search`, `craigslist_suggest`
+- **craigslist** (13): `craigslist_areas`, `craigslist_categories`, `craigslist_category_counts`, `craigslist_category_filters`, `craigslist_hubs`, `craigslist_likely_categories`, `craigslist_locations`, `craigslist_nearby_postal`, `craigslist_new_postings`, `craigslist_new_postings_index`, `craigslist_posting`, `craigslist_search`, `craigslist_suggest`
 - **cricbuzz** (39): `cricbuzz_archives`, `cricbuzz_auction_info`, `cricbuzz_auction_live`, `cricbuzz_auction_live_blog`, `cricbuzz_auction_news`, `cricbuzz_auction_options`, `cricbuzz_auction_player`, `cricbuzz_auction_player_search`, `cricbuzz_auction_results`, `cricbuzz_auction_seasons`, `cricbuzz_auction_team`, `cricbuzz_auction_teams`, `cricbuzz_auction_teams_options`, `cricbuzz_auction_upcoming`, `cricbuzz_auction_upcoming_options`, `cricbuzz_auction_videos`, `cricbuzz_commentary`, `cricbuzz_match_facts`, `cricbuzz_match_graphs`, `cricbuzz_match_overs`, `cricbuzz_matches`, `cricbuzz_navigation`, `cricbuzz_news_story`, `cricbuzz_news_topics`, `cricbuzz_player`, `cricbuzz_rankings`, `cricbuzz_records`, `cricbuzz_schedule`, `cricbuzz_scorecard`, `cricbuzz_series`, `cricbuzz_series_squads`, `cricbuzz_series_stats`, `cricbuzz_team_players`, `cricbuzz_team_stats`, `cricbuzz_team_stats_options`, `cricbuzz_teams`, `cricbuzz_video_categories`, `cricbuzz_video_playlists`, `cricbuzz_wtc`
 - **cricinfo** (25): `cricinfo_ball_by_ball`, `cricinfo_calendar`, `cricinfo_commentary`, `cricinfo_grounds`, `cricinfo_live_matches`, `cricinfo_match`, `cricinfo_match_impact_player`, `cricinfo_match_statistics`, `cricinfo_news`, `cricinfo_photos`, `cricinfo_rankings`, `cricinfo_records`, `cricinfo_records_index`, `cricinfo_rss`, `cricinfo_scores`, `cricinfo_series`, `cricinfo_squads`, `cricinfo_stats`, `cricinfo_story`, `cricinfo_team`, `cricinfo_team_schedule`, `cricinfo_teams`, `cricinfo_venue`, `cricinfo_venue_matches`, `cricinfo_videos`
 - **crunchyroll** (30): `crunchyroll_browse`, `crunchyroll_browse_index`, `crunchyroll_categories`, `crunchyroll_collection`, `crunchyroll_episode`, `crunchyroll_episodes`, `crunchyroll_home_feed`, `crunchyroll_languages`, `crunchyroll_music_artist_concerts`, `crunchyroll_music_artist_videos`, `crunchyroll_music_artists`, `crunchyroll_music_concerts`, `crunchyroll_music_featured`, `crunchyroll_music_feed`, `crunchyroll_music_videos`, `crunchyroll_news`, `crunchyroll_objects`, `crunchyroll_previous_episode`, `crunchyroll_rating`, `crunchyroll_release_calendar`, `crunchyroll_search`, `crunchyroll_seasonal_tags`, `crunchyroll_seasons`, `crunchyroll_series`, `crunchyroll_series_mapping`, `crunchyroll_similar`, `crunchyroll_sitemap_urls`, `crunchyroll_sitemaps`, `crunchyroll_sub_categories`, `crunchyroll_up_next`
@@ -525,7 +525,7 @@ All 5430 tools by platform, generated from [`tools.json`](./tools.json). [`TOOLS
 - **leboncoin** (2): `leboncoin_listing`, `leboncoin_search`
 - **letterboxd** (11): `letterboxd_film`, `letterboxd_film_members`, `letterboxd_film_rating_histogram`, `letterboxd_film_reviews`, `letterboxd_film_similar`, `letterboxd_member`, `letterboxd_member_film_activity`, `letterboxd_options`, `letterboxd_person`, `letterboxd_popular`, `letterboxd_search`
 - **levelsfyi** (17): `levelsfyi_cities`, `levelsfyi_communities`, `levelsfyi_community_feed`, `levelsfyi_community_thread`, `levelsfyi_companies_by_level`, `levelsfyi_company`, `levelsfyi_company_default_country`, `levelsfyi_company_search`, `levelsfyi_currencies`, `levelsfyi_focus_tags`, `levelsfyi_histogram`, `levelsfyi_job_families`, `levelsfyi_job_titles`, `levelsfyi_locations`, `levelsfyi_salaries`, `levelsfyi_sitemap`, `levelsfyi_top_companies`
-- **lichess** (33): `lichess_broadcast`, `lichess_broadcast_round`, `lichess_broadcast_round_pgn`, `lichess_broadcasts_search`, `lichess_broadcasts_top`, `lichess_cloud_eval`, `lichess_crosstable`, `lichess_enums`, `lichess_fide_player`, `lichess_fide_search`, `lichess_leaderboard`, `lichess_leaderboards`, `lichess_opening_masters`, `lichess_puzzle`, `lichess_puzzle_batch`, `lichess_puzzle_daily`, `lichess_puzzle_many`, `lichess_puzzle_next`, `lichess_puzzle_themes`, `lichess_server_version`, `lichess_simuls`, `lichess_swiss`, `lichess_tablebase`, `lichess_team_swiss`, `lichess_teams`, `lichess_teams_search`, `lichess_tournament`, `lichess_tournament_results`, `lichess_tournaments`, `lichess_tv_channels`, `lichess_user`, `lichess_user_perf`, `lichess_user_rating_history`
+- **lichess** (60): `lichess_broadcast`, `lichess_broadcast_pgn`, `lichess_broadcast_player`, `lichess_broadcast_players`, `lichess_broadcast_round`, `lichess_broadcast_round_pgn`, `lichess_broadcast_teams`, `lichess_broadcasts`, `lichess_broadcasts_by_user`, `lichess_broadcasts_search`, `lichess_broadcasts_top`, `lichess_cloud_eval`, `lichess_crosstable`, `lichess_enums`, `lichess_fide_player`, `lichess_fide_ratings`, `lichess_fide_search`, `lichess_game`, `lichess_leaderboard`, `lichess_leaderboards`, `lichess_opening_masters`, `lichess_player_autocomplete`, `lichess_puzzle`, `lichess_puzzle_batch`, `lichess_puzzle_daily`, `lichess_puzzle_many`, `lichess_puzzle_next`, `lichess_puzzle_themes`, `lichess_server_version`, `lichess_simuls`, `lichess_streamers`, `lichess_studies`, `lichess_study_chapter_pgn`, `lichess_study_pgn`, `lichess_swiss`, `lichess_swiss_games`, `lichess_swiss_results`, `lichess_swiss_trf`, `lichess_tablebase`, `lichess_team`, `lichess_team_arena`, `lichess_team_swiss`, `lichess_teams`, `lichess_teams_search`, `lichess_tournament`, `lichess_tournament_games`, `lichess_tournament_results`, `lichess_tournament_teams`, `lichess_tournaments`, `lichess_tv_channels`, `lichess_tv_games`, `lichess_user`, `lichess_user_activity`, `lichess_user_current_game`, `lichess_user_games`, `lichess_user_perf`, `lichess_user_rating_history`, `lichess_user_tournaments_created`, `lichess_user_tournaments_played`, `lichess_users_status`
 - **limitless** (25): `limitless_card`, `limitless_cards`, `limitless_deck`, `limitless_decklist`, `limitless_decklists`, `limitless_decks`, `limitless_filters`, `limitless_games`, `limitless_onepiece_card`, `limitless_onepiece_cards`, `limitless_online_metagame`, `limitless_online_metagame_filters`, `limitless_online_pairings`, `limitless_online_standings`, `limitless_online_tournament`, `limitless_online_tournaments`, `limitless_player`, `limitless_players`, `limitless_pocket_card`, `limitless_pocket_cards`, `limitless_tournament`, `limitless_tournament_statistics`, `limitless_tournaments`, `limitless_tournaments_japan`, `limitless_tournaments_upcoming`
 - **linkedin** (5): `linkedin_company`, `linkedin_product`, `linkedin_product_categories`, `linkedin_products_search`, `linkedin_showcase`
 - **liquipedia** (14): `liquipedia_all_pages`, `liquipedia_backlinks`, `liquipedia_categories`, `liquipedia_category_members`, `liquipedia_embeddedin`, `liquipedia_enums`, `liquipedia_links`, `liquipedia_page`, `liquipedia_prefix_search`, `liquipedia_recent_changes`, `liquipedia_search`, `liquipedia_tags`, `liquipedia_wikis`, `liquipedia_wikitext`
@@ -564,7 +564,7 @@ All 5430 tools by platform, generated from [`tools.json`](./tools.json). [`TOOLS
 - **monitors** (6): `monitors_checks`, `monitors_create`, `monitors_delete`, `monitors_get`, `monitors_list`, `monitors_update`
 - **motleyfool** (5): `motleyfool_article`, `motleyfool_author`, `motleyfool_headlines`, `motleyfool_news`, `motleyfool_sections`
 - **motogp** (26): `motogp_bmw_award`, `motogp_categories`, `motogp_circuit_poles`, `motogp_circuit_records`, `motogp_circuit_wins`, `motogp_classifications`, `motogp_content_categories`, `motogp_content_event`, `motogp_content_events`, `motogp_entries`, `motogp_entry_grid_options`, `motogp_event_files`, `motogp_events`, `motogp_latest_session`, `motogp_next_live_session`, `motogp_rider`, `motogp_rider_statistics`, `motogp_rider_stats`, `motogp_riders`, `motogp_seasons`, `motogp_sessions`, `motogp_standings`, `motogp_standings_files`, `motogp_starting_grid`, `motogp_teams`, `motogp_world_standings`
-- **mtggoldfish** (17): `mtggoldfish_archetype`, `mtggoldfish_autocomplete`, `mtggoldfish_card`, `mtggoldfish_card_decks`, `mtggoldfish_deck`, `mtggoldfish_deck_search`, `mtggoldfish_filters`, `mtggoldfish_metagame`, `mtggoldfish_movers`, `mtggoldfish_price_history`, `mtggoldfish_price_index`, `mtggoldfish_price_list`, `mtggoldfish_set`, `mtggoldfish_sets`, `mtggoldfish_staples`, `mtggoldfish_tournament`, `mtggoldfish_tournaments`
+- **mtggoldfish** (18): `mtggoldfish_archetype`, `mtggoldfish_autocomplete`, `mtggoldfish_card`, `mtggoldfish_card_decks`, `mtggoldfish_deck`, `mtggoldfish_deck_search`, `mtggoldfish_filters`, `mtggoldfish_metagame`, `mtggoldfish_movers`, `mtggoldfish_price_history`, `mtggoldfish_price_index`, `mtggoldfish_price_list`, `mtggoldfish_search`, `mtggoldfish_set`, `mtggoldfish_sets`, `mtggoldfish_staples`, `mtggoldfish_tournament`, `mtggoldfish_tournaments`
 - **nascar** (17): `nascar_driver_standings`, `nascar_lap_averages`, `nascar_lap_notes`, `nascar_lap_times`, `nascar_live_feed`, `nascar_live_points`, `nascar_loop_data`, `nascar_manufacturer_standings`, `nascar_owner_standings`, `nascar_pit_stops`, `nascar_race_live_feed`, `nascar_race_weekend`, `nascar_races`, `nascar_schedule`, `nascar_season_races`, `nascar_series`, `nascar_tracks`
 - **nationafrica** (5): `nationafrica_article`, `nationafrica_author`, `nationafrica_headlines`, `nationafrica_news`, `nationafrica_sections`
 - **national** (5): `national_article`, `national_author`, `national_headlines`, `national_news`, `national_sections`
@@ -767,7 +767,7 @@ All 5430 tools by platform, generated from [`tools.json`](./tools.json). [`TOOLS
 - **trustpilot** (7): `trustpilot_business`, `trustpilot_business_related`, `trustpilot_business_reviews`, `trustpilot_business_search`, `trustpilot_categories`, `trustpilot_category`, `trustpilot_category_search`
 - **twitch** (9): `twitch_channel`, `twitch_clips`, `twitch_schedule`, `twitch_search`, `twitch_streams`, `twitch_team`, `twitch_top_games`, `twitch_videos`, `twitch_vod_comments`
 - **ubereats** (5): `ubereats_feed`, `ubereats_search`, `ubereats_store`, `ubereats_store_menu`, `ubereats_store_reviews`
-- **ufc** (4): `ufc_event`, `ufc_events`, `ufc_fight`, `ufc_rankings`
+- **ufc** (6): `ufc_athlete`, `ufc_athletes`, `ufc_event`, `ufc_events`, `ufc_fight`, `ufc_rankings`
 - **ufcstats** (1): `ufcstats_stat_leaders`
 - **ulta** (8): `ulta_categories`, `ulta_category`, `ulta_product`, `ulta_product_questions`, `ulta_product_reviews`, `ulta_search`, `ulta_stores`, `ulta_suggest`
 - **upwork** (3): `upwork_freelancer`, `upwork_job`, `upwork_search`
