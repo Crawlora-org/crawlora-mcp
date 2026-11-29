@@ -10110,23 +10110,23 @@ Query the Lichess masters opening explorer. Returns masters-database opening sta
 
 ### `lichess_puzzle`
 
-Get a public Lichess puzzle. Returns one public puzzle by its source ID with puzzle themes and solution. Associated player names and game IDs are omitted.
+Get a public Lichess puzzle. Returns one public puzzle by its source ID with puzzle themes, solution, the source game ID, player names and PGN headers.
 
 ### `lichess_puzzle_batch`
 
-Get a Lichess puzzle batch by theme. Returns puzzles selected by an open-ended source theme/angle. Difficulty is easiest, easier, normal, harder, or hardest; color is white or black; nb is 1 through 50, default 15. The response may be an array. Player names, account identifiers, and PGN identity headers are omitted.
+Get a Lichess puzzle batch by theme. Returns puzzles selected by an open-ended source theme/angle. Difficulty is easiest, easier, normal, harder, or hardest; color is white or black; nb is 1 through 50, default 15. The response may be an array. Each puzzle keeps its source game ID, player names, account IDs and PGN headers.
 
 ### `lichess_puzzle_daily`
 
-Lichess daily puzzle. Returns the public daily tactic. Player names, account identifiers, and PGN identity headers are omitted. The service sends a project/contact User-Agent, serializes requests across replicas, and observes Lichess's one-request-at-a-time and 60-second 429 cooldown guidance.
+Lichess daily puzzle. Returns the public daily tactic with its source game ID, player names, account IDs, ratings and full PGN headers. The service sends a project/contact User-Agent, serializes requests across replicas, and observes Lichess's one-request-at-a-time and 60-second 429 cooldown guidance.
 
 ### `lichess_puzzle_many`
 
-Get multiple Lichess puzzles by ID. Returns up to 50 public puzzles identified by a comma-separated source ID list. Player records, game cross-references, and PGN identity headers are omitted. Requests are serialized and the source's 429 cooldown is observed.
+Get multiple Lichess puzzles by ID. Returns up to 50 public puzzles identified by a comma-separated source ID list, each with its source game ID, player records and PGN headers. Requests are serialized and the source's 429 cooldown is observed.
 
 ### `lichess_puzzle_next`
 
-Get a Lichess puzzle by source filters. Returns the next public puzzle and optional upstream theme, side-to-move, and difficulty filters. Difficulty is easiest, easier, normal, harder, or hardest; color is white or black. The angle/theme value is open text in the upstream API, not a closed enum. Player identity fields are omitted.
+Get a Lichess puzzle by source filters. Returns the next public puzzle and optional upstream theme, side-to-move, and difficulty filters. Difficulty is easiest, easier, normal, harder, or hardest; color is white or black. The angle/theme value is open text in the upstream API, not a closed enum. The source game ID, players and PGN headers are returned as published.
 
 ### `lichess_puzzle_themes`
 
