@@ -1,6 +1,6 @@
 # Crawlora MCP tool catalog
 
-Every tool the Crawlora MCP server exposes (5424), generated from [`tools.json`](./tools.json); do not edit manually. See the [README](./README.md) for setup and an index by platform.
+Every tool the Crawlora MCP server exposes (5430), generated from [`tools.json`](./tools.json); do not edit manually. See the [README](./README.md) for setup and an index by platform.
 
 ## Tools
 
@@ -2696,6 +2696,10 @@ Search Copart salvage-auction lots. Returns one page of live Copart US/Canada lo
 
 Suggest Copart searches. Returns Copart's search autocomplete suggestions (make/model terms) for partial text.
 
+### `copart_todays_auctions`
+
+List today's Copart sale board. Returns the sale board copart.com/todaysAuction shows for the current day: live_sales (auctions running now) and later_sales (auctions starting later today), each with its sale name, start time, time zone, lanes, yard and location details and the is_live/closed_flag state Copart uses to move a sale onto the live board. Outside US sale hours, on weekends and on holidays both lists are empty, which is a valid answer; use copart-auctions for the multi-day calendar.
+
 ### `costco_categories`
 
 Get Costco category facets. Returns Costco category slugs and product counts relevant to an optional search term, each slug usable directly with GET /costco/search's category filter. Public data sourced from Costco's own search backend.
@@ -2840,6 +2844,10 @@ List recently listed Courtyard assets. Get the native recent-listings feed with 
 
 Look up Courtyard marketplace records by transaction hash. Return every native record associated with the supplied public transaction hash.
 
+### `courtyard_user`
+
+Get a public Courtyard collector profile and vaulted holdings. Get a Courtyard collector by username, account UUID or 0x wallet address: the public profile Courtyard publishes (user ID, username, wallets and linked social networks) and one page of the graded collectibles vaulted in that account, with each asset's attributes, pictures, owner and FMV estimate. Filter the holdings by internal or external wallet and page them with offset and limit.
+
 ### `craigslist_areas`
 
 List Craigslist areas. Lists every Craigslist regional site (about 700) from the worldwide sites page with its slug, name, state or country heading and geographic group (US, Canada, Europe, Asia/Pacific/Middle East, Oceania, Latin America, Africa). The slug is the area value craigslist_search and craigslist_category_filters take. Filter by group, heading or name text.
@@ -2863,6 +2871,14 @@ Find likely Craigslist categories for a query. Returns the category ids the Crai
 ### `craigslist_locations`
 
 Resolve a point to a Craigslist area. Resolves a latitude and longitude to the Craigslist area and subarea that serve it, with the nearest city, state or country code, postal code and search radius. The area_slug is the area value of craigslist_search and the other Craigslist tools.
+
+### `craigslist_new_postings`
+
+List one day's new Craigslist postings for an area and section. Returns the posting URLs one Craigslist area published in one section on one day, read from the daily postings feed the site advertises in robots.txt (sitemap-postings-{date}-{area}-{section}.xml). Each item has the posting id, slug and URL, which craigslist_posting accepts. area, section and one day (date, or days_ago counted back from the current UTC day) are all required: one area, one section and one day per call, with no all-areas fan-out. The feed keeps today and the 29 days before it (UTC days); craigslist_new_postings_index returns that window and the area and section files that exist for a day. A file lists at most 25,000 postings (upstream_cap_reached marks a full one); page through it with limit and offset. An area without postings in that section that day, or a day just past either edge of the window, is a not-found error; a date further outside the window is rejected as an invalid parameter.
+
+### `craigslist_new_postings_index`
+
+List the files of one day of the Craigslist postings feed. Returns one daily index of the Craigslist postings feed: its date, the feed's current window (window_start to window_end, today and the 29 days before it in UTC days), the section codes, and every area and section file that exists for that day with the area slug, area abbreviation, section and file URL. days_ago picks the index (0 is today). Filter by area and section to check whether craigslist_new_postings has a file before calling it.
 
 ### `craigslist_posting`
 
@@ -4766,7 +4782,7 @@ Get multiple eBay Live streams. Returns summaries for several eBay Live streams 
 
 ### `ebay_search`
 
-Search eBay listings. Searches eBay listings by keyword from a JSON body, with page, page size (60, 120 or 240) and a listing-status filter ('active', 'sold', 'completed' or 'sold_completed'). Each result has the item id, title, link, image, price or price range, bid count, seller and rating, location, shipping information, and sold and watcher counts.
+Search eBay listings. Searches eBay listings by keyword from a JSON body, with page, page size (60, 120 or 240) and a listing-status filter ('active' only: 'sold', 'completed' and 'sold_completed' return a 400 because eBay now shows them only to signed-in accounts). Each result has the item id, title, link, image, price or price range, bid count, seller and rating, location, shipping information, and sold and watcher counts.
 
 ### `ebay_seller`
 
@@ -11736,6 +11752,10 @@ Autocomplete MTGGoldfish card names. Returns the printings matching a card-name 
 
 Get an MTGGoldfish card price page. Returns one printing's price page: paper and MTGO prices, retailer and buylist prices, oracle text, type line, rarity, artist, legality in every format and every other printing with its paper and MTGO price. Use card_id with /mtggoldfish/price-history.
 
+### `mtggoldfish_card_decks`
+
+Get MTGGoldfish archetypes that play a card. Returns the card page's "Decks Using" table: the up to 10 archetypes with the most recent decks that play a card, each with its deck count, format, colors, paper deck price and archetype slug for /mtggoldfish/archetype. Optionally limit to one or more formats. Every printing of a card returns the same table.
+
 ### `mtggoldfish_deck`
 
 Get an MTGGoldfish decklist. Returns one deck's full list by numeric deck id: every card with quantity, section (main, sideboard, commander, companion), card type group, per-copy price and printing link, the deck's total price in the selected tab and Arena wildcard needs.
@@ -11746,7 +11766,7 @@ Search MTGGoldfish decks. Searches MTGGoldfish's tournament and user-submitted d
 
 ### `mtggoldfish_filters`
 
-List MTGGoldfish filter values. Returns every accepted enum value of the MTGGoldfish routes: metagame, staples, tournament and deck-search formats, staple categories, deck-search sources and boards, price and deck types, movers scopes, directions and periods, price lists, price indexes and price-history kinds. Set slugs and codes come from /mtggoldfish/sets.
+List MTGGoldfish filter values. Returns every accepted enum value of the MTGGoldfish routes: metagame, staples, tournament, deck-search and card-deck formats, staple categories, deck-search sources and boards, price and deck types, movers scopes, directions and periods, price lists, price indexes and price-history kinds. Set slugs and codes come from /mtggoldfish/sets.
 
 ### `mtggoldfish_metagame`
 
@@ -16762,7 +16782,11 @@ List SNKRDUNK search categories. Returns SNKRDUNK's search category tree (109 id
 
 ### `snkrdunk_filters`
 
-List SNKRDUNK filter values. Returns every accepted SNKRDUNK enum value: item conditions and grades (with their Japanese sales-chart ids), search sorts and stock modes, trading-card list tabs and orders, used-listing sorts, listing types, related-product types, price-chart ranges and markets, the display currencies SNKRDUNK can return, and the page-size limits. Category ids come from /snkrdunk/categories and brand ids from /snkrdunk/brands.
+List SNKRDUNK filter values. Returns every accepted SNKRDUNK enum value: item conditions and grades (with their Japanese sales-chart ids), search sorts and stock modes, trading-card list tabs and orders, used-listing sorts, listing types, related-product types, price-chart ranges and markets, the display currencies SNKRDUNK can return, the market-feed departments with their feed types and accepted currencies, and the page-size limits. Category ids come from /snkrdunk/categories and brand ids from /snkrdunk/brands.
+
+### `snkrdunk_market`
+
+List a SNKRDUNK sneaker or streetwear market feed. Returns one page of 12 rows from a SNKRDUNK English-storefront market feed: trending (hottest), selling under retail (underRetail), new drops (newDrop), price drops (priceDown), the release calendar (releaseCalendar) or all products (all). Sneakers carry all six feeds; streetwear carries hottest, newDrop, releaseCalendar and all. Each row has the product code for /snkrdunk/product, name, lowest ask with its formatted price, listing and offer counts, thumbnail, release time and the new-release and below-retail flags. Department, feed and currency values come from /snkrdunk/filters (market_departments, market_currencies).
 
 ### `snkrdunk_price_chart`
 
