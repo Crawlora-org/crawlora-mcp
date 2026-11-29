@@ -7,7 +7,7 @@
 [![crawlora-mcp MCP server](https://glama.ai/mcp/servers/Crawlora-org/crawlora-mcp/badges/score.svg)](https://glama.ai/mcp/servers/Crawlora-org/crawlora-mcp)
 
 **Crawlora MCP** is a **hosted** Model Context Protocol server that gives AI clients and
-agents **5504 structured public‑web‑data tools** across 576 platform groups — search, maps,
+agents **5521 structured public‑web‑data tools** across 576 platform groups — search, maps,
 e‑commerce, recipes, social, finance, travel, games, events, app stores, media, and reviews — each returning clean,
 normalized **JSON** instead of HTML to parse.
 
@@ -155,7 +155,7 @@ Any client that speaks **Streamable HTTP** can use the generic config in
 
 ## Run it locally (open‑source server)
 
-This repo also ships a small **stdio** MCP server (`index.mjs`) that exposes the same **5504
+This repo also ships a small **stdio** MCP server (`index.mjs`) that exposes the same **5521
 tools**, each wrapping the Crawlora REST API (`https://api.crawlora.net/api/v1`) with your
 `CRAWLORA_API_KEY`. Useful if you'd rather run the server yourself than use the hosted endpoint.
 
@@ -208,7 +208,7 @@ Every account includes **2,000 free credits / month** with no credit card requir
 
 ---
 
-## What you can call (5504 tools / 576 platform groups)
+## What you can call (5521 tools / 576 platform groups)
 
 See [`tools.json`](./tools.json) or your MCP client UI for exact schemas, the [index of every tool by platform](#tools) at the end of this README, and [`TOOLS.md`](./TOOLS.md) for each tool's description. Below is an overview by category:
 
@@ -232,7 +232,7 @@ See [`tools.json`](./tools.json) or your MCP client UI for exact schemas, the [i
 
 ## Why Crawlora MCP?
 
-- **One key, 5504 tools** — search, commerce, social, gaming, finance, and more behind a single MCP endpoint.
+- **One key, 5521 tools** — search, commerce, social, gaming, finance, and more behind a single MCP endpoint.
 - **Structured JSON, not HTML** — every tool returns normalized fields, so an agent can use the result without writing a parser.
 - **Hosted or local** — connect to the hosted Streamable HTTP endpoint with no install, or run the open-source stdio server from this repo with `npx` or Docker.
 - **Free to start** — 2,000 credits per month with no credit card.
@@ -254,7 +254,7 @@ See [`LICENSE`](LICENSE). The Crawlora MCP service itself is a hosted SaaS gover
 
 ## Tools
 
-All 5504 tools by platform, generated from [`tools.json`](./tools.json). [`TOOLS.md`](./TOOLS.md) has the description of every tool.
+All 5521 tools by platform, generated from [`tools.json`](./tools.json). [`TOOLS.md`](./TOOLS.md) has the description of every tool.
 
 <!-- BEGIN MCP.SO TOOLS: generated from tools.json; do not edit manually -->
 - **1stdibs** (4): `firstdibs_categories`, `firstdibs_designers`, `firstdibs_product`, `firstdibs_search`
@@ -308,7 +308,7 @@ All 5504 tools by platform, generated from [`tools.json`](./tools.json). [`TOOLS
 - **bloomberg** (6): `bloomberg_article`, `bloomberg_author`, `bloomberg_categories`, `bloomberg_headlines`, `bloomberg_news`, `bloomberg_news_sitemaps`
 - **bluesky** (11): `bluesky_author_feed`, `bluesky_followers`, `bluesky_follows`, `bluesky_post_likes`, `bluesky_post_quotes`, `bluesky_post_reposted_by`, `bluesky_post_thread`, `bluesky_posts`, `bluesky_profile`, `bluesky_search_actors`, `bluesky_trending_topics`
 - **bo3** (28): `bo3_economy_baseline`, `bo3_forum`, `bo3_forum_categories`, `bo3_match`, `bo3_match_games`, `bo3_match_history`, `bo3_match_players`, `bo3_news_categories`, `bo3_news_feed`, `bo3_player`, `bo3_player_leaderboard`, `bo3_player_recent_matches`, `bo3_player_stats`, `bo3_records`, `bo3_team`, `bo3_team_prize_money`, `bo3_team_ranking_dates`, `bo3_team_rankings`, `bo3_team_recent_matches`, `bo3_team_stats`, `bo3_tournament`, `bo3_tournament_map_pool`, `bo3_tournament_mvps`, `bo3_tournament_squads`, `bo3_tournament_stages`, `bo3_tournaments`, `bo3_transfers`, `bo3_valorant_leaderboard`
-- **boardgamegeek** (14): `boardgamegeek_cardsets`, `boardgamegeek_entity`, `boardgamegeek_game`, `boardgamegeek_geeklist`, `boardgamegeek_geeklist_items`, `boardgamegeek_geeklists`, `boardgamegeek_hotness`, `boardgamegeek_links`, `boardgamegeek_media`, `boardgamegeek_recommendations`, `boardgamegeek_reviews`, `boardgamegeek_taxonomy`, `boardgamegeek_thread`, `boardgamegeek_threads`
+- **boardgamegeek** (18): `boardgamegeek_blog`, `boardgamegeek_blogpost`, `boardgamegeek_blogposts`, `boardgamegeek_blogs`, `boardgamegeek_cardsets`, `boardgamegeek_entity`, `boardgamegeek_game`, `boardgamegeek_geeklist`, `boardgamegeek_geeklist_items`, `boardgamegeek_geeklists`, `boardgamegeek_hotness`, `boardgamegeek_links`, `boardgamegeek_media`, `boardgamegeek_recommendations`, `boardgamegeek_reviews`, `boardgamegeek_taxonomy`, `boardgamegeek_thread`, `boardgamegeek_threads`
 - **bonhams** (5): `bonhams_auction_detail`, `bonhams_auction_lots`, `bonhams_auction_search`, `bonhams_lot_detail`, `bonhams_lot_search`
 - **booking** (3): `booking_hotel_detail`, `booking_reviews`, `booking_search`
 - **booking-attractions** (3): `booking_attractions_detail`, `booking_attractions_reviews`, `booking_attractions_search`
@@ -434,7 +434,7 @@ All 5504 tools by platform, generated from [`tools.json`](./tools.json). [`TOOLS
 - **fresha** (7): `fresha_landing_pages`, `fresha_landing_venues`, `fresha_search_count`, `fresha_search_venues`, `fresha_taxonomy`, `fresha_venue`, `fresha_venue_reviews`
 - **ft** (6): `ft_article`, `ft_author`, `ft_categories`, `ft_headlines`, `ft_news`, `ft_search`
 - **fussballde** (27): `fussballde_amateur_stats`, `fussballde_club`, `fussballde_club_matches`, `fussballde_club_search`, `fussballde_competition_options`, `fussballde_competitions`, `fussballde_federation`, `fussballde_filters`, `fussballde_match`, `fussballde_match_calendar`, `fussballde_match_comparison`, `fussballde_match_plan`, `fussballde_matchday`, `fussballde_national_top_scorers`, `fussballde_news`, `fussballde_news_article`, `fussballde_news_search`, `fussballde_player`, `fussballde_player_matches`, `fussballde_player_search`, `fussballde_position_history`, `fussballde_postal_codes`, `fussballde_table`, `fussballde_team`, `fussballde_team_matches`, `fussballde_team_squad`, `fussballde_top_scorers`
-- **futgg** (29): `futgg_fc27_campaign_squads`, `futgg_fc27_catalog`, `futgg_fc27_chemistry_style_roles`, `futgg_fc27_definitions`, `futgg_fc27_evolution`, `futgg_fc27_evolutions`, `futgg_fc27_gg_rating_ranks`, `futgg_fc27_gg_ratings`, `futgg_fc27_manager`, `futgg_fc27_manager_facets`, `futgg_fc27_manager_leagues`, `futgg_fc27_managers`, `futgg_fc27_misc_prices`, `futgg_fc27_objective_categories`, `futgg_fc27_objective_group`, `futgg_fc27_objective_group_by_ea`, `futgg_fc27_objective_group_by_objective`, `futgg_fc27_objectives`, `futgg_fc27_player_sorts`, `futgg_fc27_players`, `futgg_fc27_price_index`, `futgg_fc27_price_range_changes`, `futgg_fc27_prices`, `futgg_fc27_sbc_categories`, `futgg_fc27_sbc_set`, `futgg_fc27_sbc_set_by_challenge`, `futgg_fc27_sbc_set_by_ea`, `futgg_fc27_sbc_sets`, `futgg_fc27_season_pass`
+- **futgg** (33): `futgg_fc27_campaign_squads`, `futgg_fc27_catalog`, `futgg_fc27_cheapest_by_rating`, `futgg_fc27_cheapest_price_per_rating`, `futgg_fc27_chemistry_style_roles`, `futgg_fc27_definitions`, `futgg_fc27_evolution`, `futgg_fc27_evolutions`, `futgg_fc27_gg_rating_ranks`, `futgg_fc27_gg_ratings`, `futgg_fc27_manager`, `futgg_fc27_manager_facets`, `futgg_fc27_manager_leagues`, `futgg_fc27_managers`, `futgg_fc27_misc_prices`, `futgg_fc27_objective_categories`, `futgg_fc27_objective_group`, `futgg_fc27_objective_group_by_ea`, `futgg_fc27_objective_group_by_objective`, `futgg_fc27_objectives`, `futgg_fc27_player_sorts`, `futgg_fc27_players`, `futgg_fc27_price_index`, `futgg_fc27_price_range_changes`, `futgg_fc27_prices`, `futgg_fc27_recent_changes`, `futgg_fc27_rush`, `futgg_fc27_sbc_categories`, `futgg_fc27_sbc_set`, `futgg_fc27_sbc_set_by_challenge`, `futgg_fc27_sbc_set_by_ea`, `futgg_fc27_sbc_sets`, `futgg_fc27_season_pass`
 - **gamerant** (5): `gamerant_article`, `gamerant_author`, `gamerant_headlines`, `gamerant_news`, `gamerant_sections`
 - **gamesradar** (5): `gamesradar_article`, `gamesradar_author`, `gamesradar_headlines`, `gamesradar_news`, `gamesradar_sections`
 - **gbnews** (5): `gbnews_article`, `gbnews_author`, `gbnews_headlines`, `gbnews_news`, `gbnews_sections`
@@ -515,7 +515,7 @@ All 5504 tools by platform, generated from [`tools.json`](./tools.json). [`TOOLS
 - **khaleejtimes** (5): `khaleejtimes_article`, `khaleejtimes_author`, `khaleejtimes_headlines`, `khaleejtimes_news`, `khaleejtimes_sections`
 - **kick** (21): `kick_categories`, `kick_category_clips`, `kick_channel`, `kick_channel_chatroom`, `kick_channel_clips`, `kick_channel_emotes`, `kick_channel_links`, `kick_channel_streams`, `kick_channel_videos`, `kick_clip`, `kick_clips`, `kick_drops`, `kick_gifts`, `kick_languages`, `kick_livestreams`, `kick_search_categories`, `kick_search_channels`, `kick_subcategories`, `kick_subcategory`, `kick_top_channels`, `kick_video`
 - **kickstarter** (4): `kickstarter_comments`, `kickstarter_discover`, `kickstarter_project`, `kickstarter_updates`
-- **klook** (18): `klook_activity`, `klook_attractions_categories`, `klook_attractions_destinations`, `klook_attractions_highlights`, `klook_attractions_search`, `klook_attractions_suggest`, `klook_categories`, `klook_destinations`, `klook_hot`, `klook_interests`, `klook_recommendations`, `klook_reviews`, `klook_search`, `klook_search_filters`, `klook_search_hot_keywords`, `klook_search_unified`, `klook_suggest`, `klook_verticals`
+- **klook** (19): `klook_activity`, `klook_attractions_categories`, `klook_attractions_destinations`, `klook_attractions_highlights`, `klook_attractions_search`, `klook_attractions_suggest`, `klook_categories`, `klook_cities`, `klook_destinations`, `klook_hot`, `klook_interests`, `klook_recommendations`, `klook_reviews`, `klook_search`, `klook_search_filters`, `klook_search_hot_keywords`, `klook_search_unified`, `klook_suggest`, `klook_verticals`
 - **kohls** (4): `kohls_category`, `kohls_product_reviews`, `kohls_stores`, `kohls_suggest`
 - **kotaku** (5): `kotaku_article`, `kotaku_author`, `kotaku_headlines`, `kotaku_news`, `kotaku_sections`
 - **kroger** (10): `kroger_categories`, `kroger_category`, `kroger_coupons`, `kroger_product`, `kroger_product_reviews`, `kroger_products`, `kroger_related_tags`, `kroger_search`, `kroger_store`, `kroger_suggest`
@@ -558,7 +558,7 @@ All 5504 tools by platform, generated from [`tools.json`](./tools.json). [`TOOLS
 - **mlb** (66): `mlb_discovery`, `mlb_editorial_feed`, `mlb_game`, `mlb_game_boxscore`, `mlb_game_play_by_play`, `mlb_league_leaders`, `mlb_league_stats`, `mlb_player`, `mlb_player_stats`, `mlb_prospect_rankings`, `mlb_prospect_stats`, `mlb_schedule`, `mlb_search`, `mlb_standings`, `mlb_statcast`, `mlb_statcast_abs_challenges`, `mlb_statcast_active_spin`, `mlb_statcast_arm_angle`, `mlb_statcast_arm_strength`, `mlb_statcast_arm_strength_player`, `mlb_statcast_arm_value`, `mlb_statcast_arm_value_details`, `mlb_statcast_baserunning`, `mlb_statcast_bat_tracking`, `mlb_statcast_batted_ball`, `mlb_statcast_birthday_index`, `mlb_statcast_catcher_blocking`, `mlb_statcast_catcher_blocking_details`, `mlb_statcast_catcher_framing`, `mlb_statcast_catcher_framing_details`, `mlb_statcast_catcher_pop_time`, `mlb_statcast_catcher_stance`, `mlb_statcast_catcher_throwing`, `mlb_statcast_catcher_throwing_details`, `mlb_statcast_expected`, `mlb_statcast_fielding_run_value`, `mlb_statcast_first_base_receiving`, `mlb_statcast_first_base_receiving_details`, `mlb_statcast_home_runs`, `mlb_statcast_home_runs_details`, `mlb_statcast_oaa`, `mlb_statcast_park_factors`, `mlb_statcast_percentile`, `mlb_statcast_pitch_arsenal`, `mlb_statcast_pitch_arsenal_details`, `mlb_statcast_pitch_arsenals`, `mlb_statcast_pitch_movement`, `mlb_statcast_pitch_tempo`, `mlb_statcast_pitch_tempo_player`, `mlb_statcast_pitch_timer`, `mlb_statcast_player_details`, `mlb_statcast_rolling`, `mlb_statcast_run_value`, `mlb_statcast_running_game`, `mlb_statcast_running_game_details`, `mlb_statcast_sprint_speed`, `mlb_statcast_sprint_speed_teams`, `mlb_statcast_swing_path`, `mlb_statcast_swing_timing`, `mlb_statcast_swing_timing_details`, `mlb_statcast_top_performers`, `mlb_statcast_year_to_year`, `mlb_team_roster`, `mlb_team_stats`, `mlb_teams`, `mlb_transactions`
 - **mlive** (1): `mlive_news`
 - **modaoperandi** (4): `modaoperandi_categories`, `modaoperandi_designers`, `modaoperandi_product`, `modaoperandi_search`
-- **modrinth** (34): `modrinth_check_project`, `modrinth_collection`, `modrinth_collections`, `modrinth_dependencies`, `modrinth_file_projects`, `modrinth_file_update`, `modrinth_file_version`, `modrinth_file_versions`, `modrinth_files_update`, `modrinth_files_update_individual`, `modrinth_files_update_many`, `modrinth_forge_updates`, `modrinth_license`, `modrinth_metadata_link_platforms`, `modrinth_metadata_loader_field_values`, `modrinth_metadata_loader_fields`, `modrinth_metadata_loaders`, `modrinth_organization`, `modrinth_organization_projects`, `modrinth_organizations`, `modrinth_project`, `modrinth_project_disclosures`, `modrinth_project_version`, `modrinth_project_versions`, `modrinth_projects`, `modrinth_random_projects`, `modrinth_search`, `modrinth_search_v3`, `modrinth_search_v3_body`, `modrinth_search_v3_options`, `modrinth_statistics`, `modrinth_tags`, `modrinth_version`, `modrinth_versions`
+- **modrinth** (42): `modrinth_check_project`, `modrinth_collection`, `modrinth_collections`, `modrinth_dependencies`, `modrinth_file_projects`, `modrinth_file_update`, `modrinth_file_version`, `modrinth_file_versions`, `modrinth_files_update`, `modrinth_files_update_individual`, `modrinth_files_update_many`, `modrinth_forge_updates`, `modrinth_license`, `modrinth_metadata_link_platforms`, `modrinth_metadata_loader_field_values`, `modrinth_metadata_loader_fields`, `modrinth_metadata_loaders`, `modrinth_organization`, `modrinth_organization_projects`, `modrinth_organizations`, `modrinth_project`, `modrinth_project_disclosures`, `modrinth_project_members`, `modrinth_project_organization`, `modrinth_project_version`, `modrinth_project_versions`, `modrinth_projects`, `modrinth_random_projects`, `modrinth_search`, `modrinth_search_v3`, `modrinth_search_v3_body`, `modrinth_search_v3_options`, `modrinth_statistics`, `modrinth_tags`, `modrinth_team_members`, `modrinth_teams`, `modrinth_user`, `modrinth_user_collections`, `modrinth_user_projects`, `modrinth_users`, `modrinth_version`, `modrinth_versions`
 - **moncler** (6): `moncler_categories`, `moncler_category`, `moncler_product`, `moncler_search`, `moncler_stores`, `moncler_suggest`
 - **moneycontrol** (5): `moneycontrol_article`, `moneycontrol_author`, `moneycontrol_headlines`, `moneycontrol_news`, `moneycontrol_sections`
 - **monitors** (6): `monitors_checks`, `monitors_create`, `monitors_delete`, `monitors_get`, `monitors_list`, `monitors_update`

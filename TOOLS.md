@@ -1,6 +1,6 @@
 # Crawlora MCP tool catalog
 
-Every tool the Crawlora MCP server exposes (5504), generated from [`tools.json`](./tools.json); do not edit manually. See the [README](./README.md) for setup and an index by platform.
+Every tool the Crawlora MCP server exposes (5521), generated from [`tools.json`](./tools.json); do not edit manually. See the [README](./README.md) for setup and an index by platform.
 
 ## Tools
 
@@ -1443,6 +1443,22 @@ BO3.gg esports transfer feed. Returns BO3.gg's esports player and coach transfer
 ### `bo3_valorant_leaderboard`
 
 BO3.gg Valorant player leaderboard. Returns BO3.gg's Valorant player leaderboard over a day range (default: the last six months): players ranked by 'sort' ('acs', 'kills', 'deaths', 'damage', 'assists', 'first_kills', 'clutches', 'first_duels', 'games', 'rounds') in 'order' ('desc', 'asc') with paging. Each player has nickname, slug, games, rounds and every per-round average as a 'stats' map; players below the API's minimum-games threshold for the window are excluded ('min_games_count').
+
+### `boardgamegeek_blog`
+
+Get a BoardGameGeek blog's detail. Returns one BoardGameGeek blog: name, description, href and canonical link, post and subscription counts, logo and banner images with their image ids. Use boardgamegeek_blogs to discover blog ids.
+
+### `boardgamegeek_blogpost`
+
+Get a BoardGameGeek blog post. Returns one blog post: title, author id, creator (blogger) and parent blog, post and edit dates, plain-text body, rendered bodyXml, status, comments flag, domains, categories, linked items (the games the post mentions) and the source's discoverability links.
+
+### `boardgamegeek_blogposts`
+
+List recent BoardGameGeek blog posts. Returns the five most recent blog posts site-wide (the source serves exactly five rows and has no paging), or the five most recent posts of one blogger when bloggerid is given. Each row carries the post id, title, href, creator (blogger) and parent blog, thumb and reply counts and the preview image set. Sorted by recency (default) or hot. Use boardgamegeek_blogpost to read a post body.
+
+### `boardgamegeek_blogs`
+
+List BoardGameGeek blogs. Returns one page of the BoardGameGeek blog directory (25 blogs per page, about 248 pages): each blog's id, name, href, canonical link, description, post and subscription counts, logo/banner images and image ids, plus the source's own sort options. Sorted by recent activity (active, the default) or by creation (recent). Includes BoardGameGeek News and the industry and designer blogs. A page past the end is a valid empty page.
 
 ### `boardgamegeek_cardsets`
 
@@ -5222,7 +5238,7 @@ FACEIT organizer profile by id. Returns one organizer's public profile: name and
 
 ### `faceit_player`
 
-FACEIT player profile by nickname or user id. Returns one FACEIT profile: nickname, avatar and cover image, country, verified/registration status, memberships and per-game competitive state (Elo, region, skill level and level label). Exactly one of nickname and user_id is required. The ranking routes accept the user id returned here. A nickname that does not exist is an unknown entity and answers 404; profile friends, streaming ids and linked platform accounts are deliberately not mirrored.
+FACEIT player profile by nickname or user id. Returns one FACEIT profile: nickname, avatar and cover image, country, verified/registration status, memberships and per-game competitive state (Elo, region, skill level and level label). Exactly one of nickname and user_id is required. The ranking routes accept the user id returned here. A nickname that does not exist is an unknown entity and answers 404; the profile is passed through in full, including the friends list, the streaming id and the linked platform accounts.
 
 ### `faceit_player_rank`
 
@@ -6856,6 +6872,14 @@ Discover published FC27 campaign squads. Returns the complete published campaign
 
 Discover FC27 native card catalogs. Returns native catalog IDs, EA IDs and labels. Nation, league, grouped-club and rarity filters use eaId. Campaign-squad filters use the distinct id values from campaign-squads discovery.
 
+### `futgg_fc27_cheapest_by_rating`
+
+Get the cheapest FC27 card at each rating. Returns fut.gg's Cheapest by Rating overview: for each overall rating from 81 to 93 the cheapest listed cards (up to eleven per rating, cheapest first) with price, EA id, name, position code, provider-relative URL and image paths. platform selects the Console (ps5, default) or PC market. Every player filter the source honours is accepted with the same value space as the players route (catalog eaId selectors, campaign-squad ids, positions, foot, gender, body types, acceleration types, name, stars, holographic controls and the numeric bounds); a rating with no matching card is simply absent. sorts, page and count are not accepted because the source ignores them. Prices are source-published listings, not a computed index.
+
+### `futgg_fc27_cheapest_price_per_rating`
+
+Get the cheapest FC27 price at each rating. Returns fut.gg's cheapest listed price for every overall rating the source publishes (76 to 97 at capture, 0 meaning nothing listed) as a rating-to-price map. The source takes no platform or edition selector on this resource and publishes the current edition; it is not a price history.
+
 ### `futgg_fc27_chemistry_style_roles`
 
 Read the published FC27 chemistry-style role dataset. Returns the publisher's complete style, position and role gain/rank dataset with its cohort metadata and native values. It does not calculate boosts, new rankings, recommendations or player eligibility. Publication references refresh automatically.
@@ -6939,6 +6963,14 @@ Read FC27 transfer-market price-range changes. Returns the native update feed wi
 ### `futgg_fc27_prices`
 
 Get FC27 published card prices. Supports all four native Console/PC standard/dynamic publications. Dynamic columns are combined with the same publication's shared index exactly as the website does; every price/status column is checked against its item index. Returns native compact fields, not computed price estimates or history.
+
+### `futgg_fc27_recent_changes`
+
+List recent FC27 player changes. Returns one page of fut.gg's Recent Changes feed (club transfers and rating changes) newest first, 24 rows per page, with the source's own total, page and pageSize. Each row carries the EA id, name, change type, previous and current club EA ids, previous and current overall and the update time. A page beyond the end is an empty page with the same total. The source ignores every other selector, so only page is accepted.
+
+### `futgg_fc27_rush`
+
+List FC27 Rush modes. Returns fut.gg's current FC Rush list: each mode's id, EA id, name, description, end time, native player requirements (including the readable requirement schema) and the filterParameters string that reproduces its player pool on the players route. The source takes no selector on this resource.
 
 ### `futgg_fc27_sbc_categories`
 
@@ -8414,7 +8446,7 @@ List HowLongToBeat's pinned search and statistics filter values. Returns the com
 
 ### `hltb_game`
 
-Get one HowLongToBeat game's public catalog record and community time estimates. Returns one public HowLongToBeat game record: id, name, aliases, type, the base-game id when the record is DLC, the platform, developer, publisher and genre lists, the four regional release dates, age-rating values, public aggregate counters, and the four play-style completion-time aggregates (main, main_plus_extras, completionist, all_styles) with each style's sample count and upstream average/median/low/high where served. Mirrors HowLongToBeat's public GET /game/{id} page and the game object in its server-rendered __NEXT_DATA__ payload, read through the qualified browser_chrome_154_windows@fresh transport profile. Every time value is a community-submitted estimate in seconds, not a guarantee, and a play style with no submissions reports a zero sample count. An unknown id returns 404. No images, review text, reviewer identity, lists, accounts or other user data are returned.
+Get one HowLongToBeat game's public catalog record and community time estimates. Returns one public HowLongToBeat game record: id, name, aliases, type, the base-game id when the record is DLC, the platform, developer, publisher and genre lists, the four regional release dates, age-rating values, public aggregate counters, and the four play-style completion-time aggregates (main, main_plus_extras, completionist, all_styles) with each style's sample count and upstream average/median/low/high where served. Mirrors HowLongToBeat's public GET /game/{id} page and the game object in its server-rendered __NEXT_DATA__ payload, read through the qualified browser_chrome_154_windows@fresh transport profile. Every time value is a community-submitted estimate in seconds, not a guarantee, and a play style with no submissions reports a zero sample count. An unknown id returns 404. Also returns the editorial summary, cover image name, external ids, speedrun and co-op/multiplayer estimates, per-platform estimates and the DLC/related-game graph. No review text, review histogram, reviewer identity, lists, accounts or other user data are returned.
 
 ### `hltb_popular`
 
@@ -9788,9 +9820,13 @@ Autocomplete Klook attractions, cities and countries. Returns Klook attractions-
 
 List Klook activity categories. Returns Klook's complete filterable activity category tree with ids, names and listing URLs. Use a category_id with /klook/search to narrow results; the tree is the authoritative value space for that parameter.
 
+### `klook_cities`
+
+List every Klook city or country destination. Returns Klook's complete destination inventory from its own en-US city or country sitemap: 1,400+ cities with the city id /klook/search accepts as city_id, or the 77 countries that have a landing page, with the country-directory id used by /klook/destinations. Each entry carries the id, the landing-page slug, the absolute destination URL and the sitemap lastmod date. scope selects city (default) or country, query filters by a case-insensitive slug substring or an exact id, and page and per_page page the filtered list (up to 500 per page). Use this when the curated /klook/destinations guide does not list a city; a page past the end returns an empty entries list.
+
 ### `klook_destinations`
 
-List Klook countries and destination areas. Returns Klook's bookable country list and its destination-guide area tree with city ids and listing URLs. Use a city_id with /klook/search to browse that destination.
+List Klook countries and destination areas. Returns Klook's bookable country list and its destination-guide tree: the popular areas and the full country groups with their leaf cities, with city ids and listing URLs. Use a city_id with /klook/search to browse that destination.
 
 ### `klook_hot`
 
@@ -9806,7 +9842,7 @@ Get Klook curated category recommendations. Returns Klook's curated "unmissable 
 
 ### `klook_reviews`
 
-List recent Klook reviews for a city. Returns recent review cards from Klook's city-level review feed for one product vertical: the reviewed activity title and URL, the review score, the review text and its timestamp. Reviewer display names are deliberately not returned because they are personal data, even when Klook masks them. Vertical experiences (the default) reads Klook's experiences review feed and attractions reads its attractions review feed; the two feeds are separate inventories. Use a city_id from /klook/destinations.
+List recent Klook reviews for a city. Returns recent review cards from Klook's city-level review feed for one product vertical: the reviewer display name as Klook serves it (usually masked), the reviewed activity title and URL, the review score, the review text and its timestamp. Vertical experiences (the default) reads Klook's experiences review feed and attractions reads its attractions review feed; the two feeds are separate inventories. Use a city_id from /klook/destinations.
 
 ### `klook_search`
 
@@ -10986,11 +11022,11 @@ MaxPreps team-season record. Returns one team-season record by teamId and sportS
 
 ### `maxpreps_team_context`
 
-MaxPreps team page context. Returns the focused team page context for one team season: the team identity (same shape as maxpreps-team), every school sport-season, the sport's own vocabulary (contest/athlete aliases, period alias, overtime alias), the state record, the team's ranking summaries for the current and last season, its overall and league standings, its designated market areas, its association affiliations and its content-availability flags. Site chrome, partner/commerce blocks, team photo and internal settings are excluded.
+MaxPreps team page context. Returns the focused team page context for one team season: the team identity (same shape as maxpreps-team), every school sport-season, the sport's own vocabulary (contest/athlete aliases, period alias, overtime alias), the state record, the team's ranking summaries for the current and last season, its overall and league standings, its designated market areas, its association affiliations and its content-availability flags. Site chrome, partner/commerce blocks, team photo and internal settings are returned in the response extras object.
 
 ### `maxpreps_team_next_contest`
 
-MaxPreps team next contest. Returns one team season's next-contest box: the contest (date, site, teams, scores, home/away type, contest state) with the same contest shape as maxpreps-team-schedule, the derived fields the site renders (title, contest alias, canonical URL, TBA flags) and the Hudl linkage block. Videos and the gofan/NFHS stream URLs are media/commerce fields and are excluded.
+MaxPreps team next contest. Returns one team season's next-contest box: the contest (date, site, teams, scores, home/away type, contest state) with the same contest shape as maxpreps-team-schedule, the derived fields the site renders (title, contest alias, canonical URL, TBA flags) and the Hudl linkage block. Videos and the gofan/NFHS stream URLs are returned in the response extras object.
 
 ### `maxpreps_team_rankings`
 
@@ -10998,7 +11034,7 @@ MaxPreps team rankings (national, state, section). Returns a ranked team list fo
 
 ### `maxpreps_team_roster_summary`
 
-MaxPreps team roster counts. Returns one team season's roster counts only: whether the team has a team photo, the athlete count, how many athletes have a photo or jersey number, and the Hudl athlete count. Coach names and staff records are personal data and are excluded; use this route for roster size, not for player records.
+MaxPreps team roster counts. Returns one team season's roster counts only: whether the team has a team photo, the athlete count, how many athletes have a photo or jersey number, and the Hudl athlete count. Coach names and staff records are returned in extras.staff alongside the roster counts.
 
 ### `maxpreps_team_schedule`
 
@@ -11006,7 +11042,7 @@ MaxPreps team schedule and results. Returns one team season's full schedule with
 
 ### `maxpreps_team_stat_leaders`
 
-MaxPreps team stat leaders. Returns one team season's stat-leader rows: the stat name and header, the stat value, the leader's rank within that stat and the leaderboard context, plus the minimum-games cutoffs the leaderboard applied. Athlete identity (name, photo, positions, class year, ids) is deliberately excluded; this route reports the statistics, not player records.
+MaxPreps team stat leaders. Returns one team season's stat-leader rows: the stat name and header, the stat value, the leader's rank within that stat and the leaderboard context, plus the minimum-games cutoffs the leaderboard applied. Athlete identity (name, photo, positions, class year, ids) is returned in the response extras object, aligned with the leader rows.
 
 ### `maxpreps_tournament_sports`
 
@@ -11598,11 +11634,11 @@ Resolve a project ID or slug. Returns the native public Modrinth metadata for th
 
 ### `modrinth_collection`
 
-Read a public Modrinth collection. Reads public collection metadata and its complete native project-ID list. Retains native list order, visibility, timestamps and nullable fields while excluding the owner's account identifier. Does not fetch project details or private collections.
+Read a public Modrinth collection. Reads public collection metadata and its complete native project-ID list. Retains native list order, visibility, timestamps, nullable fields and the owner user id. Does not fetch project details or private collections.
 
 ### `modrinth_collections`
 
-Resolve public Modrinth collections. Uses the native bulk read for a JSON array of collection IDs. Preserves the returned order, omissions and complete per-collection project-ID lists. Excludes owner account identifiers and private data. An empty array returns an empty array.
+Resolve public Modrinth collections. Uses the native bulk read for a JSON array of collection IDs. Preserves the returned order, omissions and complete per-collection project-ID lists. Includes the owner user id; private collections are not served by the source. An empty array returns an empty array.
 
 ### `modrinth_dependencies`
 
@@ -11662,15 +11698,15 @@ Get Modrinth loader capabilities. Returns native v3 loader names, supported game
 
 ### `modrinth_organization`
 
-Read a public Modrinth organization. Reads an organization by its native ID or slug and returns its public name, description and icon metadata. Account, team-member and moderation data are excluded.
+Read a public Modrinth organization. Reads an organization by its native ID or slug and returns its public name, description, icon metadata, team id and member list. Every field the source sends is passed through; the reviewed ones are type-checked.
 
 ### `modrinth_organization_projects`
 
-Read a public organization's Modrinth projects. Returns every anonymously visible project published by the organization in native order, including reviewed game, compatibility and public server metadata. Validates organization identity before accepting the list. Does not add project-type filters, sorting or pagination.
+Read a public organization's Modrinth projects. Returns every anonymously visible project published by the organization in native order, including reviewed game, compatibility and public server metadata. Validates organization identity before accepting the list. Every field the source sends (team id, review and monetization status, thread id and so on) is passed through. Does not add project-type filters, sorting or pagination.
 
 ### `modrinth_organizations`
 
-Resolve public Modrinth organizations. Uses the native bulk read for a JSON array of organization IDs or slugs. Preserves native response order and omissions instead of creating entries for unknown IDs. Returns public organization metadata without members or account data. An empty array returns an empty array.
+Resolve public Modrinth organizations. Uses the native bulk read for a JSON array of organization IDs or slugs. Preserves native response order and omissions instead of creating entries for unknown IDs. Returns the public organization records including team id and members. An empty array returns an empty array.
 
 ### `modrinth_project`
 
@@ -11679,6 +11715,14 @@ Get a Modrinth project. Returns the native public Modrinth metadata for this res
 ### `modrinth_project_disclosures`
 
 Get Modrinth public project disclosures. Returns all current public declarations, their type-specific fields and timestamps. Empty declarations are valid. Public AI/system/telemetry/derivative/paid-feature/archive metadata is preserved; moderation, authorship, lock and deletion controls are omitted. No credentials, private/member view or write operation is used.
+
+### `modrinth_project_members`
+
+List a Modrinth project's team members. Returns the project's accepted team members in native order: team id, role, ordering, payout split and permissions as the source exposes them anonymously (null when private), plus the member's public user profile.
+
+### `modrinth_project_organization`
+
+Read the organization that owns a Modrinth project. Returns the native v3 organization record for a project owned by an organization (id, slug, name, team id, description, icon, color and its member list). A project without an organization answers 404.
 
 ### `modrinth_project_version`
 
@@ -11719,6 +11763,30 @@ Get Modrinth instance statistics. Returns the native public Modrinth metadata fo
 ### `modrinth_tags`
 
 Discover Modrinth catalog values. Returns the native public Modrinth metadata for this resource. See the endpoint reference for exact request and response behavior.
+
+### `modrinth_team_members`
+
+List a Modrinth team's members. Returns one team's accepted members in native order. Team ids come from the team_id of a project, organization or member row.
+
+### `modrinth_teams`
+
+Resolve several Modrinth teams. Uses the native bulk read for a JSON array of team IDs (up to 100) and returns one member array per team in native order. Unknown teams are omitted. An empty array returns an empty array.
+
+### `modrinth_user`
+
+Read a public Modrinth user. Reads a creator profile by native user ID or username and returns the native public record: id, username, display name, avatar, bio, created time, role, badges and campaign flags. Private fields (e-mail, payout and sign-in data) are returned by the source as null and stay null.
+
+### `modrinth_user_collections`
+
+List a Modrinth user's public collections. Returns the user's anonymously visible collections in the native v3 collection shape (id, owner user id, name, description, status, timestamps and the ordered project-ID list). A user without public collections returns an empty array.
+
+### `modrinth_user_projects`
+
+List a Modrinth user's public projects. Returns every project the user owns or maintains that is anonymously visible, in the native v2 project shape (the same fields as the project route), in native order. Does not add filtering, sorting or pagination.
+
+### `modrinth_users`
+
+Resolve public Modrinth users. Uses the native bulk read for a JSON array of user IDs or usernames (up to 100). Preserves the native order and omissions instead of creating entries for unknown users. An empty array returns an empty array.
 
 ### `modrinth_version`
 
@@ -17522,7 +17590,7 @@ SofaScore matches at a venue. Returns one page (up to 30) of the matches played 
 
 ### `songkick_artist`
 
-Get a Songkick artist profile. Get the artist profile and its event records, published biography, live reviews, related artists and events, and photo or video previews. Use the canonical artist slug from search, rankings, or a published artist file.
+Get a Songkick artist profile. Get the artist profile and its event records, tour status, verified flag, fan and event counts, the Stats panel (touring history, most-played cities, popularity ranking, frequent co-billed artists), published biography, live reviews, related artists and events, and photo or video previews. Use the canonical artist slug from search, rankings, or a published artist file.
 
 ### `songkick_artist_calendar`
 
@@ -17538,7 +17606,7 @@ List photos or videos for a Songkick artist. List the photo or video gallery ass
 
 ### `songkick_event`
 
-Get a Songkick event. Get the native event record for a concert, festival occurrence or livestream. Provide the event slug and kind. Festival occurrences also require the parent series slug.
+Get a Songkick event. Get the native event record for a concert, festival occurrence or livestream, plus a page object with the event page's timeline, line-up, venue block, additional details, related events, live reviews and media previews when the page shows them. Provide the event slug and kind. Festival occurrences also require the parent series slug.
 
 ### `songkick_festival`
 
@@ -17598,7 +17666,7 @@ Get Songkick search suggestions. Return the native suggestions for a search term
 
 ### `songkick_venue`
 
-Get a Songkick venue and calendar. Get a venue record and the concerts listed on its profile. Use the canonical venue slug from venue search or from a published venue URL.
+Get a Songkick venue and calendar. Get a venue record and the concerts listed on its profile, plus the header location and upcoming and past concert counts, the venue facts (website, capacity), the venue description and the photo preview. Use the canonical venue slug from venue search or from a published venue URL.
 
 ### `songkick_venue_calendar`
 
