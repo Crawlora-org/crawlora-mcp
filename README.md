@@ -7,7 +7,7 @@
 [![crawlora-mcp MCP server](https://glama.ai/mcp/servers/Crawlora-org/crawlora-mcp/badges/score.svg)](https://glama.ai/mcp/servers/Crawlora-org/crawlora-mcp)
 
 **Crawlora MCP** is a **hosted** Model Context Protocol server that gives AI clients and
-agents **5485 structured public‑web‑data tools** across 576 platform groups — search, maps,
+agents **5503 structured public‑web‑data tools** across 576 platform groups — search, maps,
 e‑commerce, recipes, social, finance, travel, games, events, app stores, media, and reviews — each returning clean,
 normalized **JSON** instead of HTML to parse.
 
@@ -155,7 +155,7 @@ Any client that speaks **Streamable HTTP** can use the generic config in
 
 ## Run it locally (open‑source server)
 
-This repo also ships a small **stdio** MCP server (`index.mjs`) that exposes the same **5485
+This repo also ships a small **stdio** MCP server (`index.mjs`) that exposes the same **5503
 tools**, each wrapping the Crawlora REST API (`https://api.crawlora.net/api/v1`) with your
 `CRAWLORA_API_KEY`. Useful if you'd rather run the server yourself than use the hosted endpoint.
 
@@ -208,7 +208,7 @@ Every account includes **2,000 free credits / month** with no credit card requir
 
 ---
 
-## What you can call (5485 tools / 576 platform groups)
+## What you can call (5503 tools / 576 platform groups)
 
 See [`tools.json`](./tools.json) or your MCP client UI for exact schemas, the [index of every tool by platform](#tools) at the end of this README, and [`TOOLS.md`](./TOOLS.md) for each tool's description. Below is an overview by category:
 
@@ -232,7 +232,7 @@ See [`tools.json`](./tools.json) or your MCP client UI for exact schemas, the [i
 
 ## Why Crawlora MCP?
 
-- **One key, 5485 tools** — search, commerce, social, gaming, finance, and more behind a single MCP endpoint.
+- **One key, 5503 tools** — search, commerce, social, gaming, finance, and more behind a single MCP endpoint.
 - **Structured JSON, not HTML** — every tool returns normalized fields, so an agent can use the result without writing a parser.
 - **Hosted or local** — connect to the hosted Streamable HTTP endpoint with no install, or run the open-source stdio server from this repo with `npx` or Docker.
 - **Free to start** — 2,000 credits per month with no credit card.
@@ -254,7 +254,7 @@ See [`LICENSE`](LICENSE). The Crawlora MCP service itself is a hosted SaaS gover
 
 ## Tools
 
-All 5485 tools by platform, generated from [`tools.json`](./tools.json). [`TOOLS.md`](./TOOLS.md) has the description of every tool.
+All 5503 tools by platform, generated from [`tools.json`](./tools.json). [`TOOLS.md`](./TOOLS.md) has the description of every tool.
 
 <!-- BEGIN MCP.SO TOOLS: generated from tools.json; do not edit manually -->
 - **1stdibs** (4): `firstdibs_categories`, `firstdibs_designers`, `firstdibs_product`, `firstdibs_search`
@@ -270,7 +270,7 @@ All 5485 tools by platform, generated from [`tools.json`](./tools.json). [`TOOLS
 - **aliexpress** (8): `aliexpress_categories`, `aliexpress_category_ids`, `aliexpress_category_products`, `aliexpress_reviews`, `aliexpress_search`, `aliexpress_search_filters`, `aliexpress_suggest`, `aliexpress_trending_searches`
 - **aljazeera** (5): `aljazeera_article`, `aljazeera_author`, `aljazeera_categories`, `aljazeera_headlines`, `aljazeera_topic`
 - **allbirds** (11): `allbirds_collection_products`, `allbirds_collections`, `allbirds_page`, `allbirds_pages`, `allbirds_product`, `allbirds_product_recommendations`, `allbirds_products`, `allbirds_search_suggest`, `allbirds_sitemap_urls`, `allbirds_sitemaps`, `allbirds_store`
-- **allrecipes** (5): `allrecipes_categories`, `allrecipes_cuisines`, `allrecipes_recipe`, `allrecipes_search`, `allrecipes_taxonomy`
+- **allrecipes** (7): `allrecipes_author`, `allrecipes_categories`, `allrecipes_cuisines`, `allrecipes_recipe`, `allrecipes_reviews`, `allrecipes_search`, `allrecipes_taxonomy`
 - **alt** (9): `alt_asset`, `alt_auctions`, `alt_card_search`, `alt_categories`, `alt_listing`, `alt_market_trends`, `alt_search`, `alt_sold_listings`, `alt_top_movers`
 - **amazon** (5): `amazon_charts`, `amazon_charts_categories`, `amazon_product`, `amazon_search`, `amazon_suggest`
 - **amazon-jobs** (3): `amazon_jobs_categories`, `amazon_jobs_job`, `amazon_jobs_search`
@@ -380,7 +380,7 @@ All 5485 tools by platform, generated from [`tools.json`](./tools.json). [`TOOLS
 - **depop** (10): `depop_brands`, `depop_categories`, `depop_item`, `depop_item_similar`, `depop_search`, `depop_search_facets`, `depop_search_sellers`, `depop_shop`, `depop_sizes`, `depop_suggest`
 - **developer** (2): `developer_search`, `developer_sources`
 - **discogs** (7): `discogs_artist`, `discogs_artist_releases`, `discogs_label`, `discogs_label_releases`, `discogs_master`, `discogs_release`, `discogs_search`
-- **discord** (8): `discord_app`, `discord_app_categories`, `discord_app_rpc`, `discord_app_similar`, `discord_apps`, `discord_invite`, `discord_server`, `discord_servers`
+- **discord** (11): `discord_app`, `discord_app_categories`, `discord_app_collections`, `discord_app_rpc`, `discord_app_similar`, `discord_apps`, `discord_invite`, `discord_server`, `discord_servers`, `discord_template`, `discord_widget`
 - **dollartree** (9): `dollartree_blog_article`, `dollartree_categories`, `dollartree_keyword_typeahead`, `dollartree_price`, `dollartree_product`, `dollartree_product_typeahead`, `dollartree_products`, `dollartree_search`, `dollartree_stock_status`
 - **domain** (9): `domain_dns_record_types`, `domain_dns_resolve`, `domain_rdap_domain`, `domain_rdap_ip`, `domain_robots`, `domain_site`, `domain_subdomains`, `domain_wayback_availability`, `domain_wayback_cdx`
 - **dominos** (6): `dominos_coupons`, `dominos_customization`, `dominos_menu`, `dominos_nutrition`, `dominos_store`, `dominos_store_locator`
@@ -526,7 +526,7 @@ All 5485 tools by platform, generated from [`tools.json`](./tools.json). [`TOOLS
 - **letterboxd** (11): `letterboxd_film`, `letterboxd_film_members`, `letterboxd_film_rating_histogram`, `letterboxd_film_reviews`, `letterboxd_film_similar`, `letterboxd_member`, `letterboxd_member_film_activity`, `letterboxd_options`, `letterboxd_person`, `letterboxd_popular`, `letterboxd_search`
 - **levelsfyi** (19): `levelsfyi_cities`, `levelsfyi_communities`, `levelsfyi_community_comments`, `levelsfyi_community_feed`, `levelsfyi_community_thread`, `levelsfyi_companies_by_level`, `levelsfyi_company`, `levelsfyi_company_default_country`, `levelsfyi_company_search`, `levelsfyi_currencies`, `levelsfyi_focus_tags`, `levelsfyi_histogram`, `levelsfyi_job_families`, `levelsfyi_job_titles`, `levelsfyi_locations`, `levelsfyi_news_stories`, `levelsfyi_salaries`, `levelsfyi_sitemap`, `levelsfyi_top_companies`
 - **lichess** (60): `lichess_broadcast`, `lichess_broadcast_pgn`, `lichess_broadcast_player`, `lichess_broadcast_players`, `lichess_broadcast_round`, `lichess_broadcast_round_pgn`, `lichess_broadcast_teams`, `lichess_broadcasts`, `lichess_broadcasts_by_user`, `lichess_broadcasts_search`, `lichess_broadcasts_top`, `lichess_cloud_eval`, `lichess_crosstable`, `lichess_enums`, `lichess_fide_player`, `lichess_fide_ratings`, `lichess_fide_search`, `lichess_game`, `lichess_leaderboard`, `lichess_leaderboards`, `lichess_opening_masters`, `lichess_player_autocomplete`, `lichess_puzzle`, `lichess_puzzle_batch`, `lichess_puzzle_daily`, `lichess_puzzle_many`, `lichess_puzzle_next`, `lichess_puzzle_themes`, `lichess_server_version`, `lichess_simuls`, `lichess_streamers`, `lichess_studies`, `lichess_study_chapter_pgn`, `lichess_study_pgn`, `lichess_swiss`, `lichess_swiss_games`, `lichess_swiss_results`, `lichess_swiss_trf`, `lichess_tablebase`, `lichess_team`, `lichess_team_arena`, `lichess_team_swiss`, `lichess_teams`, `lichess_teams_search`, `lichess_tournament`, `lichess_tournament_games`, `lichess_tournament_results`, `lichess_tournament_teams`, `lichess_tournaments`, `lichess_tv_channels`, `lichess_tv_games`, `lichess_user`, `lichess_user_activity`, `lichess_user_current_game`, `lichess_user_games`, `lichess_user_perf`, `lichess_user_rating_history`, `lichess_user_tournaments_created`, `lichess_user_tournaments_played`, `lichess_users_status`
-- **limitless** (25): `limitless_card`, `limitless_cards`, `limitless_deck`, `limitless_decklist`, `limitless_decklists`, `limitless_decks`, `limitless_filters`, `limitless_games`, `limitless_onepiece_card`, `limitless_onepiece_cards`, `limitless_online_metagame`, `limitless_online_metagame_filters`, `limitless_online_pairings`, `limitless_online_standings`, `limitless_online_tournament`, `limitless_online_tournaments`, `limitless_player`, `limitless_players`, `limitless_pocket_card`, `limitless_pocket_cards`, `limitless_tournament`, `limitless_tournament_statistics`, `limitless_tournaments`, `limitless_tournaments_japan`, `limitless_tournaments_upcoming`
+- **limitless** (30): `limitless_card`, `limitless_card_page`, `limitless_cards`, `limitless_deck`, `limitless_deck_cards`, `limitless_decklist`, `limitless_decklists`, `limitless_decks`, `limitless_filters`, `limitless_games`, `limitless_onepiece_card`, `limitless_onepiece_cards`, `limitless_online_metagame`, `limitless_online_metagame_filters`, `limitless_online_organizer`, `limitless_online_pairings`, `limitless_online_schedule`, `limitless_online_standings`, `limitless_online_tournament`, `limitless_online_tournaments`, `limitless_player`, `limitless_players`, `limitless_pocket_card`, `limitless_pocket_cards`, `limitless_tournament`, `limitless_tournament_cards`, `limitless_tournament_statistics`, `limitless_tournaments`, `limitless_tournaments_japan`, `limitless_tournaments_upcoming`
 - **linkedin** (5): `linkedin_company`, `linkedin_product`, `linkedin_product_categories`, `linkedin_products_search`, `linkedin_showcase`
 - **liquipedia** (14): `liquipedia_all_pages`, `liquipedia_backlinks`, `liquipedia_categories`, `liquipedia_category_members`, `liquipedia_embeddedin`, `liquipedia_enums`, `liquipedia_links`, `liquipedia_page`, `liquipedia_prefix_search`, `liquipedia_recent_changes`, `liquipedia_search`, `liquipedia_tags`, `liquipedia_wikis`, `liquipedia_wikitext`
 - **livemint** (5): `livemint_article`, `livemint_author`, `livemint_headlines`, `livemint_news`, `livemint_sections`
@@ -702,7 +702,7 @@ All 5485 tools by platform, generated from [`tools.json`](./tools.json). [`TOOLS
 - **sportingnews** (5): `sportingnews_article`, `sportingnews_author`, `sportingnews_headlines`, `sportingnews_news`, `sportingnews_sections`
 - **sportscardspro** (6): `sportscardspro_brand`, `sportscardspro_categories`, `sportscardspro_price_history`, `sportscardspro_product`, `sportscardspro_search`, `sportscardspro_set`
 - **sportskeeda** (48): `sportskeeda_article`, `sportskeeda_author`, `sportskeeda_college_basketball_schedule`, `sportskeeda_college_basketball_schedule_options`, `sportskeeda_cricket_commentary`, `sportskeeda_cricket_match`, `sportskeeda_depth_chart`, `sportskeeda_draft_picks`, `sportskeeda_draft_picks_options`, `sportskeeda_event_calendar`, `sportskeeda_event_calendar_options`, `sportskeeda_feed`, `sportskeeda_football_data`, `sportskeeda_football_options`, `sportskeeda_guessing_game`, `sportskeeda_guessing_game_entities`, `sportskeeda_guessing_games`, `sportskeeda_nba_queries`, `sportskeeda_news`, `sportskeeda_page_data`, `sportskeeda_page_options`, `sportskeeda_player_stats`, `sportskeeda_profile`, `sportskeeda_quiz`, `sportskeeda_quiz_categories`, `sportskeeda_quizzes`, `sportskeeda_salary_cap`, `sportskeeda_schedule`, `sportskeeda_sections`, `sportskeeda_sitemap_items`, `sportskeeda_sitemaps`, `sportskeeda_standings`, `sportskeeda_standings_options`, `sportskeeda_taxonomy_search`, `sportskeeda_topic`, `sportskeeda_trade_values`, `sportskeeda_transactions`, `sportskeeda_transactions_options`, `sportskeeda_video`, `sportskeeda_videos`, `sportskeeda_wiki_activity`, `sportskeeda_wiki_article`, `sportskeeda_wiki_categories`, `sportskeeda_wiki_contributors`, `sportskeeda_wiki_issues`, `sportskeeda_wiki_options`, `sportskeeda_wiki_pages`, `sportskeeda_wiki_summary`
-- **spothero** (20): `spothero_airport`, `spothero_airport_search`, `spothero_airports`, `spothero_cities`, `spothero_city`, `spothero_city_destination`, `spothero_destination`, `spothero_destination_categories`, `spothero_destination_rates`, `spothero_destinations`, `spothero_event`, `spothero_events`, `spothero_events_nearby`, `spothero_events_search`, `spothero_facility`, `spothero_facility_monthly`, `spothero_facility_transient`, `spothero_monthly_search`, `spothero_search_params`, `spothero_transient_search`
+- **spothero** (27): `spothero_airport`, `spothero_airport_search`, `spothero_airports`, `spothero_cities`, `spothero_city`, `spothero_city_destination`, `spothero_destination`, `spothero_destination_categories`, `spothero_destination_rates`, `spothero_destinations`, `spothero_event`, `spothero_event_details`, `spothero_events`, `spothero_events_nearby`, `spothero_events_search`, `spothero_facilities_lookup`, `spothero_facility`, `spothero_facility_details`, `spothero_facility_monthly`, `spothero_facility_reviews`, `spothero_facility_transient`, `spothero_monthly_search`, `spothero_performer`, `spothero_performers`, `spothero_performers_search`, `spothero_search_params`, `spothero_transient_search`
 - **spotify** (30): `spotify_album`, `spotify_album_tracks`, `spotify_albums_search`, `spotify_artist`, `spotify_artist_albums`, `spotify_artist_playlists`, `spotify_artist_related`, `spotify_artists_search`, `spotify_audiobook`, `spotify_audiobook_chapters`, `spotify_audiobooks_search`, `spotify_chapter`, `spotify_episodes_search`, `spotify_featured_charts_by_country`, `spotify_genre`, `spotify_home`, `spotify_playlist`, `spotify_playlists_search`, `spotify_popular_by_country`, `spotify_profile`, `spotify_profile_followers`, `spotify_profile_playlists`, `spotify_profiles_search`, `spotify_search`, `spotify_section`, `spotify_shows_search`, `spotify_track`, `spotify_track_recommended`, `spotify_track_similar_albums`, `spotify_tracks_search`
 - **spotify-podcasts** (8): `spotify_podcasts_categories`, `spotify_podcasts_charts`, `spotify_podcasts_episode`, `spotify_podcasts_home`, `spotify_podcasts_search`, `spotify_podcasts_show`, `spotify_podcasts_show_episodes`, `spotify_podcasts_show_recommendations`
 - **standard** (5): `standard_article`, `standard_author`, `standard_headlines`, `standard_news`, `standard_sections`
@@ -793,7 +793,7 @@ All 5485 tools by platform, generated from [`tools.json`](./tools.json). [`TOOLS
 - **wayfair** (3): `wayfair_categories`, `wayfair_category`, `wayfair_product`
 - **wccftech** (5): `wccftech_article`, `wccftech_author`, `wccftech_headlines`, `wccftech_news`, `wccftech_sections`
 - **web** (9): `web_capabilities`, `web_crawl`, `web_crawl_cancel`, `web_crawl_results`, `web_crawl_status`, `web_map`, `web_scrape`, `web_search`, `web_techstack`
-- **webtoon** (13): `webtoon_canvas`, `webtoon_comment_replies`, `webtoon_comments`, `webtoon_creator`, `webtoon_episode_likes`, `webtoon_episodes_feed`, `webtoon_genre`, `webtoon_genres`, `webtoon_locales`, `webtoon_originals`, `webtoon_rankings`, `webtoon_search`, `webtoon_series`
+- **webtoon** (14): `webtoon_canvas`, `webtoon_comment_replies`, `webtoon_comments`, `webtoon_creator`, `webtoon_episode_likes`, `webtoon_episodes_feed`, `webtoon_genre`, `webtoon_genres`, `webtoon_locales`, `webtoon_originals`, `webtoon_rankings`, `webtoon_search`, `webtoon_search_suggest`, `webtoon_series`
 - **wendys** (10): `wendys_categories`, `wendys_directory`, `wendys_item`, `wendys_menu`, `wendys_nearby`, `wendys_nutrition`, `wendys_restaurant`, `wendys_store`, `wendys_store_menu`, `wendys_time_slots`
 - **whataburger** (2): `whataburger_sitemap`, `whataburger_store`
 - **whatnot** (4): `whatnot_browse`, `whatnot_categories`, `whatnot_live`, `whatnot_seller`
