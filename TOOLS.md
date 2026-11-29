@@ -1,6 +1,6 @@
 # Crawlora MCP tool catalog
 
-Every tool the Crawlora MCP server exposes (5503), generated from [`tools.json`](./tools.json); do not edit manually. See the [README](./README.md) for setup and an index by platform.
+Every tool the Crawlora MCP server exposes (5504), generated from [`tools.json`](./tools.json); do not edit manually. See the [README](./README.md) for setup and an index by platform.
 
 ## Tools
 
@@ -1575,6 +1575,10 @@ List Booksy's complete top-level category enum. Returns Booksy's (booksy.com) co
 ### `booksy_treatment_hints`
 
 Discover Booksy treatment ids for a query. Returns the treatments and businesses Booksy's (booksy.com) app API suggests for one search text, with each treatment's integer id, name, slug and type, and each suggested business's id, name, slug, web path token and address. This is the discovery step for the treatment parameter of booksy-businesses, and it is the only treatment-id surface the app API exposes. It is query-driven, not a complete value space: the response says query_driven=true because the upstream returns only what the query matches, and no route found returns the full treatment taxonomy, so a treatment id outside these answers can exist. Prefer seeding it with the service name you want (haircut, braids, nails, massage). A query that matches nothing answers an empty suggestions array rather than an error; a blank query is rejected.
+
+### `booksy_treatments`
+
+Discover Booksy treatment ids for one category. Returns the treatment ids Booksy's (booksy.com) Android app lists for one top-level category, in the upstream's own ranking order, with each treatment's integer id, name and slug. This is the category-scoped discovery step for the treatment parameter of booksy-businesses: combine the category with one of these treatments to filter a listing, and category 6 with treatment 363 returns the Male Haircut subset of the Barber marketplace. Pass a category id from booksy-categories; omit it for the upstream's unscoped popular list, which mixes categories. limit is 1 to 40, the upstream's own cap. The route has no page, offset or cursor parameter, so a category that publishes more treatments than the limit cannot be read past it: truncated=true means the upstream returned exactly the limit, which is the only signal that more may exist (Hair and Health and fitness both sit at 40). A category with no treatments or an unknown category id answers an honest empty list, not an error. For query-driven discovery by free text use booksy-treatment-hints instead.
 
 ### `boots_search`
 
