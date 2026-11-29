@@ -7,7 +7,7 @@
 [![crawlora-mcp MCP server](https://glama.ai/mcp/servers/Crawlora-org/crawlora-mcp/badges/score.svg)](https://glama.ai/mcp/servers/Crawlora-org/crawlora-mcp)
 
 **Crawlora MCP** is a **hosted** Model Context Protocol server that gives AI clients and
-agents **5405 structured public‑web‑data tools** across 576 platform groups — search, maps,
+agents **5424 structured public‑web‑data tools** across 576 platform groups — search, maps,
 e‑commerce, recipes, social, finance, travel, games, events, app stores, media, and reviews — each returning clean,
 normalized **JSON** instead of HTML to parse.
 
@@ -155,7 +155,7 @@ Any client that speaks **Streamable HTTP** can use the generic config in
 
 ## Run it locally (open‑source server)
 
-This repo also ships a small **stdio** MCP server (`index.mjs`) that exposes the same **5405
+This repo also ships a small **stdio** MCP server (`index.mjs`) that exposes the same **5424
 tools**, each wrapping the Crawlora REST API (`https://api.crawlora.net/api/v1`) with your
 `CRAWLORA_API_KEY`. Useful if you'd rather run the server yourself than use the hosted endpoint.
 
@@ -208,7 +208,7 @@ Every account includes **2,000 free credits / month** with no credit card requir
 
 ---
 
-## What you can call (5405 tools / 576 platform groups)
+## What you can call (5424 tools / 576 platform groups)
 
 See [`tools.json`](./tools.json) or your MCP client UI for exact schemas, the [index of every tool by platform](#tools) at the end of this README, and [`TOOLS.md`](./TOOLS.md) for each tool's description. Below is an overview by category:
 
@@ -232,7 +232,7 @@ See [`tools.json`](./tools.json) or your MCP client UI for exact schemas, the [i
 
 ## Why Crawlora MCP?
 
-- **One key, 5405 tools** — search, commerce, social, gaming, finance, and more behind a single MCP endpoint.
+- **One key, 5424 tools** — search, commerce, social, gaming, finance, and more behind a single MCP endpoint.
 - **Structured JSON, not HTML** — every tool returns normalized fields, so an agent can use the result without writing a parser.
 - **Hosted or local** — connect to the hosted Streamable HTTP endpoint with no install, or run the open-source stdio server from this repo with `npx` or Docker.
 - **Free to start** — 2,000 credits per month with no credit card.
@@ -254,7 +254,7 @@ See [`LICENSE`](LICENSE). The Crawlora MCP service itself is a hosted SaaS gover
 
 ## Tools
 
-All 5405 tools by platform, generated from [`tools.json`](./tools.json). [`TOOLS.md`](./TOOLS.md) has the description of every tool.
+All 5424 tools by platform, generated from [`tools.json`](./tools.json). [`TOOLS.md`](./TOOLS.md) has the description of every tool.
 
 <!-- BEGIN MCP.SO TOOLS: generated from tools.json; do not edit manually -->
 - **1stdibs** (4): `firstdibs_categories`, `firstdibs_designers`, `firstdibs_product`, `firstdibs_search`
@@ -284,7 +284,7 @@ All 5405 tools by platform, generated from [`tools.json`](./tools.json). [`TOOLS
 - **apple-maps** (19): `apple_maps_autocomplete`, `apple_maps_categories`, `apple_maps_category_search`, `apple_maps_directions`, `apple_maps_eta`, `apple_maps_guide`, `apple_maps_guides`, `apple_maps_guides_cities`, `apple_maps_guides_lookup`, `apple_maps_guides_nearby`, `apple_maps_guides_publisher`, `apple_maps_guides_publishers`, `apple_maps_place`, `apple_maps_place_photos`, `apple_maps_places`, `apple_maps_reverse_geocode`, `apple_maps_search`, `apple_maps_transit_departures`, `apple_maps_venue_browse`
 - **apple-podcasts** (8): `apple_podcasts_charts`, `apple_podcasts_charts_rankings`, `apple_podcasts_episodes_search`, `apple_podcasts_new`, `apple_podcasts_search`, `apple_podcasts_show`, `apple_podcasts_show_episodes`, `apple_podcasts_show_related`
 - **appstore** (15): `appstore_app`, `appstore_categories`, `appstore_collection`, `appstore_collections`, `appstore_developer`, `appstore_editorial`, `appstore_editorial_category`, `appstore_list`, `appstore_privacy`, `appstore_ratings`, `appstore_reviews`, `appstore_search`, `appstore_similar`, `appstore_suggest`, `appstore_version_history`
-- **aptoide** (9): `aptoide_app`, `aptoide_categories`, `aptoide_collections`, `aptoide_list`, `aptoide_reviews`, `aptoide_search`, `aptoide_similar`, `aptoide_store`, `aptoide_versions`
+- **aptoide** (11): `aptoide_app`, `aptoide_categories`, `aptoide_collections`, `aptoide_list`, `aptoide_reviews`, `aptoide_search`, `aptoide_similar`, `aptoide_store`, `aptoide_stores`, `aptoide_updates`, `aptoide_versions`
 - **arbys** (5): `arbys_categories`, `arbys_directory`, `arbys_location`, `arbys_locations`, `arbys_menu`
 - **arstechnica** (5): `arstechnica_article`, `arstechnica_author`, `arstechnica_headlines`, `arstechnica_news`, `arstechnica_sections`
 - **audible** (11): `audible_author_charts`, `audible_categories`, `audible_category`, `audible_charts`, `audible_editorial_list`, `audible_product`, `audible_product_related`, `audible_product_reviews`, `audible_products`, `audible_search`, `audible_series`
@@ -470,7 +470,7 @@ All 5405 tools by platform, generated from [`tools.json`](./tools.json). [`TOOLS
 - **hbr** (4): `hbr_article`, `hbr_categories`, `hbr_headlines`, `hbr_topic`
 - **healthgrades** (16): `healthgrades_autocomplete`, `healthgrades_facilities_filters`, `healthgrades_facilities_search`, `healthgrades_facility`, `healthgrades_health_article`, `healthgrades_health_articles`, `healthgrades_health_topics`, `healthgrades_hospital`, `healthgrades_hospital_award_filters`, `healthgrades_hospital_awards`, `healthgrades_locations`, `healthgrades_physician`, `healthgrades_physicians_filters`, `healthgrades_physicians_search`, `healthgrades_specialties`, `healthgrades_top_searches`
 - **hearthstone** (6): `hearthstone_card`, `hearthstone_card_filters`, `hearthstone_cards`, `hearthstone_deck`, `hearthstone_leaderboards`, `hearthstone_news`
-- **hemmings** (17): `hemmings_auction`, `hemmings_catalog`, `hemmings_dealer_showroom`, `hemmings_dealers`, `hemmings_dealers_by_location`, `hemmings_filters`, `hemmings_listing`, `hemmings_metros`, `hemmings_part`, `hemmings_partner_auctions`, `hemmings_parts`, `hemmings_parts_filters`, `hemmings_price_guide`, `hemmings_price_guide_selectors`, `hemmings_search`, `hemmings_sold_auctions`, `hemmings_sold_classifieds`
+- **hemmings** (25): `hemmings_auction`, `hemmings_catalog`, `hemmings_club`, `hemmings_clubs`, `hemmings_dealer_showroom`, `hemmings_dealers`, `hemmings_dealers_by_location`, `hemmings_event`, `hemmings_events`, `hemmings_events_filters`, `hemmings_filters`, `hemmings_listing`, `hemmings_metros`, `hemmings_museum`, `hemmings_museums`, `hemmings_museums_filters`, `hemmings_part`, `hemmings_partner_auctions`, `hemmings_parts`, `hemmings_parts_filters`, `hemmings_price_guide`, `hemmings_price_guide_selectors`, `hemmings_search`, `hemmings_sold_auctions`, `hemmings_sold_classifieds`
 - **hermes** (8): `hermes_categories`, `hermes_category`, `hermes_product`, `hermes_product_recommendations`, `hermes_products`, `hermes_search`, `hermes_stores`, `hermes_suggest`
 - **hindustantimes** (5): `hindustantimes_article`, `hindustantimes_author`, `hindustantimes_headlines`, `hindustantimes_news`, `hindustantimes_sections`
 - **hltb** (5): `hltb_filters`, `hltb_game`, `hltb_popular`, `hltb_search`, `hltb_stats`
@@ -572,7 +572,7 @@ All 5405 tools by platform, generated from [`tools.json`](./tools.json). [`TOOLS
 - **nba** (79): `nba_all_time_leaders`, `nba_box_score`, `nba_box_score_advanced`, `nba_box_score_defensive`, `nba_box_score_four_factors`, `nba_box_score_matchups`, `nba_box_score_misc`, `nba_box_score_player_track`, `nba_box_score_scoring`, `nba_box_score_summary`, `nba_box_score_usage`, `nba_common_all_players`, `nba_cup_standings`, `nba_draft_combine_anthro`, `nba_draft_combine_drills`, `nba_draft_combine_spot_shooting`, `nba_draft_history`, `nba_enums`, `nba_franchise_history`, `nba_game_detail`, `nba_game_finder`, `nba_game_rotation`, `nba_games`, `nba_homepage_leaders`, `nba_homepage_v2`, `nba_hustle_player`, `nba_hustle_stats`, `nba_hustle_team`, `nba_league_game_log`, `nba_league_leaders`, `nba_lineup_shot_chart`, `nba_lineups`, `nba_news`, `nba_opp_pt_shot`, `nba_play_by_play`, `nba_player_awards`, `nba_player_bio_stats`, `nba_player_career_stats`, `nba_player_clutch`, `nba_player_compare`, `nba_player_dash_by_clutch`, `nba_player_dash_by_game_splits`, `nba_player_dash_by_last_n_games`, `nba_player_dash_by_opponent`, `nba_player_dash_pt_pass`, `nba_player_dash_pt_reb`, `nba_player_dash_pt_shots`, `nba_player_game_logs`, `nba_player_info`, `nba_player_profile_v2`, `nba_player_pt_shot`, `nba_player_stats`, `nba_player_streak_finder`, `nba_players`, `nba_playoff_picture`, `nba_playoff_series`, `nba_pt_defend`, `nba_pt_stats`, `nba_scoreboard`, `nba_shot_chart`, `nba_standings`, `nba_synergy_play_types`, `nba_team_dash_by_clutch`, `nba_team_dash_by_game_splits`, `nba_team_dash_by_last_n_games`, `nba_team_dash_by_opponent`, `nba_team_dash_pt_pass`, `nba_team_dash_pt_reb`, `nba_team_dash_pt_shots`, `nba_team_details`, `nba_team_game_logs`, `nba_team_info_common`, `nba_team_on_off`, `nba_team_pt_shot`, `nba_team_roster`, `nba_team_shot_locations`, `nba_team_stats`, `nba_team_stats_leaders`, `nba_team_years`
 - **nbc** (5): `nbc_article`, `nbc_author`, `nbc_headlines`, `nbc_news`, `nbc_sections`
 - **ndtv** (12): `ndtv_article`, `ndtv_author`, `ndtv_headlines`, `ndtv_latest_videos`, `ndtv_live_blog`, `ndtv_live_blogs`, `ndtv_news`, `ndtv_search`, `ndtv_sections`, `ndtv_video`, `ndtv_video_categories`, `ndtv_videos`
-- **netshort** (8): `netshort_browse`, `netshort_genres`, `netshort_home`, `netshort_label`, `netshort_plots`, `netshort_search`, `netshort_title`, `netshort_toplist`
+- **netshort** (10): `netshort_browse`, `netshort_genres`, `netshort_home`, `netshort_hot`, `netshort_label`, `netshort_plots`, `netshort_popular_labels`, `netshort_search`, `netshort_title`, `netshort_toplist`
 - **news18** (5): `news18_article`, `news18_author`, `news18_headlines`, `news18_news`, `news18_sections`
 - **news24** (4): `news24_article`, `news24_headlines`, `news24_news`, `news24_sections`
 - **newscomau** (5): `newscomau_article`, `newscomau_author`, `newscomau_headlines`, `newscomau_news`, `newscomau_sections`
@@ -609,7 +609,7 @@ All 5405 tools by platform, generated from [`tools.json`](./tools.json). [`TOOLS
 - **patreon** (4): `patreon_creator`, `patreon_creator_tiers`, `patreon_explore`, `patreon_rss`
 - **pcgamer** (5): `pcgamer_article`, `pcgamer_author`, `pcgamer_headlines`, `pcgamer_news`, `pcgamer_sections`
 - **pcmag** (5): `pcmag_article`, `pcmag_author`, `pcmag_headlines`, `pcmag_news`, `pcmag_sections`
-- **peacock** (6): `peacock_channels`, `peacock_collection`, `peacock_genres`, `peacock_page`, `peacock_season`, `peacock_title`
+- **peacock** (11): `peacock_channels`, `peacock_collection`, `peacock_genres`, `peacock_page`, `peacock_season`, `peacock_sitemap_urls`, `peacock_sitemaps`, `peacock_sports`, `peacock_sports_leagues`, `peacock_title`, `peacock_vod_channels`
 - **people** (5): `people_article`, `people_author`, `people_headlines`, `people_news`, `people_sections`
 - **petsmart** (6): `petsmart_categories`, `petsmart_product`, `petsmart_product_inventory`, `petsmart_search`, `petsmart_search_filters`, `petsmart_suggest`
 - **pgatour** (25): `pgatour_cup_options`, `pgatour_cup_standings`, `pgatour_cups`, `pgatour_leaderboard`, `pgatour_player`, `pgatour_player_career`, `pgatour_player_results`, `pgatour_player_stats`, `pgatour_players`, `pgatour_schedule`, `pgatour_schedule_seasons`, `pgatour_scorecard`, `pgatour_scorecard_stats`, `pgatour_shot_details`, `pgatour_stat_detail`, `pgatour_stat_options`, `pgatour_stats`, `pgatour_tournament_broadcast`, `pgatour_tournament_course_stats`, `pgatour_tournament_field`, `pgatour_tournament_links`, `pgatour_tournament_overview`, `pgatour_tournament_past_results`, `pgatour_tournament_tee_times`, `pgatour_tournament_weather`
@@ -827,7 +827,7 @@ All 5405 tools by platform, generated from [`tools.json`](./tools.json). [`TOOLS
 - **zara** (6): `zara_categories`, `zara_category_products`, `zara_product`, `zara_search`, `zara_stores`, `zara_suggest`
 - **zaxbys** (3): `zaxbys_menu`, `zaxbys_nearby`, `zaxbys_store`
 - **zdnet** (5): `zdnet_article`, `zdnet_author`, `zdnet_headlines`, `zdnet_news`, `zdnet_sections`
-- **zedge** (6): `zedge_browse`, `zedge_categories`, `zedge_creators`, `zedge_item`, `zedge_tags`, `zedge_trending_searches`
+- **zedge** (8): `zedge_browse`, `zedge_categories`, `zedge_creator`, `zedge_creator_items`, `zedge_creators`, `zedge_item`, `zedge_tags`, `zedge_trending_searches`
 - **zillow** (3): `zillow_autocomplete`, `zillow_property`, `zillow_search`
 - **zomato** (6): `zomato_cities`, `zomato_collection`, `zomato_collections`, `zomato_restaurant`, `zomato_restaurant_menu`, `zomato_search`
 <!-- END MCP.SO TOOLS -->

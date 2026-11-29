@@ -1,6 +1,6 @@
 # Crawlora MCP tool catalog
 
-Every tool the Crawlora MCP server exposes (5405), generated from [`tools.json`](./tools.json); do not edit manually. See the [README](./README.md) for setup and an index by platform.
+Every tool the Crawlora MCP server exposes (5424), generated from [`tools.json`](./tools.json); do not edit manually. See the [README](./README.md) for setup and an index by platform.
 
 ## Tools
 
@@ -747,6 +747,14 @@ List apps similar to an Aptoide app. Returns the apps Aptoide recommends next to
 ### `aptoide_store`
 
 Get an Aptoide store. Returns one public Aptoide store's profile (description, badge, app, subscriber and review counts) and one page of its apps. Use 'apps' for Aptoide's official store, or a user store name from app records or store search. Private stores are not supported. App sorts match aptoide-list.
+
+### `aptoide_stores`
+
+List Aptoide stores. Returns one page of Aptoide's public store directory: every user-created store with its name, avatar, description, theme, creation and modification dates, and app and subscriber counts. 'order=desc' (default) lists the newest stores first; 'order=asc' starts from the oldest (Aptoide's own 'apps' store, 2010). 'featured=true' keeps only the small set of stores Aptoide features. Pass a store name to aptoide-store for its profile and apps. Private stores are not listed.
+
+### `aptoide_updates`
+
+Check Aptoide app updates. Checks up to 100 installed apps against Aptoide and returns the newer build of each one, as Aptoide's own updater does. Send each app's package, installed 'version_code' and signing-certificate SHA-1 ('signature', 40 hex characters with or without colons; 'file.signature.sha1' from aptoide-app). Only builds with a higher version code and the same signer are returned, so an app that is current, signed by another certificate or unknown to Aptoide has no row. 'store' limits the check to one uploader store. Each update carries its uploader store, version, md5, size, signer and malware rank; APK download links are never returned.
 
 ### `aptoide_versions`
 
@@ -8208,6 +8216,14 @@ Get a Hemmings auction lot overview. Get a public vehicle or automobilia auction
 
 Discover Hemmings makes, models, and years. List the makes in the public vehicle sitemap. Supply a make to return its published model and year URLs in source order. Supply a model with its make to return only that model's entries. The sitemap catalogs URLs and can include combinations with zero active listings.
 
+### `hemmings_club`
+
+Get a Hemmings car club. Get one club's public Hemmings directory entry: name, address, city, state, zip, country, phone, fax, contact person, club type, member count, make and model, plus every label/value row the page shows. Unknown ids return 404.
+
+### `hemmings_clubs`
+
+Search the Hemmings car club directory. List one page (20 rows) of the public Hemmings car club directory with club id, name, national/international flag and city/state, plus the total match count. Filter by make and model slug (from hemmings-catalog), state or club name text and sort by club name or city.
+
 ### `hemmings_dealer_showroom`
 
 Read the Hemmings dealer showroom. Get the source spotlight dealer link, spotlight classifieds, and featured dealer records with their published vehicle previews. Use a dealer slug with Hemmings classifieds search to browse inventory.
@@ -8220,6 +8236,18 @@ Browse the Hemmings dealer directory. List the public dealer directory with nati
 
 Find Hemmings dealers by location. Search the native dealer location panel by its published location text selector. Returns the source total and all dealer records in the response. Use a returned Hemmings dealer slug to browse inventory.
 
+### `hemmings_event`
+
+Get a Hemmings calendar event. Get one public Hemmings calendar listing: title, date badge, schedule, full description, when, location lines, cost, registration text and links (including any organizer contact text) and the linked auction showroom id. Unknown or expired listings return 404.
+
+### `hemmings_events`
+
+List Hemmings calendar events. List one page of the public Hemmings events calendar: car shows, swap meets, auctions, conventions and other collector-car events with listing id, title, start date, date range, location, event type and description. Filter by date range, event type, state or region and sort by date or state; discover live facet counts with hemmings-events-filters.
+
+### `hemmings_events_filters`
+
+List Hemmings calendar filters. List the events calendar's live event-type, state and region facets with counts for an optional date range or filter scope, plus every accepted category, region and sort value for hemmings-events.
+
 ### `hemmings_filters`
 
 Get Hemmings classifieds filter values. List the supported category, transmission, condition, seller type, buying format, status and sort values used by Hemmings search. Returns year, distance, and page-size choices, along with the published country label vocabulary, browse scopes, and navigation links when available. Supply a make and optionally a model to discover scoped browse links.
@@ -8231,6 +8259,18 @@ Get a Hemmings vehicle listing. Get the public Car record for a vehicle listing.
 ### `hemmings_metros`
 
 List Hemmings metro groups and city selectors. Discover the cities published in Hemmings' Shop by City directory, preserving the native region names, grouped link columns, and city URLs. Use a city URL's final segment as the metro selector for classifieds search.
+
+### `hemmings_museum`
+
+Get a Hemmings car museum. Get one museum's public Hemmings directory entry: name, address, city, state, zip, country, phone, fax, e-mail, website, open hours, admission and description, plus every label/value row the page shows. Unknown ids return 404.
+
+### `hemmings_museums`
+
+Search the Hemmings car museum directory. List one page (15 rows) of the public Hemmings car museum directory with museum id, name, location and description excerpt. Filter by keyword, museum name, featured make, state, country or region using the facet values from hemmings-museums-filters.
+
+### `hemmings_museums_filters`
+
+List Hemmings museum directory filters. List the museum directory's country, state, region and featured-make facets with counts, optionally scoped by the same filters hemmings-museums takes. Use a facet value as that filter.
 
 ### `hemmings_part`
 
@@ -12272,6 +12312,10 @@ List NetShort's label taxonomy. Returns NetShort's (netshort.com) label taxonomy
 
 Get NetShort's home shelves. Returns the NetShort (netshort.com) home page's five curated shelves (Trending Now, New Releases, Highly Recommended, Exclusive Originals and one editorial shelf), each with its display name, its "see all" link and 11-12 titles. Every title carries its shortPlayId, library id, name, episode path, cover, synopsis, episode count, finished flag and labels. Pass language to read a different locale's catalogue: the site offers 17 locales and each is a separate library, so shelves and ids differ per locale. Take a title id from any card and pass it to netshort-title; take a label id and name from netshort-genres for netshort-label.
 
+### `netshort_hot`
+
+List one page of NetShort's hot-series index. Returns one page of NetShort's (netshort.com) hot-series index, the site's own marketing list at /hotseries: 20 titles per page with the site's own totalCount (12,191 entries for English on 2026-11-28, so 610 pages), page number and page size. Each row is a catalogue card (shortPlayId, library id, name, episode path, cover, synopsis, episode count) plus the marketing entry id, the title's /hotseries/ landing path and the language the row reports. It is a different list from the four toplist boards: page 1 shared no title with trending-short-dramas on 2026-11-28. Take a title id to netshort-title. Pages are 1-based path segments and page 0 is rejected locally; a page past the end answers HTTP 404 upstream, so walk until a 404. Pass language for one of the site's 17 locale catalogues; each locale has its own list and total.
+
 ### `netshort_label`
 
 List one page of a NetShort label listing. Returns one page of one NetShort (netshort.com) label listing: 24 titles per page with the site's own totalCount for that label, in the same card shape as netshort-plots. Take label_id and name from netshort-genres — the site's own label path is /drama/<name>-<id>-2 and carries both, so a type-2 label id without its name is rejected locally. Label pages are English-only in practice regardless of the site's locale prefixes. Pages are 1-based; page 0 is rejected and a page past the end is a 404.
@@ -12279,6 +12323,10 @@ List one page of a NetShort label listing. Returns one page of one NetShort (net
 ### `netshort_plots`
 
 List one page of NetShort's whole catalogue. Returns one page of NetShort's (netshort.com) complete catalogue in the site's plot-index order: 24 titles per page with the site's own totalCount (11,575 titles in the 2026-11-07 capture), page number and page size. Use it to walk the whole library; consecutive pages do not overlap. Pages are 1-based path segments: page 1 is the canonical un-suffixed URL and page 0 is rejected locally. A page past the end answers HTTP 404 upstream, so has-next is only ever a full-page signal — walk until a 404. Pass language for one of the site's 17 locale catalogues.
+
+### `netshort_popular_labels`
+
+List NetShort's popular labels. Returns NetShort's (netshort.com) popular-label strip, read through the site's own encrypted XHR (queryPopularLabelList/cascade_label) with the key material taken from the site's public bundle at runtime and never pinned. Each label has its labelId, labelName, the site path the payload prints and its play count. The strip held five labels on 2026-11-28 (Warlord, Son-in-Law, Tycoon, Soldier King, Immortal), every play count was 0, and the route has no paging. These are the type-1 label space, the labels attached to cards (path /drama/name-id); netshort-label serves the type-2 navigation labels from netshort-genres instead, so these ids are not accepted there. language selects the locale: ja_JP returns the same five concepts with Japanese names, distinct ids and /ja/drama/ paths.
 
 ### `netshort_search`
 
@@ -13640,9 +13688,29 @@ Get one Peacock storefront page. Returns one Peacock (peacocktv.com) storefront 
 
 Get one Peacock season with its episode list. Returns one season of a Peacock (peacocktv.com) series: the season number and title, every season of the series so a caller can walk it without a second request, and the requested season's complete episode list with each episode's number, title, synopsis, runtime, content id, availability, age rating, caption and audio-description flags and thumbnail. Take the slug from peacock-title or peacock-collection. A season number the series does not have is a 404; the source silently falls back to season one, which this endpoint does not reproduce.
 
+### `peacock_sitemap_urls`
+
+List the URLs of one Peacock sitemap. Returns one page of the URLs one Peacock (peacocktv.com) sitemap lists, in the sitemap's own order: each URL with its path, a page kind derived from the path (series, season, episode, movie, event, channel or page), the catalogue slug and series slug to pass to peacock-title and peacock-season, the season number, lastmod, changefreq, priority and localized alternates, plus the sitemap's exact URL total and its count per kind. Take the sitemap name from peacock-sitemaps (content_page_entertainment_us-0, content_page_movies_us-0, event_page_live-and-upcoming_us-0, channels_us-0, whats_on-0, published-0, help, ...); an unknown name is a 404. A shard holds up to 10,000 URLs and is read whole, so the page window (1-1000 URLs, default 1000) is applied locally and the total is exact. One upstream read.
+
+### `peacock_sitemaps`
+
+List Peacock's sitemaps. Returns every child sitemap of Peacock's (peacocktv.com) sitemap index, in the index's own order, with its name, type, territory, shard number, scope (catalogue, help or blog) and URL, plus the number of shards per type. The types are content_page_entertainment, content_page_movies, content_page_news and content_page_sports (series, season, episode and movie pages), event_page_live-and-upcoming and event_page_sports-replays (single sports event pages), channels, whats_on (genre storefronts), published (CMS pages), custom_widget, the help centre's help sitemap and the separate blog application's sitemaps. This is the discovery endpoint for the sitemap parameter of peacock-sitemap-urls: pass a listed name. The blog sitemaps are listed for completeness but carry no name, because they belong to a separate application and one is itself a nested index. One upstream read.
+
+### `peacock_sports`
+
+List a Peacock sports hub's live and upcoming events. Returns one page of the live and upcoming sports events a Peacock (peacocktv.com) sports hub schedules: every event of the hub's live-events carousel, in the site's own order, with its title, event page path, stage (UPCOMING, LIVE or REPLAY), broadcaster, genres, synopses, artwork, the broadcast, playable, visibility and offer windows in epoch milliseconds, the duration and the per-format availability. The default hub is sports, the all-sports schedule; take any other hub path (sports/nfl, sports/premier-league, es-us/sports/bundesliga, ...) from peacock-sports-leagues. A hub that does not resolve is a 404, and a hub that publishes no live-events carousel (golf, mlb, wwe, ...) returns an empty event list. The page size is one of 24, 30 or 100; the source publishes no total, so has_next_page reports only that the page was full. Two upstream reads (the hub, then its carousel).
+
+### `peacock_sports_leagues`
+
+List every Peacock sports hub. Returns every sports hub page Peacock (peacocktv.com) publishes: the all-sports hub, the English-language league and sport hubs (sports/nfl, sports/nba, sports/premier-league, sports/golf, ...) and the Spanish-language hubs (es-us/sports/bundesliga, es-us/sports/serie-a, ...), each with its hub path, key, storefront language and URL. This is the discovery endpoint for the league parameter of peacock-sports. The list is read from the site's own published-pages sitemap, so it follows the site as hubs are added or retired; matchup and article pages under a hub are not hubs and are left out. Two upstream reads (the sitemap index, then the published-pages sitemap).
+
 ### `peacock_title`
 
 Get one Peacock title with its seasons and episodes. Returns one Peacock (peacocktv.com) title: its type (series, movie, episode or live event), title, synopsis, cast, directors, producers, genres, age rating, media type, availability, advertised season and episode counts, offer window, cover artwork, the complete nested season and episode list for a series, and the site's recommendation rail. Take the slug from any peacock-collection card. A series nests every season and every episode in this one document, measured up to 13 seasons and 256 episodes, so the whole series arrives in a single call. A slug that does not resolve is a 404; playout URLs, DRM and entitlement state are never returned.
+
+### `peacock_vod_channels`
+
+List Peacock's VOD channels and brand hubs. Returns Peacock's (peacocktv.com) complete on-demand channel list: every studio, network and label the catalogue groups titles under (Bravo, NBC, SYFY, DreamWorks, A24, ...), with its id, access-channel key, provider id, display order, classification, navigation sections, logo templates by light, dark and default variant, logo style and, where published, its URL name, analytics key and brand colour. These on-demand groupings are distinct from the linear channels peacock-channels returns. Each logo template carries {key}, {width} and {height} placeholders. A fixed catalogue (357 entries on 2026-11-28) read in one request from Peacock's Atom catalogue host.
 
 ### `people_article`
 
@@ -21571,6 +21639,14 @@ Browse Zedge wallpapers, ringtones or notification sounds. Returns one page of Z
 ### `zedge_categories`
 
 List Zedge categories. Lists the category ids zedge-browse accepts, per catalog (wallpapers have 24, ringtones and notification sounds 28), straight from Zedge's own category query.
+
+### `zedge_creator`
+
+Get a Zedge creator profile. Returns the public profile of one Zedge uploader: name, avatar, profile type, description, total downloads and uploads, the zedge.me share link and the creator's upload tabs ('content_types', the values zedge-creator-items accepts).
+
+### `zedge_creator_items`
+
+List a Zedge creator's uploads. Returns one page of a Zedge creator's public uploads in the profile page's order, optionally limited to one upload type. Metadata and image links only; asset bytes and download URLs are never returned. Follow 'next' while 'has_more' is true.
 
 ### `zedge_creators`
 
