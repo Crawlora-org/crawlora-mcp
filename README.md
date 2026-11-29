@@ -7,7 +7,7 @@
 [![crawlora-mcp MCP server](https://glama.ai/mcp/servers/Crawlora-org/crawlora-mcp/badges/score.svg)](https://glama.ai/mcp/servers/Crawlora-org/crawlora-mcp)
 
 **Crawlora MCP** is a **hosted** Model Context Protocol server that gives AI clients and
-agents **5503 structured public‑web‑data tools** across 576 platform groups — search, maps,
+agents **5504 structured public‑web‑data tools** across 576 platform groups — search, maps,
 e‑commerce, recipes, social, finance, travel, games, events, app stores, media, and reviews — each returning clean,
 normalized **JSON** instead of HTML to parse.
 
@@ -155,7 +155,7 @@ Any client that speaks **Streamable HTTP** can use the generic config in
 
 ## Run it locally (open‑source server)
 
-This repo also ships a small **stdio** MCP server (`index.mjs`) that exposes the same **5503
+This repo also ships a small **stdio** MCP server (`index.mjs`) that exposes the same **5504
 tools**, each wrapping the Crawlora REST API (`https://api.crawlora.net/api/v1`) with your
 `CRAWLORA_API_KEY`. Useful if you'd rather run the server yourself than use the hosted endpoint.
 
@@ -208,7 +208,7 @@ Every account includes **2,000 free credits / month** with no credit card requir
 
 ---
 
-## What you can call (5503 tools / 576 platform groups)
+## What you can call (5504 tools / 576 platform groups)
 
 See [`tools.json`](./tools.json) or your MCP client UI for exact schemas, the [index of every tool by platform](#tools) at the end of this README, and [`TOOLS.md`](./TOOLS.md) for each tool's description. Below is an overview by category:
 
@@ -232,7 +232,7 @@ See [`tools.json`](./tools.json) or your MCP client UI for exact schemas, the [i
 
 ## Why Crawlora MCP?
 
-- **One key, 5503 tools** — search, commerce, social, gaming, finance, and more behind a single MCP endpoint.
+- **One key, 5504 tools** — search, commerce, social, gaming, finance, and more behind a single MCP endpoint.
 - **Structured JSON, not HTML** — every tool returns normalized fields, so an agent can use the result without writing a parser.
 - **Hosted or local** — connect to the hosted Streamable HTTP endpoint with no install, or run the open-source stdio server from this repo with `npx` or Docker.
 - **Free to start** — 2,000 credits per month with no credit card.
@@ -254,7 +254,7 @@ See [`LICENSE`](LICENSE). The Crawlora MCP service itself is a hosted SaaS gover
 
 ## Tools
 
-All 5503 tools by platform, generated from [`tools.json`](./tools.json). [`TOOLS.md`](./TOOLS.md) has the description of every tool.
+All 5504 tools by platform, generated from [`tools.json`](./tools.json). [`TOOLS.md`](./TOOLS.md) has the description of every tool.
 
 <!-- BEGIN MCP.SO TOOLS: generated from tools.json; do not edit manually -->
 - **1stdibs** (4): `firstdibs_categories`, `firstdibs_designers`, `firstdibs_product`, `firstdibs_search`
@@ -313,7 +313,7 @@ All 5503 tools by platform, generated from [`tools.json`](./tools.json). [`TOOLS
 - **booking** (3): `booking_hotel_detail`, `booking_reviews`, `booking_search`
 - **booking-attractions** (3): `booking_attractions_detail`, `booking_attractions_reviews`, `booking_attractions_search`
 - **booking-flights** (2): `booking_flights_autocomplete`, `booking_flights_search`
-- **booksy** (6): `booksy_business`, `booksy_business_review_photos`, `booksy_business_reviews`, `booksy_businesses`, `booksy_categories`, `booksy_treatment_hints`
+- **booksy** (7): `booksy_business`, `booksy_business_review_photos`, `booksy_business_reviews`, `booksy_businesses`, `booksy_categories`, `booksy_treatment_hints`, `booksy_treatments`
 - **boots** (2): `boots_search`, `boots_suggest`
 - **bostonglobe** (1): `bostonglobe_news`
 - **boxofficemojo** (21): `boxofficemojo_brand`, `boxofficemojo_brands`, `boxofficemojo_calendar`, `boxofficemojo_calendar_changes`, `boxofficemojo_calendar_date`, `boxofficemojo_date_domestic`, `boxofficemojo_franchise`, `boxofficemojo_franchises`, `boxofficemojo_genre`, `boxofficemojo_genres`, `boxofficemojo_lifetime_grosses`, `boxofficemojo_release`, `boxofficemojo_release_group`, `boxofficemojo_showdown`, `boxofficemojo_showdowns`, `boxofficemojo_title`, `boxofficemojo_weekend_domestic`, `boxofficemojo_weekend_domestic_by_distributor`, `boxofficemojo_weekend_domestic_estimates`, `boxofficemojo_year_domestic`, `boxofficemojo_year_worldwide`
