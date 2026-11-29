@@ -7,7 +7,7 @@
 [![crawlora-mcp MCP server](https://glama.ai/mcp/servers/Crawlora-org/crawlora-mcp/badges/score.svg)](https://glama.ai/mcp/servers/Crawlora-org/crawlora-mcp)
 
 **Crawlora MCP** is a **hosted** Model Context Protocol server that gives AI clients and
-agents **5521 structured public‑web‑data tools** across 576 platform groups — search, maps,
+agents **5524 structured public‑web‑data tools** across 576 platform groups — search, maps,
 e‑commerce, recipes, social, finance, travel, games, events, app stores, media, and reviews — each returning clean,
 normalized **JSON** instead of HTML to parse.
 
@@ -155,7 +155,7 @@ Any client that speaks **Streamable HTTP** can use the generic config in
 
 ## Run it locally (open‑source server)
 
-This repo also ships a small **stdio** MCP server (`index.mjs`) that exposes the same **5521
+This repo also ships a small **stdio** MCP server (`index.mjs`) that exposes the same **5524
 tools**, each wrapping the Crawlora REST API (`https://api.crawlora.net/api/v1`) with your
 `CRAWLORA_API_KEY`. Useful if you'd rather run the server yourself than use the hosted endpoint.
 
@@ -208,7 +208,7 @@ Every account includes **2,000 free credits / month** with no credit card requir
 
 ---
 
-## What you can call (5521 tools / 576 platform groups)
+## What you can call (5524 tools / 576 platform groups)
 
 See [`tools.json`](./tools.json) or your MCP client UI for exact schemas, the [index of every tool by platform](#tools) at the end of this README, and [`TOOLS.md`](./TOOLS.md) for each tool's description. Below is an overview by category:
 
@@ -232,7 +232,7 @@ See [`tools.json`](./tools.json) or your MCP client UI for exact schemas, the [i
 
 ## Why Crawlora MCP?
 
-- **One key, 5521 tools** — search, commerce, social, gaming, finance, and more behind a single MCP endpoint.
+- **One key, 5524 tools** — search, commerce, social, gaming, finance, and more behind a single MCP endpoint.
 - **Structured JSON, not HTML** — every tool returns normalized fields, so an agent can use the result without writing a parser.
 - **Hosted or local** — connect to the hosted Streamable HTTP endpoint with no install, or run the open-source stdio server from this repo with `npx` or Docker.
 - **Free to start** — 2,000 credits per month with no credit card.
@@ -254,7 +254,7 @@ See [`LICENSE`](LICENSE). The Crawlora MCP service itself is a hosted SaaS gover
 
 ## Tools
 
-All 5521 tools by platform, generated from [`tools.json`](./tools.json). [`TOOLS.md`](./TOOLS.md) has the description of every tool.
+All 5524 tools by platform, generated from [`tools.json`](./tools.json). [`TOOLS.md`](./TOOLS.md) has the description of every tool.
 
 <!-- BEGIN MCP.SO TOOLS: generated from tools.json; do not edit manually -->
 - **1stdibs** (4): `firstdibs_categories`, `firstdibs_designers`, `firstdibs_product`, `firstdibs_search`
@@ -543,7 +543,7 @@ All 5521 tools by platform, generated from [`tools.json`](./tools.json). [`TOOLS
 - **manga** (6): `manga_rankings`, `manga_search`, `manga_title`, `manga_title_characters`, `manga_title_recommendations`, `manga_title_staff`
 - **marketwatch** (5): `marketwatch_article`, `marketwatch_author`, `marketwatch_headlines`, `marketwatch_news`, `marketwatch_sections`
 - **mashable** (5): `mashable_article`, `mashable_author`, `mashable_headlines`, `mashable_news`, `mashable_sections`
-- **maxpreps** (20): `maxpreps_rankings_groupings`, `maxpreps_request_enums`, `maxpreps_school`, `maxpreps_school_contests`, `maxpreps_school_proximal`, `maxpreps_school_search`, `maxpreps_school_seasons`, `maxpreps_school_zip_search`, `maxpreps_scoreboard`, `maxpreps_season_navigation`, `maxpreps_sports`, `maxpreps_states`, `maxpreps_team`, `maxpreps_team_context`, `maxpreps_team_next_contest`, `maxpreps_team_rankings`, `maxpreps_team_roster_summary`, `maxpreps_team_schedule`, `maxpreps_team_stat_leaders`, `maxpreps_tournament_sports`
+- **maxpreps** (23): `maxpreps_rankings_groupings`, `maxpreps_request_enums`, `maxpreps_school`, `maxpreps_school_contests`, `maxpreps_school_proximal`, `maxpreps_school_search`, `maxpreps_school_seasons`, `maxpreps_school_zip_search`, `maxpreps_scoreboard`, `maxpreps_season_brackets`, `maxpreps_season_navigation`, `maxpreps_sports`, `maxpreps_states`, `maxpreps_team`, `maxpreps_team_context`, `maxpreps_team_next_contest`, `maxpreps_team_rankings`, `maxpreps_team_roster_summary`, `maxpreps_team_schedule`, `maxpreps_team_season_game_stats`, `maxpreps_team_season_stats`, `maxpreps_team_stat_leaders`, `maxpreps_tournament_sports`
 - **mcdonalds** (6): `mcdonalds_categories`, `mcdonalds_item`, `mcdonalds_item_list`, `mcdonalds_menu`, `mcdonalds_restaurant_menu`, `mcdonalds_restaurants`
 - **mediaite** (5): `mediaite_article`, `mediaite_author`, `mediaite_headlines`, `mediaite_news`, `mediaite_sections`
 - **medicalnewstoday** (5): `medicalnewstoday_article`, `medicalnewstoday_author`, `medicalnewstoday_headlines`, `medicalnewstoday_news`, `medicalnewstoday_sections`
