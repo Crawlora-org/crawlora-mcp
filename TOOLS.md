@@ -19690,7 +19690,7 @@ Retrieve TikTok sound chart picks. Returns the mobile app's sound pick/chart lis
 
 ### `tiktok_mobile_music_posts`
 
-Retrieve videos for a TikTok sound. Lists the videos that use one sound, as the mobile app returns them: 'aweme_list' of full video objects (with 'author', 'statistics' and 'added_sound_music_info'), plus 'cursor' and 'has_more'. 'music_id' is required. 'count' is accepted but ignored upstream - the server returns its own default page, so page with 'cursor'.
+Retrieve videos for a TikTok sound. Lists the videos that use one sound, as the mobile app returns them: 'aweme_list' of full video objects (with 'author', 'statistics' and 'added_sound_music_info'), plus 'cursor' and 'has_more'. 'music_id' is required. 'count' is accepted but ignored upstream - TikTok chooses the page size, which varies, so page with 'cursor'. TikTok also decides the order: 'sort=fresh' and 'sort=popular' currently return the same videos in the same order, and it is not publication order, so read 'create_time' on each video rather than treating the first rows as the newest.
 
 ### `tiktok_mobile_music_related`
 
