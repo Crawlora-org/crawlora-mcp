@@ -19634,7 +19634,7 @@ Retrieve a TikTok hashtag. Returns one hashtag's detail by name: 'challenge_info
 
 ### `tiktok_mobile_hashtag_posts`
 
-Retrieve videos for a TikTok hashtag. Lists videos for one hashtag name as the mobile app returns them ('aweme_list' with author, music and statistics), plus 'cursor' and 'has_more'. 'sort=fresh' is the newest list and works from any measured egress; 'sort=popular' is the hot list and only answers from a US egress.
+Retrieve videos for a TikTok hashtag. Lists videos for one hashtag name as the mobile app returns them ('aweme_list' with author, music and statistics), plus 'cursor' and 'has_more'. A page holds at most 20 videos, and can hold fewer than 'count' while 'has_more' is true, so continue with the returned 'cursor'. TikTok decides the order: 'sort=fresh' and 'sort=popular' currently return the same list, and it is not in publication order, so read 'create_time' on each video rather than treating the first rows as the newest.
 
 ### `tiktok_mobile_hashtags`
 
