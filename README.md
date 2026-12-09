@@ -7,7 +7,7 @@
 [![crawlora-mcp MCP server](https://glama.ai/mcp/servers/Crawlora-org/crawlora-mcp/badges/score.svg)](https://glama.ai/mcp/servers/Crawlora-org/crawlora-mcp)
 
 **Crawlora MCP** is a **hosted** Model Context Protocol server that gives AI clients and
-agents **5524 structured public‑web‑data tools** across 576 platform groups — search, maps,
+agents **5526 structured public‑web‑data tools** across 576 platform groups — search, maps,
 e‑commerce, recipes, social, finance, travel, games, events, app stores, media, and reviews — each returning clean,
 normalized **JSON** instead of HTML to parse.
 
@@ -155,7 +155,7 @@ Any client that speaks **Streamable HTTP** can use the generic config in
 
 ## Run it locally (open‑source server)
 
-This repo also ships a small **stdio** MCP server (`index.mjs`) that exposes the same **5524
+This repo also ships a small **stdio** MCP server (`index.mjs`) that exposes the same **5526
 tools**, each wrapping the Crawlora REST API (`https://api.crawlora.net/api/v1`) with your
 `CRAWLORA_API_KEY`. Useful if you'd rather run the server yourself than use the hosted endpoint.
 
@@ -208,7 +208,7 @@ Every account includes **2,000 free credits / month** with no credit card requir
 
 ---
 
-## What you can call (5524 tools / 576 platform groups)
+## What you can call (5526 tools / 576 platform groups)
 
 See [`tools.json`](./tools.json) or your MCP client UI for exact schemas, the [index of every tool by platform](#tools) at the end of this README, and [`TOOLS.md`](./TOOLS.md) for each tool's description. Below is an overview by category:
 
@@ -232,7 +232,7 @@ See [`tools.json`](./tools.json) or your MCP client UI for exact schemas, the [i
 
 ## Why Crawlora MCP?
 
-- **One key, 5524 tools** — search, commerce, social, gaming, finance, and more behind a single MCP endpoint.
+- **One key, 5526 tools** — search, commerce, social, gaming, finance, and more behind a single MCP endpoint.
 - **Structured JSON, not HTML** — every tool returns normalized fields, so an agent can use the result without writing a parser.
 - **Hosted or local** — connect to the hosted Streamable HTTP endpoint with no install, or run the open-source stdio server from this repo with `npx` or Docker.
 - **Free to start** — 2,000 credits per month with no credit card.
@@ -254,7 +254,7 @@ See [`LICENSE`](LICENSE). The Crawlora MCP service itself is a hosted SaaS gover
 
 ## Tools
 
-All 5524 tools by platform, generated from [`tools.json`](./tools.json). [`TOOLS.md`](./TOOLS.md) has the description of every tool.
+All 5526 tools by platform, generated from [`tools.json`](./tools.json). [`TOOLS.md`](./TOOLS.md) has the description of every tool.
 
 <!-- BEGIN MCP.SO TOOLS: generated from tools.json; do not edit manually -->
 - **1stdibs** (4): `firstdibs_categories`, `firstdibs_designers`, `firstdibs_product`, `firstdibs_search`
@@ -764,7 +764,7 @@ All 5524 tools by platform, generated from [`tools.json`](./tools.json). [`TOOLS
 - **tripadvisor** (6): `tripadvisor_autocomplete`, `tripadvisor_enums`, `tripadvisor_hotels`, `tripadvisor_place`, `tripadvisor_reviews`, `tripadvisor_search`
 - **tripcom** (2): `tripcom_hotel_detail`, `tripcom_hotels_search`
 - **trustmrr** (7): `trustmrr_acquire`, `trustmrr_categories`, `trustmrr_category`, `trustmrr_leaderboard`, `trustmrr_marketplace`, `trustmrr_startup`, `trustmrr_startups`
-- **trustpilot** (7): `trustpilot_business`, `trustpilot_business_related`, `trustpilot_business_reviews`, `trustpilot_business_search`, `trustpilot_categories`, `trustpilot_category`, `trustpilot_category_search`
+- **trustpilot** (9): `trustpilot_business`, `trustpilot_business_latest_reviews`, `trustpilot_business_related`, `trustpilot_business_reviews`, `trustpilot_business_search`, `trustpilot_business_summary`, `trustpilot_categories`, `trustpilot_category`, `trustpilot_category_search`
 - **twitch** (9): `twitch_channel`, `twitch_clips`, `twitch_schedule`, `twitch_search`, `twitch_streams`, `twitch_team`, `twitch_top_games`, `twitch_videos`, `twitch_vod_comments`
 - **ubereats** (5): `ubereats_feed`, `ubereats_search`, `ubereats_store`, `ubereats_store_menu`, `ubereats_store_reviews`
 - **ufc** (6): `ufc_athlete`, `ufc_athletes`, `ufc_event`, `ufc_events`, `ufc_fight`, `ufc_rankings`

@@ -1,6 +1,6 @@
 # Crawlora MCP tool catalog
 
-Every tool the Crawlora MCP server exposes (5524), generated from [`tools.json`](./tools.json); do not edit manually. See the [README](./README.md) for setup and an index by platform.
+Every tool the Crawlora MCP server exposes (5526), generated from [`tools.json`](./tools.json); do not edit manually. See the [README](./README.md) for setup and an index by platform.
 
 ## Tools
 
@@ -20152,6 +20152,10 @@ List all TrustMRR startups. Returns a paginated list of every startup in the Tru
 
 Get Trustpilot business profile. Returns a Trustpilot business profile by 'slug', such as 'openai.com'. The profile has the name, 'trust_score', 'review_count', rating histogram, review summary and topics, categories, claimed status, website URL, reply metrics, company activity and verification flags, and an about section with description and contact details.
 
+### `trustpilot_business_latest_reviews`
+
+Get the newest Trustpilot reviews of a business. Returns up to 100 of a business's newest reviews in about a second, with optional star and language filters. Only businesses whose Trustpilot plan includes a review widget publish them; others answer 404 and can be read with the business reviews route. There is no pagination.
+
 ### `trustpilot_business_related`
 
 Get Trustpilot related businesses. Returns the businesses Trustpilot shows as related to a given business slug such as 'openai.com'. Each related business has its display name, identifying name, logo, star rating, TrustScore, review count and Trustpilot URL; the response also includes a summary of the business you asked about.
@@ -20163,6 +20167,10 @@ Get Trustpilot business reviews. Returns one page of Trustpilot reviews for a bu
 ### `trustpilot_business_search`
 
 Search Trustpilot business units. Searches Trustpilot for businesses matching a query, for a country (default 'US'), with 'page' and 'page_size' (default 20, max 100). Each result has the display name, identifying name, TrustScore, star rating, review count, categories, website, email, phone, address and Trustpilot URL; 'total_hits' gives the full match count.
+
+### `trustpilot_business_summary`
+
+Get a fast Trustpilot business summary. Returns a business's TrustScore, star rating, review count, star histogram, review topics and listed locations in about a second. Read from the sources Trustpilot publishes for embedding, so it has fewer fields than the business profile route, and answers 404 for the few businesses that publish no widget data.
 
 ### `trustpilot_categories`
 
