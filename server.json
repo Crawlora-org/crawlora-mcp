@@ -16,7 +16,7 @@
       "headers": [
         {
           "name": "x-api-key",
-          "description": "Your Crawlora API key. Get one free (2,000 credits/mo, no card required) at https://crawlora.net.",
+          "description": "Your Crawlora API key. Get one free (2,000 credits/mo, no card required) at https://crawlora.net/signup?utm_source=mcp&utm_medium=referral&utm_campaign=crawlora-mcp",
           "isRequired": true,
           "isSecret": true
         }

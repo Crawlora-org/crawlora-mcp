@@ -42,7 +42,7 @@ server.setRequestHandler(CallToolRequestSchema, async (req) => {
   if (!API_KEY) {
     return {
       isError: true,
-      content: [{ type: "text", text: "Missing CRAWLORA_API_KEY. Get a free key (2,000 credits/mo, no card) at https://crawlora.net." }],
+      content: [{ type: "text", text: "Missing CRAWLORA_API_KEY. Get a free key (2,000 credits/mo, no card) at https://crawlora.net/signup?utm_source=mcp&utm_medium=referral&utm_campaign=crawlora-mcp" }],
     };
   }
 
