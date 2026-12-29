@@ -3,7 +3,7 @@
   "name": "net.crawlora/crawlora-mcp",
   "title": "Crawlora MCP",
   "description": "Hosted MCP: 6809 structured web-data tools across 656 platform groups.",
-  "version": "1.17.32",
+  "version": "1.17.33",
   "websiteUrl": "https://crawlora.net/mcp",
   "repository": {
     "url": "https://github.com/Crawlora-org/crawlora-mcp",

@@ -1,6 +1,6 @@
 {
   "name": "crawlora-mcp",
-  "version": "1.17.32",
+  "version": "1.17.33",
   "description": "Local MCP server for Crawlora — 6809 structured public web-data tools across 656 platform groups (search, maps, commerce, social, finance) wrapping the Crawlora REST API.",
   "type": "module",
   "main": "index.mjs",
