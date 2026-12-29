@@ -1,6 +1,6 @@
 # Crawlora MCP tool catalog
 
-Every tool the Crawlora MCP server exposes (6586), generated from [`tools.json`](./tools.json); do not edit manually. See the [README](./README.md) for setup and an index by platform.
+Every tool the Crawlora MCP server exposes (6809), generated from [`tools.json`](./tools.json); do not edit manually. See the [README](./README.md) for setup and an index by platform.
 
 ## Tools
 
@@ -306,7 +306,11 @@ Browse AllRecipes taxonomy. Browse one native AllRecipes category, cuisine or to
 
 ### `alt_asset`
 
-Get one card design's population report and recent sales. Returns one card design's identity, full population report (across every grading company and grade Alt tracks), and a recent raw sales feed -- the "is this card actually rare, and what does it sell for" data for a specific card design, independent of any single listing. asset_id comes from a prior alt-search/alt-sold-listings/alt-card-search result's asset_id field. recent_sales has no per-transaction grade breakdown -- Alt does not expose one; see alt-sold-listings for per-grade sold prices on specific listings.
+Get one card design's population report and recent sales. Returns one card design's identity, full population report (across every grading company and grade Alt tracks), and its sales, newest first, each with grade, auction house and sale type -- the "is this card actually rare, and what does it sell for" data for a specific card design, independent of any single listing. By default recent_sales holds up to 20 sales of every grade; pass grading_company and grade to read one grade's full history, which goes back years. asset_id comes from a prior alt-search/alt-sold-listings/alt-card-search result's asset_id field.
+
+### `alt_auction_bids`
+
+Get every bid on an Alt auction. Returns the full bid history of one of Alt's own auctions, open or closed, newest bid first: amount, price after the bid, whether it was an automatic bid, when it was placed, and the bidder's masked handle and key as Alt shows them. All bids come in one response. Listings aggregated from other auction houses and fixed-price listings have no bid history and return 404.
 
 ### `alt_auctions`
 
@@ -319,6 +323,10 @@ Search Alt's reference card-design catalog. Searches Alt's reference card-design
 ### `alt_categories`
 
 List Alt search filter values. Returns every accepted value for alt-search/alt-auctions/alt-sold-listings' category, auction_house, grading_company, and listing_type params, plus the sort enum. category/auction_house/grading_company/listing_type are read live from Alt's own current search index on every call, not a fixed taxonomy -- so this endpoint self-corrects if Alt's aggregator adds a new source auction house, grading company, or category.
+
+### `alt_cert`
+
+Look up a graded card by certificate number. Resolves the certificate number printed on a graded card's slab to its grading company, grade, any sub-grades and autograph grade, and the card design it belongs to. The card's asset_id works with alt-asset and alt-value-history. A number Alt has never seen returns 404.
 
 ### `alt_listing`
 
@@ -334,19 +342,27 @@ Search Alt's aggregated card marketplace. Searches Alt's universal aggregator in
 
 ### `alt_sold_listings`
 
-Search Alt's completed sales archive. Searches Alt's global archive of completed card sales, aggregated across every source auction house its search carries -- the "market data" side of Alt's card-investment-marketplace positioning. This is a separate index from alt-search/alt-auctions, scoped to a rolling 90-day window, not a filtered view of live listings. Filter by sold date (sold_from, sold_to), by when Alt added the sale to its index (added_from, added_to), by listing type, grade, subject, brand, card number, year, price, population and the serial, print-run and rookie flags; order with sort (sold date, added time, price, population or year, either direction); up to 250 rows per page. To read only new sales, pass the largest added_at you already hold as added_from with sort=added_asc and de-duplicate on id. Pass auction_house=Alt to see only Alt's own completed sales. Each of Alt's own sales carries listing_id and listing_type -- pass both to alt-listing to get that item's certificate number -- and its url is the alt.xyz item page; a sale aggregated from another auction house carries that source site's own url instead. See alt-categories for the accepted category/auction_house/grading_company values.
+Search Alt's completed sales archive. Searches Alt's global archive of completed card sales, aggregated across every source auction house its search carries -- the "market data" side of Alt's card-investment-marketplace positioning. This is a separate index from alt-search/alt-auctions, scoped to a rolling 90-day window, not a filtered view of live listings. Filter by sold date (sold_from, sold_to), by when Alt added the sale to its index (added_from, added_to), by listing type, grade, subject, brand, card number, year, price, population and the serial, print-run and rookie flags; order with sort (sold date, added time, price, population or year, either direction); up to 250 rows per page. To read only new sales, pass the largest added_at you already hold as added_from with sort=added_asc and de-duplicate on id. Pass auction_house=Alt to see only Alt's own completed sales. Each of Alt's own sales carries listing_id and listing_type -- pass both to alt-listing to get that item's certificate number -- and its url is the alt.xyz item page; a sale aggregated from another auction house carries that source site's own url instead. See alt-categories for the accepted category/auction_house/grading_company values. For sales older than 90 days, or weekly prices for one card, use datasets-alt-card-sales-search and datasets-alt-card-sales-history.
 
 ### `alt_top_movers`
 
 Get Alt's biggest card-market price movers. Returns Alt's biggest price-index movers -- either a cross-subject leaderboard (optionally scoped to one category) or, when subject is set, that one player/character's own trend broken out per category it appears in. category is not strictly validated against alt-categories' list -- this trend index's own category set is broader (e.g. it includes MULTI-SPORT_CARDS).
 
+### `alt_value_history`
+
+Get a card's Alt value history. Returns Alt's estimated value for one card design in one grade: the current estimate with its low and high range and a confidence score, plus about a year of daily estimates with their ranges. Alt publishes values for PSA, BGS, CGC, SGC, CSG and MBA grades; a grade it has no estimate for returns current null and an empty points list. Get asset_id from alt-card-search, alt-search or alt-sold-listings.
+
 ### `amazon_charts`
 
-Amazon product charts. Returns one page of a ranked Amazon chart (Best Sellers, New Releases, or Most Wished For) for a department or department subcategory on 'amazon.com'. Discover valid department/node values with amazon-charts-categories.
+Amazon product charts. Returns one page of a ranked Amazon chart (Best Sellers, New Releases, or Most Wished For) for a department or department subcategory. Discover valid department/node values with amazon-charts-categories. Reads amazon.com by default; 'marketplace' selects another of Amazon's 23 country sites.
 
 ### `amazon_charts_categories`
 
-Amazon chart categories. Returns the department and subcategory values amazon-charts accepts for a given chart. Omit department to list a chart's top-level departments; pass a department (and optionally a node) to get that category's own name plus its immediate child categories.
+Amazon chart categories. Returns the department and subcategory values amazon-charts accepts for a given chart. Omit department to list a chart's top-level departments; pass a department (and optionally a node) to get that category's own name plus its immediate child categories. Reads amazon.com by default; 'marketplace' selects another of Amazon's 23 country sites, each with its own departments.
+
+### `amazon_deals`
+
+List Amazon deals. Returns the products on the deals page, thirty per page: deal price, list price, discount, deal label and state, rating, brand and departments. Filter by department, brand, price, discount, rating and Prime program; the response lists the department and brand ids it accepts. Reads amazon.com by default; 'marketplace' selects another of Amazon's 23 country sites.
 
 ### `amazon_jobs_categories`
 
@@ -362,15 +378,35 @@ Amazon Jobs search. Searches Amazon's public careers site (amazon.jobs). Each re
 
 ### `amazon_product`
 
-Retrieve Amazon product details. Returns product details for an Amazon ASIN on 'amazon.com', including pricing, availability, overview data, inline review samples, and descriptive content.
+Retrieve Amazon product details. Returns product details for an Amazon ASIN, including price and list price, stock message, seller, delivery, category path, variants, labels, best seller ranks, competing offers, overview data, inline review samples, and descriptive content. Reads amazon.com by default; 'marketplace' selects another of Amazon's 23 country sites, in English where Amazon offers it.
+
+### `amazon_product_offers`
+
+List Amazon product offers. Returns every seller's offer for an Amazon ASIN, ten per page and cheapest first: price, condition and condition note, delivery terms, who ships and who sells it, and the seller's rating. The featured offer behind the buy button comes separately. Filter by condition, Prime delivery and free shipping. Reads amazon.com by default; 'marketplace' selects another of Amazon's 23 country sites.
 
 ### `amazon_search`
 
-Search Amazon products. Searches 'amazon.com' by keyword, with optional sort order and page. Each result card has the ASIN, title, link, image, price and list price, rating and review count, the bought-in-last-month figure, and flags for sponsored placement and free delivery.
+Search Amazon products. Searches Amazon by keyword, department, category, seller, price range and any filter Amazon shows beside its results, with optional sort order and page. Each result card has the ASIN, title, link, image, price, list price and unit price, rating and review count, labels, coupon, delivery promise, the bought-in-last-month figure, and flags for sponsored placement and free delivery. Reads amazon.com by default; 'marketplace' selects another of Amazon's 23 country sites, with prices in that site's currency.
+
+### `amazon_search_departments`
+
+List Amazon search departments. Returns the departments in the search menu, read live, each with the id that amazon-search, amazon-search-filters and amazon-suggest accept as 'department'. Reads amazon.com by default; 'marketplace' selects another of Amazon's 23 country sites, each with its own departments.
+
+### `amazon_search_filters`
+
+List Amazon search filters. Returns what Amazon offers to narrow a search: the number of matches, sort orders, the category list, every filter group with its options (brand, rating, delivery, condition, seller and category-specific ones) and the price range. Each value can be passed to amazon-search. Takes the same parameters as amazon-search, so filters can be added step by step. Reads amazon.com by default; 'marketplace' selects another of Amazon's 23 country sites, each with its own filters.
+
+### `amazon_seller`
+
+Retrieve an Amazon seller profile. Returns the public profile of a third-party seller: name, logo, description, phone, registered business name and address, star breakdowns for 30, 90 and 365 days and all time, and the return and shipping policies. Reads amazon.com by default; 'marketplace' selects another of Amazon's 23 country sites.
+
+### `amazon_seller_feedback`
+
+List Amazon seller feedback. Returns the feedback buyers left for a third-party seller, newest first and five per page: buyer, stars, text, date, the seller's reply, and whether Amazon struck the entry through. Filter by stars and period. Reads amazon.com by default; 'marketplace' selects another of Amazon's 23 country sites.
 
 ### `amazon_suggest`
 
-Retrieve Amazon search suggestions. Returns Amazon's search-box autocomplete suggestions for a keyword prefix on 'amazon.com', as a plain list of suggested search phrases such as 'apple watch bands'.
+Retrieve Amazon search suggestions. Returns Amazon's search-box autocomplete suggestions for a keyword prefix, for the whole store or one department, as a plain list of suggested search phrases such as 'apple watch bands'. Reads amazon.com by default; 'marketplace' selects another of Amazon's 23 country sites.
 
 ### `androidauthority_article`
 
@@ -626,7 +662,7 @@ Reverse-geocode a coordinate with Apple Maps. Returns Apple Maps' address record
 
 ### `apple_maps_search`
 
-Search Apple Maps places near a coordinate. Returns Apple Maps places matching a keyword, business name, category, or street address near a coordinate. Each place carries its Apple place ID (the value the place endpoint takes), name, category, coordinates, formatted and structured address, phone, website, rating and review count, price level, weekly opening hours, and a hero photo. Apple returns a bounded set per viewport (around 25 places for the default span) with no pagination; widen the span or move the center to cover more area. When nothing matches near the center Apple may relocate the search to a default region, reported by relocated=true and the region bounds. The response's filters block lists the refinement chips Apple offers for this query and area (open now, top rated, in guides, cuisines, price bands, amenities, accolades, sort); pass their keys back as filters and sort to refine the same search.
+Search Apple Maps places near a coordinate. Returns Apple Maps places matching a keyword, business name, category, or street address near a coordinate. Each place carries its Apple place ID (the value the place endpoint takes), name, category, coordinates, formatted and structured address, phone, website, rating and review count, price level, weekly opening hours, and a hero photo. Apple returns a bounded set per viewport (around 25 places for the default span) with no pagination; widen the span or move the center to cover more area. When nothing matches near the center Apple may relocate the search to a default region, reported by relocated=true and the region bounds. The response's filters block lists the refinement chips Apple offers for this query and area (open now, top rated, in guides, cuisines, price bands, amenities, accolades, sort); pass their keys back as filters and sort to refine the same search. Apple now protects its free-text search with a browser check, so a query is answered the way Apple's search box resolves it: a query Apple reads as a category (coffee, pizza, hotels) or a chain (starbucks) returns that category's or chain's places with the filters block, filters and sort (some chains offer no sort); any other query (a single business name or an address) returns Apple's typeahead matches for it, usually 3-11 places, without a filters block, and filters or sort on such a query return 400.
 
 ### `apple_maps_transit_departures`
 
@@ -1244,18 +1280,6 @@ Get a BBC News live-page text snapshot. Returns the current server-rendered text
 
 Search public BBC pages. Returns a bounded page of public BBC search-result metadata: title, URL, standfirst summary, display date, and a type of article, video, audio, live, topic, or page. Topic items are BBC topic hub pages rather than articles and carry no published_at. Media entries link only to their BBC landing pages; the results page carries no streams, downloads or transcripts, so none exist to return.
 
-### `beckett_pop_report_card`
-
-Get one Beckett BGS population card/grade detail. Returns the population and subgrade detail for one card at one grade: copies graded, set population, graded higher/lower/equal percentages, first/last graded dates, the all-graded-cards URL, the upstream-served raw/graded mint values and valuation fields, and the subgrade rows (centering, corners, edges, surface, final grade, autograph and quantity).
-
-### `beckett_pop_report_cards`
-
-List Beckett BGS population cards for a player, set, card or item. Lists the BGS population rows for one player/character, set, card or item, plus the page summary (total graded and the aggregate grade distribution). Each card carries its master item id, card number, set, player, first/last graded dates, public card URL, BGS total and per-grade count/percentages, and the upstream-served high price.
-
-### `beckett_pop_report_search`
-
-Search the Beckett BGS population report. Searches Beckett's public BGS population report for players/characters, sets and cards. Returns per-type totals, matching rows with their graded totals, and the filter facet counts (sport, manufacturer, set name/type, brand, team, player, player college and year) that the site uses to build its filter panel; those facets are the discovery surface for the filter parameters.
-
 ### `benzinga_article`
 
 Get a Benzinga article. Returns a Benzinga article by 'url', a canonical dated editorial article URL: title, description, publication and update times, section, authors, image and the body 'paragraphs'. Paid products, profiles, press releases, SEC pages and partner content are not accepted.
@@ -1336,21 +1360,165 @@ Search a BigCommerce storefront. Returns one product-search page from a public B
 
 Get Bilibili anime home sections. Returns the anonymous anime homepage's featured titles, latest updates, schedule, popular ranking, and new recommendations. Personalized rotating feed items are excluded.
 
+### `bilibili_article`
+
+Get a Bilibili article's card. Returns the title, author, images and counters of one article. The article text is not included: Bilibili does not serve it to anonymous readers reliably. 'url' links to the article. An unknown article returns '404'.
+
+### `bilibili_article_categories`
+
+List Bilibili article categories. Returns every article category and sub-category with its id and name. Main categories hold their sub-categories in 'children'. '/bilibili/articles' accepts both.
+
+### `bilibili_article_ranking`
+
+Get Bilibili's top articles. Returns Bilibili's current article ranking, best first. Bilibili sends the same ranking for every category, so there is no category filter.
+
+### `bilibili_articles`
+
+List Bilibili articles by category. Returns the articles of one category, or the newest articles of all categories. Each article has an 'id', 'title', 'summary', 'url', 'images', 'category', 'published_at', 'words', 'author' and 'stats'. The orders other than 'newest' cover recent articles of one category, so they need a 'category_id'.
+
 ### `bilibili_autocomplete`
 
 Get Bilibili search suggestions. Returns Bilibili search-box suggestions for the partial text in 'q', which is required (up to 100 characters). The response has the 'query', a 'count' and deduplicated 'suggestions' in Bilibili's order. A query with no matches returns an empty 'suggestions' array; invalid input returns 400.
+
+### `bilibili_categories`
+
+List Bilibili video categories. Returns every Bilibili video category id that the other endpoints accept, with Bilibili's own name. 'video_categories' (130) are the sub-categories that '/bilibili/category-videos' and '/bilibili/category-tags' accept. 'ranking_categories' (14) are the ids that '/bilibili/category-ranking' accepts; '0' is the whole site.
+
+### `bilibili_category_ranking`
+
+Get a Bilibili category's top videos. Returns Bilibili's official ranking of up to 100 videos for one category or the whole site. Bilibili still updates the ranking of 14 main categories, listed as 'ranking_categories' by '/bilibili/categories'. Any other id returns '400'.
+
+### `bilibili_category_tags`
+
+List the hot tags of a category. Returns the hot tags of one video category, up to a few hundred. 'highlighted' marks tags that Bilibili emphasizes. Bilibili has no hot tags for a few categories, for example '37', '83', '180' and '197'. They return an empty 'tags' array.
+
+### `bilibili_category_videos`
+
+List videos of a Bilibili category. Returns the videos uploaded to one category in a date range, sorted by plays, comments, favorites, coins, danmaku or upload time. Order 'newest' is Bilibili's own order, which can differ from 'published_at' by a few minutes.
+
+### `bilibili_comic_ranking`
+
+Get a Bilibili comic ranking. Returns one of the rankings of Bilibili Comics (哔哩哔哩漫画). 'title' and 'description' are Bilibili's own name and explanation of the ranking. 'metric' is the number the ranking is made by, for example readers or tickets.
+
+### `bilibili_comment_replies`
+
+List replies to a Bilibili comment. Returns the replies to one comment, page by page, with the comment itself. 'parent_id' tells which reply another reply answers. It equals the comment's own id for a direct reply. An unknown comment returns '404'.
+
+### `bilibili_comments`
+
+List comments on a video or article. Returns the comments under one video or article, hottest or newest first, with the first replies of each. Pass 'next_cursor' back as 'cursor' while 'has_more' is 'true'. Each comment has the 'text', 'likes', 'replies' (how many) and 'author'. 'top_replies' holds the few replies Bilibili shows under it; '/bilibili/comment-replies' has them all.
 
 ### `bilibili_creator`
 
 Get a Bilibili creator profile. Returns the public profile of one Bilibili creator by numeric 'mid': name, avatar, signature, level, VIP and nameplate, official verification, fans, following, friends, total likes, archive and article counts, plus every other public card key in 'extras'. An unknown MID returns 404 and a non-numeric MID returns 400.
 
+### `bilibili_creator_articles`
+
+List a Bilibili creator's articles. Returns the articles (专栏) one creator published, newest, most viewed or most favorited first. Each article has an 'id', 'title', 'summary', 'url', 'images', 'category', 'published_at', 'words' and 'stats'. A creator without articles returns an empty 'articles' array.
+
+### `bilibili_creator_collection_videos`
+
+List the videos of a collection. Returns the videos of one creator collection in the creator's order. The title and cover of a 'season' are included. Bilibili does not send them for a 'series'; '/bilibili/creator-collections' has them.
+
+### `bilibili_creator_collections`
+
+List a Bilibili creator's playlists. Returns the video collections of one creator, with the first videos of each. 'kind' is 'season' (合集) or 'series' (视频列表). Bilibili lists the seasons first and adds the series on the last page. Pass a collection's 'id' and 'kind' to '/bilibili/creator-collection-videos' for all its videos.
+
+### `bilibili_creator_stats`
+
+Get follower counts for creators. Returns the current follower and following counts of up to 20 creators in one call. Creators come back in the order asked for. Ids that Bilibili does not know are listed in 'missing'.
+
 ### `bilibili_creator_top_video`
 
 Get a Bilibili creator's pinned (top) video. Returns the pinned/top video of one Bilibili creator by numeric 'mid', with its AID, BVID, canonical URL, title, description, cover, duration, publication and creation timestamps, part count, category, owner and engagement counts; every other public upstream key is in 'extras'. A creator without a pinned video returns 404.
 
+### `bilibili_creator_videos`
+
+List a Bilibili creator's videos. Returns the uploads of one creator, newest or most played first, with an optional keyword. 'total' counts all matching uploads.
+
+### `bilibili_esports_filters`
+
+List Bilibili esports filter values. Returns the games, tournaments and teams that '/bilibili/esports-matches' accepts. Each entry has the 'id' to send as 'game_id', 'tournament_id' or 'team_id', and its 'name'.
+
+### `bilibili_esports_matches`
+
+List esports matches on Bilibili. Returns esports matches with teams, scores and times, filtered by game, tournament, team, status or date. 'status' is 'upcoming', 'live' or 'finished', and 'unknown' when Bilibili sends a state with no known meaning. 'room_id' is the live room that shows the match; 'replay_url' is set once a recording exists.
+
+### `bilibili_event_cities`
+
+List Bilibili event cities. Returns the provinces and cities that '/bilibili/events' accepts. 'popular' holds the cities with the most events and their 'event_count'. 'kind' is 'province' or 'city'.
+
+### `bilibili_events`
+
+List events sold on Bilibili. Returns the shows, exhibitions, conventions and pop-up shops that Bilibili sells tickets for. Prices are in fen: '8000' is 80 yuan. 'longitude' and 'latitude' use the GCJ-02 datum of Chinese maps.
+
 ### `bilibili_guochuang_home`
 
 Get Bilibili Chinese-animation home sections. Returns the anonymous Chinese-animation homepage's featured titles, latest updates, schedule, popular ranking, and new recommendations. Personalized rotating feed items are excluded.
+
+### `bilibili_live_areas`
+
+List Bilibili live areas. Returns every live area and sub-area with its id and name. Main areas hold their sub-areas in 'children'. 'is_hot' marks the areas that Bilibili promotes.
+
+### `bilibili_live_room`
+
+Get a Bilibili live room. Returns one live room, on or off air, with its streamer. 'status' is 'live', 'replay' or 'offline'. The short room number from a URL works too; 'room_id' in the response is the full number.
+
+### `bilibili_live_rooms`
+
+List live rooms by area. Returns the rooms that are on air now, for all areas, one main area or one sub-area. 'total' counts the rooms on air in the area. 'status' is 'live', 'replay' or 'offline'.
+
+### `bilibili_live_status`
+
+Check which creators are live. Returns the live rooms of up to 50 creators in one call. 'status' is 'live', 'replay' or 'offline'. Creators without a live room are listed in 'missing'.
+
+### `bilibili_live_supporters`
+
+List a live room's top supporters. Returns the paid members of a live room, or the viewers who gave the most in the current stream. 'members' ranks paid members (大航海) by days of support in 'days'. The first three are in 'top' on every page. 'contributors' ranks the viewers in the room now by 'score'. It is empty when the room is off air.
+
+### `bilibili_media_filters`
+
+List anime and film filter values. Returns every filter, filter value and sort order that '/bilibili/media-index' accepts for one type of title. Each filter has a 'name', which is the parameter name in '/bilibili/media-index', and 'values' with the 'value' to send and Bilibili's 'label'. Each order has a 'value' and an 'ascending' flag that tells whether 'direction' 'asc' works.
+
+### `bilibili_media_index`
+
+Browse Bilibili anime and films. Browses Bilibili's catalog of anime, Chinese animation, films, series, documentaries, shows and short dramas with filters and sorting. 'total' counts the titles that match the filters. 'metric' is Bilibili's own text for the value the list is sorted by, such as plays or score.
+
+### `bilibili_media_ranking`
+
+Get Bilibili's top anime and films. Returns Bilibili's current ranking of anime, Chinese animation, films, series, documentaries or shows. 'note' is Bilibili's own explanation of how the ranking is made. Bilibili has no ranking for short dramas.
+
+### `bilibili_media_recommendations`
+
+List titles similar to a season. Returns the titles that Bilibili recommends next to one season. An unknown season returns an empty 'titles' array: Bilibili does not tell it apart from a season without recommendations.
+
+### `bilibili_media_reviews`
+
+List reviews of an anime or film. Returns the short or long user reviews of one title, with scores out of 10. Pass 'next_cursor' back as 'cursor' for the next page. 'id' identifies a review. A long review also has an 'article_id' and 'url'.
+
+### `bilibili_media_schedule`
+
+Get the Bilibili episode schedule. Returns the episodes released on each day around today, for anime, Chinese animation or films and series. Each day has the 'date', 'day_of_week' (1 is Monday) and 'episodes' with their release time. 'is_delayed' and 'delay_reason' tell when a planned episode is late.
+
+### `bilibili_media_season`
+
+Get a Bilibili anime or film season. Returns one season of an anime, film or show, with its cast, score, counters and every episode. Give either 'season_id' (the number after 'ss' in the URL) or 'episode_id' (after 'ep'). 'episodes' are the main episodes; 'sections' holds trailers and extras; 'seasons' lists the other seasons of the series.
+
+### `bilibili_music_chart`
+
+Get one Bilibili music chart issue. Returns the songs of one weekly chart issue with their rank, last rank and heat. 'mv_bvid' is the song's own video; 'video_bvid' is the Bilibili video that used the song most successfully. An unknown issue returns '404'.
+
+### `bilibili_music_charts`
+
+List Bilibili music chart issues. Returns every weekly issue of one Bilibili music chart, newest first. 'hot' (热歌榜) started in 2022. 'fan_made' (二创榜) replaced 'original' (原创榜) in November 2025. Pass an issue's 'id' to '/bilibili/music-chart' for its songs.
+
+### `bilibili_music_track`
+
+Get a song on Bilibili. Returns one song with its artists, plays, chart positions and daily heat for the last 30 days or more. 'plays' counts the plays of all videos that use the song. An unknown song returns '404'.
+
+### `bilibili_music_videos`
+
+List videos that use a song. Returns the top videos that use one song. An unknown song returns an empty 'videos' array: Bilibili does not tell it apart from a song without videos.
 
 ### `bilibili_must_watch`
 
@@ -1364,9 +1532,73 @@ Get current popular Bilibili videos. Returns Bilibili's current popular videos i
 
 Get the current Bilibili all-site ranking. Returns the current Bilibili all-site video ranking in rank order. Each video has its 'rank', 'aid', 'title', 'url', 'cover', 'views', 'danmaku', 'replies', 'favorites', 'likes', 'duration_seconds', 'published_at', 'category' and 'creator' (name, 'mid', 'followers'). Takes no parameters.
 
+### `bilibili_related_videos`
+
+List videos related to a Bilibili video. Returns the up to 40 videos that Bilibili recommends next to one video. An unknown video returns '404'.
+
+### `bilibili_search_articles`
+
+Search Bilibili articles. Searches Bilibili articles (专栏) and notes by text, with a category filter. Each article has an 'id', 'title', 'summary', 'url', 'images', 'category', 'published_at' and 'stats'. At most 50 pages of 20 articles are available for any search.
+
+### `bilibili_search_creators`
+
+Search Bilibili creators. Searches Bilibili creators by name, with their follower count, level, verification and latest videos. 'user_type' 'uploader' keeps accounts with videos, 'ordinary' those without, and 'verified' those with an official badge. At most 50 pages of 20 creators are available for any search.
+
+### `bilibili_search_live`
+
+Search Bilibili live rooms. Returns the Bilibili live rooms that match a title or streamer name, with room_id, status, area and popularity for each result. 'rooms' finds rooms that are on air by title. 'streamers' finds streamers by name, on air or not. 'status' is 'live', 'replay' or 'offline'.
+
+### `bilibili_search_media`
+
+Search Bilibili anime and films. Returns the licensed anime, films, series and shows that match a title, with season_id, media_id, score and episodes for each result. 'anime' covers anime and Chinese animation. 'film' covers films, series, documentaries and shows. Pass 'season_id' to '/bilibili/media-season' for all episodes, or 'media_id' to '/bilibili/media-reviews'.
+
+### `bilibili_search_topics`
+
+Search Bilibili topics. Returns the Bilibili topics (话题) that match a name, with the id, view count and post count of each result. Pass 'next_cursor' back as 'cursor' while 'has_more' is 'true'.
+
+### `bilibili_search_videos`
+
+Search Bilibili videos. Searches Bilibili videos by text, with filters for length, category and upload date. Bilibili returns at most 50 pages of 20 videos for any search, so 'total' stops at 1000. Narrow the date range to reach more.
+
+### `bilibili_tag`
+
+Get a Bilibili tag. Returns one tag by name or id, with its description and counters. Give either 'name' or 'id', not both. An unknown tag returns '404'.
+
+### `bilibili_tag_videos`
+
+List videos with a Bilibili tag. Returns recent videos that carry one tag, with the tag itself and similar tags. An unknown tag returns '404'.
+
+### `bilibili_topic`
+
+Get a Bilibili topic. Returns one topic with its description, counters and the user who opened it. An unknown topic returns '404'.
+
+### `bilibili_topic_posts`
+
+List the posts under a topic. Returns the posts under one topic, hottest or newest first. Pass 'next_cursor' back as 'cursor' while 'has_more' is 'true'. A post can be a video, a picture post or an article; 'type' is Bilibili's name for it. A video post has a 'bvid'.
+
+### `bilibili_trending_searches`
+
+Get Bilibili trending searches. Returns what people search for on Bilibili right now, in Bilibili's order. 'pinned' holds the entries Bilibili places above the list. 'is_commercial' marks paid entries.
+
 ### `bilibili_vertical_home`
 
 Get Bilibili documentary, movie, TV, or variety home sections. Returns stable server-rendered editorial sections for one Bilibili vertical. Allowed category values: documentary, movie, tv, variety. Rotating feeds, pagination, account state, and streaming URLs are excluded.
+
+### `bilibili_video_danmaku`
+
+Get the danmaku of a Bilibili video. Returns the danmaku (comments that fly over the picture) of one video part. Each entry has the 'text', 'at_seconds' in the video, 'sent_at', 'mode', 'color' and 'font_size'. 'sender_hash' is Bilibili's anonymous sender id. 'mode' is 'scroll', 'bottom', 'top', 'reverse', 'positioned', 'code', 'advanced' or 'unknown'.
+
+### `bilibili_video_parts`
+
+List the parts of a Bilibili video. Returns every part of one video with its 'cid', title, length and picture size. Every video has at least one part. The 'cid' of a part is what '/bilibili/video-danmaku' needs. An unknown video returns '404'.
+
+### `bilibili_video_tags`
+
+List the tags of a Bilibili video. Returns the tags of one video, including its background music. A tag has an 'id', a 'name' and a 'type'. A music tag also has the 'music_id' for '/bilibili/music-track'. An unknown video returns '404'.
+
+### `bilibili_videos`
+
+Get Bilibili videos by id. Returns details and counters for up to 50 videos by BV or av id. Videos come back in the order asked for. Ids that Bilibili does not know are listed in 'missing'.
 
 ### `bilibili_weekly`
 
@@ -1402,7 +1634,7 @@ Search Bing news results. Returns Bing news search results for a query string. L
 
 ### `bing_search`
 
-Search Bing web results. Returns Bing web search results for a query string, including organic results, optional context panel data, related queries, people-also-ask questions, news modules, video modules, and page-based pagination. Empty optional blocks are omitted from the JSON response. Locale defaults to country=us and lang=en-us. Returns 503 on a genuine transport failure or challenge page. Bing occasionally serves a well-formed page whose results share no significant term with the query; when every attempt hits this, the response is still returned as 200 with data.low_confidence set to true (and the X-Low-Confidence header) instead of being withheld, so callers get Bing's real answer plus an honest signal to double-check it rather than nothing. Queries that use the site: operator (for example site:gov.hu) are not supported: Bing serves a bot-verification challenge for them, so they are rejected with 400 before any request is made. Use the DuckDuckGo (/api/v1/duckduckgo/search), Brave (/api/v1/brave/search), or Yahoo (/api/v1/yahoo-search/search) search endpoints for domain-restricted searches instead.
+Search Bing web results. Returns Bing web search results for a query string, including organic results, optional context panel data, related queries, people-also-ask questions, news modules, video modules, and page-based pagination. Empty optional blocks are omitted from the JSON response. Locale defaults to country=us and lang=en-us. Returns 503 on a genuine transport failure or challenge page. For multi-word queries Bing often returns a well-formed page that covers only part of the query; its results are returned as Bing sent them. Brave, DuckDuckGo and Yahoo search are more reliable for such queries. Queries that use the site: operator (for example site:gov.hu) are not supported: Bing serves a bot-verification challenge for them, so they are rejected with 400 before any request is made. Use the Brave (/api/v1/brave/search) or Yahoo (/api/v1/yahoo-search/search) search endpoints for domain-restricted searches instead.
 
 ### `bing_suggest`
 
@@ -3720,6 +3952,34 @@ Get matches at a Cricinfo venue. Returns upcoming fixtures and recent results li
 
 Get Cricinfo videos. Returns a bounded snapshot of Cricinfo's public video hub, including curated, trending, and genre-associated video metadata. Media files are not downloaded by the endpoint.
 
+### `crunchbase_acquisition`
+
+Get a Crunchbase acquisition live. Fetches an acquisition page from Crunchbase now and returns its public fields: acquirer, acquired organization, type, status, terms and news. The date and price are not included: Crunchbase hides them from visitors who are not signed in. For filtering many stored records use the crunchbase-acquisitions dataset.
+
+### `crunchbase_event`
+
+Get a Crunchbase event live. Fetches an event page from Crunchbase now and returns its public fields: type, dates, venue, categories, organizers, and the first speakers, sponsors, exhibitors and contestants with full counts. For filtering many stored records use the crunchbase-events dataset.
+
+### `crunchbase_filters`
+
+List Crunchbase filters and values. Lists, for each of the six Crunchbase page types, every dataset filter with its fixed values or where its values come from, the facet fields and the sort orders. Answered from a built-in list, without a request to Crunchbase.
+
+### `crunchbase_funding_round`
+
+Get a Crunchbase funding round live. Fetches a funding round page from Crunchbase now and returns its public fields: type, stage, funded organization, investors and lead investors. The date and amount are not included: Crunchbase hides them from visitors who are not signed in. For filtering many stored records use the crunchbase-funding-rounds dataset.
+
+### `crunchbase_hub`
+
+Get a Crunchbase hub live. Fetches a hub page from Crunchbase now and returns its public fields: description, categories, locations, size and totals, and the first trending profiles, companies, people, events and related hubs. For filtering many stored records use the crunchbase-hubs dataset.
+
+### `crunchbase_organization`
+
+Get a Crunchbase organization live. Fetches an organization page from Crunchbase now and returns its public fields: profile, headquarters, industries, IPO status, scores, funding round and investor counts, investors, acquisitions, team, similar companies, key events, website visits, IT spend, technology and patent counts, and news. Dates and amounts of funding are not included: Crunchbase hides them from visitors who are not signed in. For filtering many stored records use the crunchbase-organizations dataset.
+
+### `crunchbase_person`
+
+Get a Crunchbase person live. Fetches a person page from Crunchbase now and returns its public fields: profile, location, current and past jobs, board and advisor roles, education, personal investments, event appearances and social links. For filtering many stored records use the crunchbase-people dataset.
+
 ### `crunchyroll_browse`
 
 Browse the Crunchyroll catalogue. Returns one page of the Crunchyroll catalogue with every filter the site's browse pages send: sort order, content type, categories and sub-categories, simulcast season, sub/dub flags, audio and subtitle language and a title match. total is the full count for the filters; page with start and n.
@@ -4096,6 +4356,22 @@ Airbnb market density near a coordinate. Returns an aggregate geohash-grid densi
 
 Search the Airbnb markets dataset. Returns aggregate Airbnb short-term-rental market rollups from the dataset id enum value 'airbnb-markets'. Aggregate-only: each row is a market cell, never an individual listing. Thin cells are suppressed. group_by enum: 'country', 'market', 'admin1' (top subdivision), 'locality' (settlement), 'room_type' ('entire_place'/'private_room'/'hotel'/'shared_room'), 'property_type' (Airbnb's canonical listing type from the detail page). Enrichment-derived groupings include a 'coverage' object with the number and share of filtered listings carrying that dimension; the 20% minimum gate is not a completeness guarantee, and counts still describe classified rows only. Each cell also carries 'median_price_usd', the median nightly price converted to USD via an approximate dated FX snapshot, for cross-country comparison (combine with 'group_by=room_type' for median price by room type); 'guest_favorite_pct', the share of listings carrying the Guest Favorite badge (an observed lower bound, like 'superhost_pct'); and 'avg_person_capacity', the average guests a listing sleeps over the detail-page-enriched sample. Sort enum: 'listings_desc', 'superhost_pct_desc', 'rating_desc', 'key_asc'. Billing: this search costs 1 credit per record returned, with a minimum of 2 (an empty result costs 2, a full page of 100 costs 100).
 
+### `datasets_alt_card_sales_facets`
+
+Facet Alt card sales. Returns up to 50 count-sorted values of one field over the stored records that match the filters.
+
+### `datasets_alt_card_sales_history`
+
+Get one card's weekly sale prices. Summarizes one card's sales by week, oldest first: number of sales, low, median, high and average price in USD. Weeks without a sale are left out. Set grading_company and grade, because prices differ widely between grades. The record starts on 2026-09-20.
+
+### `datasets_alt_card_sales_item`
+
+Get one trading card sale. Returns one stored trading card sale by the id that search returns. An id that is not stored returns 404.
+
+### `datasets_alt_card_sales_search`
+
+Search Alt card sales. Searches sold trading cards as recorded by Alt across eBay, Fanatics Collect, CardHobby, Alt, Pristine Auction, Goldin, Heritage, MySlabs and Veriswap. The record starts on 2026-09-20 and keeps each sale after Alt's own 90-day window drops it. New sales usually arrive 1 to 4 days after the sale.
+
 ### `datasets_antibot_domains_facets`
 
 Discover Anti-bot Adoption Index values. Returns up to 50 count-sorted buckets for one field of the Anti-bot Adoption Index, honoring the same filters as search and pinned to the same run. Facet enum: 'vendor', 'kind', 'category', 'confidence', 'enforcement', 'block_reason', 'primary_vendor', 'difficulty_band', 'captcha_types', 'vm_vendor', 'page_type', 'run_id'. 'run_id' lists the published scan runs (test and partial scans are not served) and ignores the run_id filter.
@@ -4164,6 +4440,18 @@ Get one stored app-chart ranking. Retrieves one daily App Store or Google Play c
 
 Search the app-charts dataset. Searches daily top-chart snapshots from the iOS App Store and Google Play (one document per chart × snapshot × rank). Category charts share their collection id with the overall chart, so pass 'overall=true' to read an overall chart. With no 'date' the latest snapshot is returned (today's chart); pair 'app_id' with 'sort=date_desc' for an app's rank over time. Store enum: 'ios', 'android'. Chart type enum: 'top_free', 'top_paid', 'top_grossing', 'new'. Platform enum (Apple device platforms, ios charts only): 'phone', 'pad', 'mac'. Sort enum: 'rank', 'rank_desc', 'date_desc'. Billing: this search costs 1 credit per record returned, with a minimum of 2 (an empty result costs 2, a full page of 100 costs 100).
 
+### `datasets_apps_editorial_facets`
+
+Facet App Store editorial placements. Returns up to 50 count-sorted values of one field over the stored records that match the filters.
+
+### `datasets_apps_editorial_item`
+
+Get one App Store editorial placement. Returns one stored App Store editorial placement by the id that search returns. An id that is not stored returns 404.
+
+### `datasets_apps_editorial_search`
+
+Search App Store editorial placements. Searches a daily record of the App Store's editorial pages: what Apple placed on the main page, the Arcade page and the category pages, in 15 countries on 6 device types, since 2026-07-24. Each record is one item on one shelf on one day. Pages that Apple personalizes are not covered.
+
 ### `datasets_apps_facets`
 
 Discover values in the apps dataset. Returns up to 50 allowlisted app-facet buckets ordered by count, using the same filters as 'datasets_apps_search'. Page and page_size do not change the aggregation. Facet enum: 'store', 'platforms', 'category', 'country', 'developer', 'free'. Store enum: 'ios', 'android', 'both'. Platform enum: 'phone', 'pad', 'tablet', 'mac', 'tv', 'chromebook', 'watch', 'vision', 'xr', 'car', 'windows'.
@@ -4187,6 +4475,18 @@ Search the app-reviews dataset. Searches user reviews from the iOS App Store and
 ### `datasets_apps_search`
 
 Search the apps-intelligence dataset. Searches resolved iOS App Store and Google Play apps stored in a search index. Store enum: 'ios', 'android', 'both'. Platform enum: 'phone', 'pad', 'tablet', 'mac', 'tv', 'chromebook', 'watch', 'vision', 'xr', 'car', 'windows' (iOS device values: phone, pad, mac, tv, watch, vision; Android values: phone, tablet, tv, chromebook, watch, xr, car, windows). Sort enum: 'relevance', 'rating_desc', 'reviews_desc', 'installs_desc', 'updated_at_desc', 'popularity_desc'. Billing: this search costs 1 credit per record returned, with a minimum of 2 (an empty result costs 2, a full page of 100 costs 100).
+
+### `datasets_audible_audiobooks_facets`
+
+Facet stored Audible audiobooks. Returns up to 50 count-sorted buckets for one field over the stored Audible titles that match the filters. A title can have several categories, authors and narrators, so those buckets overlap.
+
+### `datasets_audible_audiobooks_item`
+
+Get a stored Audible audiobook. Returns one stored Audible US catalog title by ASIN: title, authors, narrators, series, categories, publisher, release date, runtime, language, format, availability, ratings and US list price. The record is a periodic observation, not a live lookup; 'last_seen_at' says when it was read. An ASIN that is not stored returns 404.
+
+### `datasets_audible_audiobooks_search`
+
+Search stored Audible audiobooks. Searches stored Audible US catalog titles by keyword, author, narrator, series, publisher, category, language, format, availability, rating, runtime, US list price and release date. Coverage is a growing part of the Audible US catalog, not all of it. Records are periodic observations, not live lookups; inspect 'last_seen_at'.
 
 ### `datasets_bbb_businesses_facets`
 
@@ -4235,6 +4535,18 @@ Get a Box Office Mojo title from the dataset. Returns one Box Office Mojo datase
 ### `datasets_boxofficemojo_search`
 
 Search the Box Office Mojo dataset. Searches theatrical box-office records from Box Office Mojo charts and title pages. Filter by title id, year, franchise/brand/genre, gross band, lifetime top-1000 membership, hydration status, and worldwide/domestic gross ranges. Sort enum: 'relevance', 'worldwide_desc', 'domestic_desc', 'peak_worldwide_desc', 'lifetime_rank_asc', 'year_desc', 'year_asc'. gross_band enum: 'under_50m', '50_100m', '100_250m', '250_500m', '500m_1b', 'over_1b'. Billing: this search costs 1 credit per record returned, with a minimum of 2 (an empty result costs 2, a full page of 100 costs 100).
+
+### `datasets_boxofficemojo_weekends_facets`
+
+Facet box office weekends. Returns up to 50 count-sorted values of one field over the stored records that match the filters.
+
+### `datasets_boxofficemojo_weekends_item`
+
+Get one box office weekend. Returns one stored box office weekend by the id that search returns. An id that is not stored returns 404.
+
+### `datasets_boxofficemojo_weekends_search`
+
+Search box office weekends. Searches weekend box office charts for the US and Canada since 1982, one record per film and weekend, with rank, gross, theaters, change from the week before, total to date and distributor. From public Box Office Mojo charts, updated every Monday.
 
 ### `datasets_chrome_extensions_changes`
 
@@ -4308,29 +4620,113 @@ Get one stored TikTok creator. Retrieves one public TikTok creator profile by 'c
 
 Search the TikTok creators dataset. Searches TikTok creators stored in a search index (one document per creator), with follower counts, verified status, niche, and engagement. Deleted and private accounts are excluded by default; set 'include_inactive=true' to include them for historical lookups. Sort enum: 'followers_desc', 'engagement_desc', 'engagement_qualified_desc', 'likes_desc', 'relevance'. Coverage note: 'followers_desc', 'likes_desc', and 'relevance' are backed by profile fields present across the full dataset; the post-level engagement metrics ('engagement_rate', 'avg_views', and the nested 'post_stats' object) and the 'engagement_desc'/'engagement_qualified_desc' sorts are currently populated for a growing subset of creators, prioritizing the highest-reach accounts. Creators without these metrics are still returned but sort last under 'engagement_desc' and omit those fields; 'engagement_qualified_desc' excludes them outright (they cannot clear its floors). 'engagement_desc' ranks by raw 'engagement_rate' with no eligibility floor — it surfaces a real stale-record + ratio-by-design trap: an account whose last real post was years ago can still carry an unrealistic rate computed from a handful of old posts. 'engagement_qualified_desc' is the same metric restricted to creators with a recent post ('last_post_at' within 90 days), a minimum reach ('avg_views >= 10000') and sample size ('post_stats.sampled_posts >= 10'), and a sanity ceiling ('engagement_rate <= 50%') — use this, not the raw sort, for a "best engagement" leaderboard. Sound fields: 'post_stats.top_sounds' holds only a creator's FIVE most-used sounds from the sampled posts, ranked by use count with ties broken by lowest 'music_id', so it is a top-5 view and not the creator's full sound list; 'post_stats.distinct_sounds' gives the true number of different sounds the sample used. Use each sound's 'original' boolean to tell TikTok-generated original audio from catalogue tracks - do NOT infer it from the title, because TikTok localizes the original-audio label ('sonido original', 'som original', 'оригинальный звук', and at least fifteen more), so a title match silently reclassifies original audio as named tracks. Billing: this search costs 1 credit per record returned plus 1 more credit for each returned record that includes an email, with a minimum of 2 (an empty result costs 2; a full page of 100 with no emails costs 100, and a full page with an email on every row costs 200). You are charged for what comes back, but your balance must cover the worst case for the requested 'page_size'.
 
+### `datasets_crunchbase_acquisitions_facets`
+
+Discover Crunchbase acquisitions dataset values. Counts stored records by one field of the Crunchbase acquisitions dataset, honoring the same filters as search. Empty values are not counted. Returns the 50 most frequent values by default and up to 1000 with limit; order=value_asc with after pages through every value.
+
+### `datasets_crunchbase_acquisitions_item`
+
+Get one stored Crunchbase acquisition. Returns one stored public Crunchbase acquisition by its permalink, such as 'salesforce-acquires-slack--0e592b9b'. The record adds linked news to the fields of search. Prices and announcement dates are not included, because the page hides them from signed-out visitors. A permalink that was never collected returns 404. This does not perform a live lookup; inspect crawled_at.
+
+### `datasets_crunchbase_acquisitions_search`
+
+Search the Crunchbase acquisitions dataset. Searches stored public Crunchbase acquisition pages: the acquiring and the acquired organization with their descriptions, acquisition type, what became of the acquired organization, deal status and payment terms. Prices and announcement dates are not included, because the page hides them from signed-out visitors. Linked news is on the item route. Coverage grows over time and rows are periodic snapshots, not a live lookup; inspect crawled_at. Exact filters take the values returned by the facets route or Crunchbase permalinks. Billing: this search costs 1 credit per record returned, with a minimum of 2.
+
+### `datasets_crunchbase_changes_facets`
+
+Discover Crunchbase Changes dataset values. Counts stored records by one field of the Crunchbase Changes dataset, honoring the same filters as search. Empty values are not counted. Returns the 50 most frequent values by default and up to 1000 with limit; order=value_asc with after pages through every value.
+
+### `datasets_crunchbase_changes_item`
+
+Get one stored Crunchbase change. Returns one stored change by the 'id' returned by search. It has the same fields as search. An unknown id returns 404. This does not perform a live lookup.
+
+### `datasets_crunchbase_changes_search`
+
+Search the Crunchbase Changes dataset. Searches changes that were found between two crawls of the same Crunchbase organization or person: funding rounds, last funding type, investors, acquisitions, headcount, operating and IPO status, acquirer, name, website and location, and a person's job and investments. Each record is one field with its old and new value. Rows are stored records, not a live lookup; inspect crawled_at. Exact filters take the values returned by the facets route or Crunchbase permalinks. Billing: this search costs 1 credit per record returned, with a minimum of 2.
+
+### `datasets_crunchbase_events_facets`
+
+Discover Crunchbase events dataset values. Counts stored records by one field of the Crunchbase events dataset, honoring the same filters as search. Empty values are not counted. Returns the 50 most frequent values by default and up to 1000 with limit; order=value_asc with after pages through every value.
+
+### `datasets_crunchbase_events_item`
+
+Get one stored Crunchbase event. Returns one stored public Crunchbase event by its permalink, such as 'ai4-2026'. The record adds the first speakers, sponsors, exhibitors and contestants with their job or description, the Crunchbase hubs that list the event, and linked news. A permalink that was never collected returns 404. This does not perform a live lookup; inspect crawled_at.
+
+### `datasets_crunchbase_events_search`
+
+Search the Crunchbase events dataset. Searches stored public Crunchbase event pages: conferences, meetups, demo days and competitions with event type, categories, organizers, dates, venue, location, website and registration link, and the numbers of speakers, sponsors, exhibitors and contestants. The lists of speakers, sponsors, exhibitors, contestants, hubs and news are on the item route. Coverage grows over time and rows are periodic snapshots, not a live lookup; inspect crawled_at. Exact filters take the values returned by the facets route or Crunchbase permalinks. Billing: this search costs 1 credit per record returned, with a minimum of 2.
+
+### `datasets_crunchbase_funding_rounds_facets`
+
+Discover Crunchbase funding rounds dataset values. Counts stored records by one field of the Crunchbase funding rounds dataset, honoring the same filters as search. Empty values are not counted. Returns the 50 most frequent values by default and up to 1000 with limit; order=value_asc with after pages through every value.
+
+### `datasets_crunchbase_funding_rounds_item`
+
+Get one stored Crunchbase funding round. Returns one stored public Crunchbase funding round by its permalink, such as 'anthropic-corporate-round--7cc8bd0d'. The record adds linked news to the fields of search. Amounts are not included, because the page hides them from signed-out visitors; announced_on is known for some rounds. A permalink that was never collected returns 404. This does not perform a live lookup; inspect crawled_at.
+
+### `datasets_crunchbase_funding_rounds_search`
+
+Search the Crunchbase funding rounds dataset. Searches stored public Crunchbase funding round pages: round type and stage, the funded organization, the number of investors and partners, the first 10 investors with their partners, and the lead investors. Amounts are not included, because the page hides them from signed-out visitors; announced_on is known for some rounds. Linked news is on the item route. Coverage grows over time and rows are periodic snapshots, not a live lookup; inspect crawled_at. Exact filters take the values returned by the facets route or Crunchbase permalinks. Billing: this search costs 1 credit per record returned, with a minimum of 2.
+
+### `datasets_crunchbase_hubs_facets`
+
+Discover Crunchbase hubs dataset values. Counts stored records by one field of the Crunchbase hubs dataset, honoring the same filters as search. Empty values are not counted. Returns the 50 most frequent values by default and up to 1000 with limit; order=value_asc with after pages through every value.
+
+### `datasets_crunchbase_hubs_item`
+
+Get one stored Crunchbase hub. Returns one stored public Crunchbase hub by its permalink, such as 'sequoia-capital-portfolio-companies'. The record adds the first 5 rows of each list on the page: trending organizations, top investors, top and recent funding rounds, acquisitions, investments, people, events, funds, portfolio and exits, and linked news. A permalink that was never collected returns 404. This does not perform a live lookup; inspect crawled_at.
+
+### `datasets_crunchbase_hubs_search`
+
+Search the Crunchbase hubs dataset. Searches stored public Crunchbase hub pages. A hub is a list of companies or investors that share a trait, such as an investor's portfolio, a category or a location, with statistics: number of organizations, founders and people, funding rounds and total funding, investors, acquisitions, IPO totals, and exits and funds on investor hubs. The lists of trending organizations, top investors, rounds, people and events are on the item route. Coverage grows over time and rows are periodic snapshots, not a live lookup; inspect crawled_at. Exact filters take the values returned by the facets route or Crunchbase permalinks. Billing: this search costs 1 credit per record returned, with a minimum of 2.
+
+### `datasets_crunchbase_news_facets`
+
+Discover Crunchbase News dataset values. Counts stored records by one field of the Crunchbase News dataset, honoring the same filters as search. Empty values are not counted. Returns the 50 most frequent values by default and up to 1000 with limit; order=value_asc with after pages through every value.
+
+### `datasets_crunchbase_news_item`
+
+Get one stored Crunchbase News article. Returns one stored Crunchbase News article by its permalink, the last part of its URL, such as 'venture-funding-startups-2026-charts-data'. The record adds the article text, one entry per paragraph, heading or list item. An unknown permalink returns 404. This does not perform a live lookup.
+
+### `datasets_crunchbase_news_search`
+
+Search the Crunchbase News dataset. Searches stored articles of Crunchbase News (news.crunchbase.com): headline, summary, authors, sections, tags, publication and change time, image, and the Crunchbase organizations and people that the article links to. The article text is on the item route. Rows are stored records, not a live lookup; inspect crawled_at. Exact filters take the values returned by the facets route or Crunchbase permalinks. Billing: this search costs 1 credit per record returned, with a minimum of 2.
+
 ### `datasets_crunchbase_organizations_facets`
 
-Discover Crunchbase organizations dataset values. Returns up to 50 count-sorted values for one field of the Crunchbase organizations dataset, honoring the same filters as search. Empty values are not counted. company_type merges the stored spellings For Profit and For-profit into For-profit.
+Discover Crunchbase organizations dataset values. Counts stored records by one field of the Crunchbase organizations dataset, honoring the same filters as search. Empty values are not counted. company_type merges the stored spellings For Profit and For-profit into For-profit. Returns the 50 most frequent values by default and up to 1000 with limit; order=value_asc with after pages through every value.
 
 ### `datasets_crunchbase_organizations_item`
 
-Get one stored Crunchbase organization. Returns one stored public Crunchbase organization profile by its Crunchbase permalink, such as 'airbnb'. A permalink that was never collected returns 404. This does not perform a live lookup; inspect crawled_at.
+Get one stored Crunchbase organization. Returns one stored public Crunchbase organization profile by its Crunchbase permalink, such as 'airbnb', with its investors, funding rounds, acquisitions, investments, team, advisors, similar companies, sub-organizations, key events and scores when the profile was collected after they were added in late December 2026. Dates and amounts of rounds are not available. A permalink that was never collected returns 404. This does not perform a live lookup; inspect crawled_at.
 
 ### `datasets_crunchbase_organizations_search`
 
-Search the Crunchbase organizations dataset. Searches stored public Crunchbase organization profiles: name, legal name, description, website, contact e-mail and phone, headquarters, industries, employee range, operating status, last funding type, stock symbol, rank, founders and social links. Coverage grows over time and rows are periodic snapshots, not a live lookup; inspect crawled_at. Exact filters take the values returned by the facets route. Billing: this search costs 1 credit per record returned, with a minimum of 2.
+Search the Crunchbase organizations dataset. Searches stored public Crunchbase organization profiles: name, legal name, description, website, contact e-mail and phone, headquarters, industries, employee range, operating status, last funding type, stock symbol, rank, founders and social links, and on recently collected profiles IPO status, growth and heat scores, acquirer, counts, website visits, IT spend and technology counts. The item route adds the lists: investors, funding rounds, acquisitions, investments, team, advisors, similar companies, sub-organizations, key events, interest topics, exits and news. Coverage grows over time and rows are periodic snapshots, not a live lookup; inspect crawled_at. Exact filters take the values returned by the facets route. Billing: this search costs 1 credit per record returned, with a minimum of 2.
 
 ### `datasets_crunchbase_people_facets`
 
-Discover Crunchbase people dataset values. Returns up to 50 count-sorted values for one field of the Crunchbase people dataset, honoring the same filters as search. Empty values are not counted.
+Discover Crunchbase people dataset values. Counts stored records by one field of the Crunchbase people dataset, honoring the same filters as search. Empty values are not counted. Returns the 50 most frequent values by default and up to 1000 with limit; order=value_asc with after pages through every value.
 
 ### `datasets_crunchbase_people_item`
 
-Get one stored Crunchbase person. Returns one stored public Crunchbase person profile by its Crunchbase permalink, such as 'brian-chesky'. A permalink that was never collected returns 404. This does not perform a live lookup; inspect crawled_at.
+Get one stored Crunchbase person. Returns one stored public Crunchbase person profile by its Crunchbase permalink, such as 'brian-chesky'. The record adds partner investments, exits and recent funding rounds with their announcement day to the fields of search, on profiles collected after they were added in late December 2026. A permalink that was never collected returns 404. This does not perform a live lookup; inspect crawled_at.
 
 ### `datasets_crunchbase_people_search`
 
 Search the Crunchbase people dataset. Searches stored public Crunchbase person profiles: name, bio, primary job and organization, location, gender, current and past jobs, board and advisor roles, education, investments, rank and social links. Coverage grows over time and rows are periodic snapshots, not a live lookup; inspect crawled_at. Exact filters take the values returned by the facets route. The person rank (cb_rank) is unreliable and cannot be sorted on; investor_type, investor_stage and number_of_exits are not populated yet. Billing: this search costs 1 credit per record returned, with a minimum of 2.
+
+### `datasets_crunchbase_unicorns_facets`
+
+Discover Crunchbase Unicorns dataset values. Counts stored records by one field of the Crunchbase Unicorns dataset, honoring the same filters as search. Empty values are not counted. Returns the 50 most frequent values by default and up to 1000 with limit; order=value_asc with after pages through every value.
+
+### `datasets_crunchbase_unicorns_item`
+
+Get one stored unicorn board company. Returns one stored company of the Crunchbase unicorn boards by its Crunchbase organization permalink, such as 'databricks'. It has the same fields as search. An unknown permalink returns 404. This does not perform a live lookup.
+
+### `datasets_crunchbase_unicorns_search`
+
+Search the Crunchbase Unicorns dataset. Searches the companies on the two Crunchbase unicorn boards: 'unicorn' lists private companies valued at $1 billion or more, 'emerging_unicorn' those from $500 million to $1 billion. Each record has the latest post-money valuation, total equity funding, some lead investors, country and continent, and the day we first saw the company on its board. Rows are stored records, not a live lookup; inspect crawled_at. Exact filters take the values returned by the facets route or Crunchbase permalinks. Billing: this search costs 1 credit per record returned, with a minimum of 2.
 
 ### `datasets_deadweb_domains_facets`
 
@@ -4375,6 +4771,18 @@ Get a Facebook Page from the dataset. Returns one public Facebook Page contact r
 ### `datasets_facebook_pages_search`
 
 Search the Facebook Pages dataset. Searches public Facebook Page contact records stored in a search index — website, email, phone, WhatsApp, category, follower count and like count, discovered through business-search enumeration, domain-scoped scans, Wikidata seeding and creator profile links, then hydrated from each Page's public About tab. Most Pages no longer show likes, so 'followers' is the audience size; it is filled as Pages are hydrated or refreshed, and Pages without it yet are left out of follower filters and sort last. Sort enum: 'relevance', 'likes_desc', 'likes_asc', 'followers_desc', 'followers_asc', 'hydrated_at_desc', 'hydrated_at_asc'. Billing: this search costs 1 credit per record returned, with a minimum of 2 (an empty result costs 2, a full page of 100 costs 100).
+
+### `datasets_fanaticscollect_card_sales_facets`
+
+Facet Fanatics Collect sales. Returns up to 50 count-sorted values of one field over the stored records that match the filters.
+
+### `datasets_fanaticscollect_card_sales_item`
+
+Get one Fanatics Collect sale. Returns one stored Fanatics Collect sale by the id that search returns. An id that is not stored returns 404.
+
+### `datasets_fanaticscollect_card_sales_search`
+
+Search Fanatics Collect sales. Searches items sold on Fanatics Collect, formerly PWCC, from 2008 to now: trading cards, plus some comics, coins, tickets and sealed boxes. New sales are added daily. Older years are still being filled in, so counts by year are not complete.
 
 ### `datasets_gab_accounts_facets`
 
@@ -4456,6 +4864,18 @@ Search nearby stored Google Maps businesses. Searches stored Google Maps busines
 
 Search stored Google Maps businesses. Searches Google Maps business records stored in a search index. Sort enum: 'relevance', 'updated_at_desc', 'rating_desc', 'review_count_desc', 'distance_asc'. 'category' is the exact Google Maps category label returned for the business locale; it can be localized, non-ASCII, or contain punctuation, so use the category facet to discover exact filter values. A 'rating' of 'null' means no aggregate rating is available. A 'review_count' of 'null' means Google did not return a count; numeric '0' means Google confirmed zero reviews. 'rating_desc' sorts unrated businesses last, and 'min_rating' above 0 excludes them. Use 'has_geo=false' to isolate locationless service-area businesses (which have a 'null' 'geo'). A 'permanently_closed' of 'true' means Google marks the business permanently closed; 'false' means a crawl confirmed it does not; 'null' means the business has not been status-checked since capture shipped on 2026-08-31 and is UNKNOWN, not open — so any total computed from this dataset includes an unknown number of closed businesses. Use 'permanently_closed=false' to exclude the confirmed-closed ones. 'emails' lists the business's email addresses, each with 'status' ('verified', 'risky', 'unverified', 'invalid'), 'type' ('personal', 'role', 'generic'), 'source' ('website', 'overture', 'foursquare', 'open_places', 'facebook'), 'source_page' for website addresses and 'match' ('link', 'phone', 'domain') for facebook ones; Google Maps shows no email, so these come from the business website, the open-places match or a matched Facebook page. 'emails_checked_at' is 'null' when the business has not been checked for emails yet (checking is rolling out, United States first), so an absent 'emails' with a null 'emails_checked_at' means unknown, not none. Addresses whose 'source' is 'overture', 'foursquare' or 'open_places' come from the open-places datasets Overture Maps Places (CDLA-Permissive-2.0, CC0 or Apache-2.0 depending on the underlying source) and Foursquare OS Places (Apache-2.0): if you redistribute them, credit the Overture Maps Foundation and include Foursquare's NOTICE (https://opensource.foursquare.com/places-notice-txt/). Use 'has_email' / 'has_verified_email' to keep only businesses with one. Billing: this search costs 1 credit per record returned, with a minimum of 2 (an empty result costs 2, a full page of 100 costs 100). With 'has_email=true' or 'has_verified_email=true' it costs 2 credits per record returned, minimum 2 (a full page of 100 costs 200).
 
+### `datasets_h1b_sponsors_facets`
+
+Facet H-1B sponsors. Returns up to 50 count-sorted values of one field over the stored records that match the filters.
+
+### `datasets_h1b_sponsors_item`
+
+Get one H-1B sponsor. Returns one stored H-1B sponsor by the id that search returns. An id that is not stored returns 404.
+
+### `datasets_h1b_sponsors_search`
+
+Search H-1B sponsors. Searches US employers by the labor condition applications they filed for H-1B, H-1B1 and E-3 workers, with filed, certified, denied and withdrawn counts, visa types, work locations, job categories, occupations and offered yearly pay. Built from US Department of Labor disclosure files for the latest four fiscal years, refreshed quarterly.
+
 ### `datasets_housing_markets_facets`
 
 Facet the US housing markets dataset. Returns terms aggregation counts for the housing markets dataset. Facet enum: 'region_type', 'state_code', 'property_type', 'parent_metro', 'parent_metro_code', 'income_vintage', 'is_latest', 'period_begin'. region_type enum: 'national', 'metro', 'county', 'city', 'zip'. property_type enum: 'All Residential', 'Single Family Residential', 'Condo/Co-op', 'Townhouse', 'Multi-Family (2-4 Unit)', 'Single Units Only'.
@@ -4470,11 +4890,11 @@ Search the US housing markets dataset. Searches monthly Redfin housing-market st
 
 ### `datasets_instagram_users_facets`
 
-Facet the Instagram users dataset. Returns value counts for the Instagram users dataset by the required 'facet': 'is_verified', 'is_business_account', 'has_bio', 'has_external_url', 'category_name' or 'source_tier'. The counts follow the search filters, including follower ranges and creation dates, and cover up to 50 values.
+Facet the Instagram users dataset. Returns value counts for the Instagram users dataset by the required 'facet': 'is_verified', 'is_business_account', 'has_bio', 'has_external_url', 'category_name', 'source_tier', 'country', 'state' or 'city'. The counts follow the search filters, including follower ranges and creation dates, and cover up to 50 values, or 300 for 'country', 'state' and 'city'.
 
 ### `datasets_instagram_users_item`
 
-Get an Instagram user from the dataset. Returns one Instagram user from the dataset by 'username', with or without a leading @, matched case-insensitively. The record has full name, biography, external URL, avatar, verified and business flags, category, followers, following, posts and follower-to-following ratio. An unknown user returns 404.
+Get an Instagram user from the dataset. Returns one Instagram user from the dataset by 'username', with or without a leading @, matched case-insensitively. The record has full name, biography, external URL, avatar, verified and business flags, category, followers, following, posts and follower-to-following ratio. 'unavailable_since' is set when Instagram no longer shows the profile; the other fields are then the last values seen. An unknown user returns 404.
 
 ### `datasets_instagram_users_search`
 
@@ -4482,7 +4902,7 @@ Search the Instagram users dataset. Searches public Instagram user profiles stor
 
 ### `datasets_jobs_companies`
 
-Find which companies are hiring. Searches the discovered company board registry — which companies are hiring, on which ATS (or, for the 6 single-company big-tech providers, which platform), with how many open roles. Set sponsors_visa=true to keep companies with certified employer filings in recent public U.S. Department of Labor LCA disclosure data. This is company-level historical evidence, not a guarantee for a specific role or candidate. provider enum: 'greenhouse', 'lever', 'ashby', 'workday', 'smartrecruiters', 'workable', 'recruitee', 'rippling', 'personio', 'teamtailor', 'oracle', 'ukg', 'icims', 'eightfold', 'gem', 'pinpoint', 'amazon-jobs', 'apple-jobs', 'google-jobs', 'meta-jobs', 'tesla-jobs', 'breezy', 'jazzhr', 'phenom', 'ibm-jobs', 'adp', 'successfactors', 'talentbrew', 'bamboohr', 'ycombinator', 'paylocity', 'jobvite', 'dover', 'avature', 'dayforce', 'gupy', 'jobtech', 'arbeitsagentur', 'usajobs', 'jobbank', 'arbeidsplassen', 'tyomarkkinatori', 'jobroom', 'mycareersfuture', 'workforceaustralia', 'mpsv', 'eures', 'findajob', 'hellowork', 'work24', 'dpsa', 'mymsd', 'buscadordeempleo', 'karirhub', 'ncs', 'taiwanjobs', 'iskur', 'hkies', 'neaims', 'bne', 'inpa', 'computrabajo', 'jobtopgun', 'beisen', 'mcloud', 'mercedes-jobs', 'tencent-jobs', 'baidu-jobs', 'feishu', 'moka', 'attrax', 'talentlink', 'kakao-jobs', 'myjobshop', 'tiktok-jobs', 'alibaba-jobs', 'lanl-jobs', 'workwithindies', 'hrmos', 'mihoyo-jobs', 'gamejob', 'gr8people', 'ttcportals', 'netease-jobs', 'smilegate-jobs', 'netmarble-jobs', 'webtoon-jobs', 'gamesworkshop-jobs', 'herp', 'vng-jobs', 'ravensburger-jobs', 'jobcan', 'cornerstone', 'sea-jobs', 'garena-jobs', 'pageup', 'paycom', 'softgarden', 'dvinci', 'paradox', 'applitrack', 'nelex', 'fountain', 'harri', 'kuaishou-jobs', 'trip-jobs', 'naver-jobs', 'greetinghr', 'taleo', 'taleobe', 'neogov'. status enum: 'active', 'empty', 'gone', 'blocked', 'pending', 'invalid'. sort enum: 'open_desc', 'company_asc', 'crawled_desc'. Billing: this endpoint costs 1 credit per 10 records returned, rounded up, with a minimum of 1 (up to 10 records cost 1, a full page of 100 costs 10).
+Find which companies are hiring. Searches the discovered company board registry — which companies are hiring, on which ATS (or, for the 6 single-company big-tech providers, which platform), with how many open roles. Set sponsors_visa=true to keep companies with certified employer filings in recent public U.S. Department of Labor LCA disclosure data. This is company-level historical evidence, not a guarantee for a specific role or candidate. provider enum: 'greenhouse', 'lever', 'ashby', 'workday', 'smartrecruiters', 'workable', 'recruitee', 'rippling', 'personio', 'teamtailor', 'oracle', 'ukg', 'icims', 'eightfold', 'gem', 'pinpoint', 'amazon-jobs', 'apple-jobs', 'google-jobs', 'meta-jobs', 'tesla-jobs', 'breezy', 'jazzhr', 'phenom', 'ibm-jobs', 'adp', 'successfactors', 'talentbrew', 'bamboohr', 'ycombinator', 'paylocity', 'jobvite', 'dover', 'avature', 'dayforce', 'gupy', 'jobtech', 'arbeitsagentur', 'usajobs', 'jobbank', 'arbeidsplassen', 'tyomarkkinatori', 'jobroom', 'mycareersfuture', 'workforceaustralia', 'mpsv', 'eures', 'findajob', 'hellowork', 'work24', 'dpsa', 'mymsd', 'buscadordeempleo', 'karirhub', 'ncs', 'taiwanjobs', 'iskur', 'kariyer', 'isinolsun', 'hkies', 'neaims', 'bne', 'inpa', 'computrabajo', 'jobtopgun', 'youthall', 'secretcv', 'ilangovtr', 'yenibiris', 'beisen', 'mcloud', 'mercedes-jobs', 'tencent-jobs', 'baidu-jobs', 'feishu', 'moka', 'attrax', 'talentlink', 'kakao-jobs', 'myjobshop', 'tiktok-jobs', 'alibaba-jobs', 'lanl-jobs', 'workwithindies', 'hrmos', 'mihoyo-jobs', 'gamejob', 'gr8people', 'ttcportals', 'netease-jobs', 'smilegate-jobs', 'netmarble-jobs', 'webtoon-jobs', 'gamesworkshop-jobs', 'herp', 'vng-jobs', 'ravensburger-jobs', 'tenet-jobs', 'check24-jobs', 'jobcan', 'cornerstone', 'sea-jobs', 'garena-jobs', 'pageup', 'paycom', 'softgarden', 'dvinci', 'paradox', 'brassring', 'applitrack', 'nelex', 'fountain', 'harri', 'kuaishou-jobs', 'trip-jobs', 'naver-jobs', 'greetinghr', 'taleo', 'taleobe', 'neogov', 'eleman'. status enum: 'active', 'empty', 'gone', 'blocked', 'pending', 'invalid'. sort enum: 'open_desc', 'company_asc', 'crawled_desc'. industry is the employer's industry group, absent when the employer is not known surely. industry enum: 'aerospace_defense', 'automotive', 'business_services', 'construction_engineering', 'consumer_goods', 'consumer_services', 'education', 'electronics', 'energy_utilities', 'finance_insurance', 'food_agriculture', 'government', 'healthcare', 'hospitality_travel', 'industrial_manufacturing', 'media_entertainment', 'nonprofit', 'pharma_medical', 'real_estate', 'retail_wholesale', 'staffing_recruiting', 'technology', 'telecommunications', 'transportation_logistics'. Billing: this endpoint costs 1 credit per 10 records returned, rounded up, with a minimum of 1 (up to 10 records cost 1, a full page of 100 costs 10).
 
 ### `datasets_jobs_company_item`
 
@@ -4490,7 +4910,7 @@ Get a single company by board id. Returns one discovered company board by its da
 
 ### `datasets_jobs_facets`
 
-Facet the jobs dataset (hiring market aggregates). Aggregations over all open postings: top companies hiring, breakdown by provider (every provider filterable via /datasets/jobs/search's 'provider' param), department, location, country (ISO 3166-1 alpha-2 of the posting's location), employment type, skill, benefit, education, security clearance, seniority, and ESCO/ISCO job family, plus the remote share — a live hiring-market snapshot. Seniority uses one mutually exclusive value: 'entry', 'mid', or 'senior'; ambiguous occupations are omitted from job-family buckets. Facets omit copies marked 'duplicate_of', including national-board, EURES and UKG sibling-board copies.
+Facet the jobs dataset (hiring market aggregates). Aggregations over all open postings: top companies hiring, breakdown by provider (every provider filterable via /datasets/jobs/search's 'provider' param), department, location, country (ISO 3166-1 alpha-2 of the posting's location), employment type, skill, benefit, education, security clearance, seniority, and ESCO/ISCO job family, plus the remote share — a live hiring-market snapshot. Seniority uses one mutually exclusive value: 'entry', 'mid', or 'senior'; ambiguous occupations are omitted from job-family buckets. Facets omit copies marked 'duplicate_of', including national-board, EURES and UKG sibling-board copies. by_industry counts postings by the industry group of the employer; only employers' own career boards have one, and only when the employer is known surely, so its counts add up to less than total_open. industry counts only the postings of one group, so top_companies then lists that industry's largest employers. industry enum: 'aerospace_defense', 'automotive', 'business_services', 'construction_engineering', 'consumer_goods', 'consumer_services', 'education', 'electronics', 'energy_utilities', 'finance_insurance', 'food_agriculture', 'government', 'healthcare', 'hospitality_travel', 'industrial_manufacturing', 'media_entertainment', 'nonprofit', 'pharma_medical', 'real_estate', 'retail_wholesale', 'staffing_recruiting', 'technology', 'telecommunications', 'transportation_logistics'.
 
 ### `datasets_jobs_item`
 
@@ -4498,11 +4918,11 @@ Get a single posting from the jobs dataset. Returns one crawled job posting by i
 
 ### `datasets_jobs_nearby`
 
-Find postings near a coordinate. Finds crawled job postings within 'radius_km' of a 'lat'/'lon', nearest first. Only geocoded postings participate (the geo-enrich worker back-fills coordinates from each posting's location). Open roles only by default. provider enum: 'greenhouse', 'lever', 'ashby', 'workday', 'smartrecruiters', 'workable', 'recruitee', 'rippling', 'personio', 'teamtailor', 'oracle', 'ukg', 'icims', 'eightfold', 'gem', 'pinpoint', 'amazon-jobs', 'apple-jobs', 'google-jobs', 'meta-jobs', 'tesla-jobs', 'breezy', 'jazzhr', 'phenom', 'ibm-jobs', 'adp', 'successfactors', 'talentbrew', 'bamboohr', 'ycombinator', 'paylocity', 'jobvite', 'dover', 'avature', 'dayforce', 'gupy', 'jobtech', 'arbeitsagentur', 'usajobs', 'jobbank', 'arbeidsplassen', 'tyomarkkinatori', 'jobroom', 'mycareersfuture', 'workforceaustralia', 'mpsv', 'eures', 'findajob', 'hellowork', 'work24', 'dpsa', 'mymsd', 'buscadordeempleo', 'karirhub', 'ncs', 'taiwanjobs', 'iskur', 'hkies', 'neaims', 'bne', 'inpa', 'computrabajo', 'jobtopgun', 'beisen', 'mcloud', 'mercedes-jobs', 'tencent-jobs', 'baidu-jobs', 'feishu', 'moka', 'attrax', 'talentlink', 'kakao-jobs', 'myjobshop', 'tiktok-jobs', 'alibaba-jobs', 'lanl-jobs', 'workwithindies', 'hrmos', 'mihoyo-jobs', 'gamejob', 'gr8people', 'ttcportals', 'netease-jobs', 'smilegate-jobs', 'netmarble-jobs', 'webtoon-jobs', 'gamesworkshop-jobs', 'herp', 'vng-jobs', 'ravensburger-jobs', 'jobcan', 'cornerstone', 'sea-jobs', 'garena-jobs', 'pageup', 'paycom', 'softgarden', 'dvinci', 'paradox', 'applitrack', 'nelex', 'fountain', 'harri', 'kuaishou-jobs', 'trip-jobs', 'naver-jobs', 'greetinghr', 'taleo', 'taleobe', 'neogov'. Billing: this endpoint costs 1 credit per 10 records returned, rounded up, with a minimum of 1 (up to 10 records cost 1, a full page of 100 costs 10).
+Find postings near a coordinate. Finds crawled job postings within 'radius_km' of a 'lat'/'lon', nearest first. Only geocoded postings participate (the geo-enrich worker back-fills coordinates from each posting's location). Open roles only by default. first_seen_after/first_seen_before and last_seen_after/last_seen_before filter on when our crawler first stored and last saw a posting; both ends are inclusive, dates are UTC, and neither is the posting date or a change date. provider enum: 'greenhouse', 'lever', 'ashby', 'workday', 'smartrecruiters', 'workable', 'recruitee', 'rippling', 'personio', 'teamtailor', 'oracle', 'ukg', 'icims', 'eightfold', 'gem', 'pinpoint', 'amazon-jobs', 'apple-jobs', 'google-jobs', 'meta-jobs', 'tesla-jobs', 'breezy', 'jazzhr', 'phenom', 'ibm-jobs', 'adp', 'successfactors', 'talentbrew', 'bamboohr', 'ycombinator', 'paylocity', 'jobvite', 'dover', 'avature', 'dayforce', 'gupy', 'jobtech', 'arbeitsagentur', 'usajobs', 'jobbank', 'arbeidsplassen', 'tyomarkkinatori', 'jobroom', 'mycareersfuture', 'workforceaustralia', 'mpsv', 'eures', 'findajob', 'hellowork', 'work24', 'dpsa', 'mymsd', 'buscadordeempleo', 'karirhub', 'ncs', 'taiwanjobs', 'iskur', 'kariyer', 'isinolsun', 'hkies', 'neaims', 'bne', 'inpa', 'computrabajo', 'jobtopgun', 'youthall', 'secretcv', 'ilangovtr', 'yenibiris', 'beisen', 'mcloud', 'mercedes-jobs', 'tencent-jobs', 'baidu-jobs', 'feishu', 'moka', 'attrax', 'talentlink', 'kakao-jobs', 'myjobshop', 'tiktok-jobs', 'alibaba-jobs', 'lanl-jobs', 'workwithindies', 'hrmos', 'mihoyo-jobs', 'gamejob', 'gr8people', 'ttcportals', 'netease-jobs', 'smilegate-jobs', 'netmarble-jobs', 'webtoon-jobs', 'gamesworkshop-jobs', 'herp', 'vng-jobs', 'ravensburger-jobs', 'tenet-jobs', 'check24-jobs', 'jobcan', 'cornerstone', 'sea-jobs', 'garena-jobs', 'pageup', 'paycom', 'softgarden', 'dvinci', 'paradox', 'brassring', 'applitrack', 'nelex', 'fountain', 'harri', 'kuaishou-jobs', 'trip-jobs', 'naver-jobs', 'greetinghr', 'taleo', 'taleobe', 'neogov', 'eleman'. industry enum: 'aerospace_defense', 'automotive', 'business_services', 'construction_engineering', 'consumer_goods', 'consumer_services', 'education', 'electronics', 'energy_utilities', 'finance_insurance', 'food_agriculture', 'government', 'healthcare', 'hospitality_travel', 'industrial_manufacturing', 'media_entertainment', 'nonprofit', 'pharma_medical', 'real_estate', 'retail_wholesale', 'staffing_recruiting', 'technology', 'telecommunications', 'transportation_logistics'. Billing: this endpoint costs 1 credit per 10 records returned, rounded up, with a minimum of 1 (up to 10 records cost 1, a full page of 100 costs 10).
 
 ### `datasets_jobs_search`
 
-Search the jobs dataset (all companies' live postings). Full-text + faceted search over every job posting crawled from every discovered company ATS board (Greenhouse, Lever, Ashby, Workday, SmartRecruiters, Workable, Recruitee, Rippling, Personio, Teamtailor, Oracle, UKG, iCIMS, Eightfold, Gem, Pinpoint, Breezy, JazzHR, Phenom, ADP, SuccessFactors, TalentBrew, BambooHR, Y Combinator, Paylocity, Jobvite, Dover, Avature, Dayforce, Gupy) plus 6 single-company big-tech careers platforms (Amazon, Apple, Google, Meta, Tesla, IBM) and national public job boards (Sweden's Platsbanken as 'jobtech', Germany's Bundesagentur für Arbeit Jobsuche as 'arbeitsagentur', USAJOBS as 'usajobs', Canada's Job Bank as 'jobbank', Norway's arbeidsplassen.no as 'arbeidsplassen', Finland's Työmarkkinatori as 'tyomarkkinatori', Switzerland's Job-Room as 'jobroom', Singapore's MyCareersFuture as 'mycareersfuture', Workforce Australia as 'workforceaustralia', the Czech labour office's vacancies as 'mpsv', the EU's EURES portal as 'eures', the UK's Find a job as 'findajob', Japan's Hello Work as 'hellowork', Korea's Work24 as 'work24', South Africa's DPSA vacancy circulars as 'dpsa', New Zealand's Work and Income as 'mymsd', Colombia's Buscador de Empleo as 'buscadordeempleo', Indonesia's Karirhub as 'karirhub', India's National Career Service as 'ncs', Taiwan Jobs as 'taiwanjobs', Türkiye's İŞKUR as 'iskur', Hong Kong's Interactive Employment Service as 'hkies', Kenya's National Employment Authority as 'neaims', Chile's Bolsa Nacional de Empleo as 'bne', Italy's inPA public-sector competitions as 'inpa', the Computrabajo Latin American sites as 'computrabajo', Thailand's JobTopGun as 'jobtopgun'), whose postings each name their own employer. Open roles only by default (set include_closed=true for historical/filled roles). Salary is parsed from a structured field when the provider has one, or from an explicit pay figure stated in the description otherwise, so coverage varies by posting rather than by provider; min_salary/max_salary filter on it and require salary_currency, since comparing raw compensation numbers across currencies is meaningless. Location is also exposed as structured city/state/country fields alongside the free-text location string, so city/state/country filter on an exact match of those parsed components rather than substring-matching the display string. job_family is an exact level-2 ISCO family label assigned from ESCO occupation evidence or from the job feed's own occupation codes (EURES, Sweden's Platsbanken, Germany's Arbeitsagentur, Switzerland's Job-Room, Norway's arbeidsplassen, Czechia's MPSV, Japan's Hello Work); occupation_source says which ('title' or 'source_code'; 'embedding' for a family from the weekly embedding classifier on a posting neither classifies, which the filter also matches), and a feed-coded posting may carry isco_code and job_family without an occupation_id when its codes agree only on the ISCO group or family; ambiguous postings remain unclassified and do not match that filter. employment_type is never populated for google-jobs/meta-jobs, and posted_at (so sort=posted_desc) is never populated for meta-jobs/tesla-jobs -- their upstream APIs expose no such field. provider enum: 'greenhouse', 'lever', 'ashby', 'workday', 'smartrecruiters', 'workable', 'recruitee', 'rippling', 'personio', 'teamtailor', 'oracle', 'ukg', 'icims', 'eightfold', 'gem', 'pinpoint', 'amazon-jobs', 'apple-jobs', 'google-jobs', 'meta-jobs', 'tesla-jobs', 'breezy', 'jazzhr', 'phenom', 'ibm-jobs', 'adp', 'successfactors', 'talentbrew', 'bamboohr', 'ycombinator', 'paylocity', 'jobvite', 'dover', 'avature', 'dayforce', 'gupy', 'jobtech', 'arbeitsagentur', 'usajobs', 'jobbank', 'arbeidsplassen', 'tyomarkkinatori', 'jobroom', 'mycareersfuture', 'workforceaustralia', 'mpsv', 'eures', 'findajob', 'hellowork', 'work24', 'dpsa', 'mymsd', 'buscadordeempleo', 'karirhub', 'ncs', 'taiwanjobs', 'iskur', 'hkies', 'neaims', 'bne', 'inpa', 'computrabajo', 'jobtopgun', 'beisen', 'mcloud', 'mercedes-jobs', 'tencent-jobs', 'baidu-jobs', 'feishu', 'moka', 'attrax', 'talentlink', 'kakao-jobs', 'myjobshop', 'tiktok-jobs', 'alibaba-jobs', 'lanl-jobs', 'workwithindies', 'hrmos', 'mihoyo-jobs', 'gamejob', 'gr8people', 'ttcportals', 'netease-jobs', 'smilegate-jobs', 'netmarble-jobs', 'webtoon-jobs', 'gamesworkshop-jobs', 'herp', 'vng-jobs', 'ravensburger-jobs', 'jobcan', 'cornerstone', 'sea-jobs', 'garena-jobs', 'pageup', 'paycom', 'softgarden', 'dvinci', 'paradox', 'applitrack', 'nelex', 'fountain', 'harri', 'kuaishou-jobs', 'trip-jobs', 'naver-jobs', 'greetinghr', 'taleo', 'taleobe', 'neogov'. workplace_type enum: 'onsite', 'hybrid', 'remote'. sort enum: 'relevance', 'posted_desc', 'company_asc'. Billing: this search costs 1 credit per 10 records returned, rounded up, with a minimum of 1 (up to 10 records cost 1, a full page of 100 costs 10).
+Search the jobs dataset (all companies' live postings). Full-text + faceted search over every job posting crawled from every discovered company ATS board (Greenhouse, Lever, Ashby, Workday, SmartRecruiters, Workable, Recruitee, Rippling, Personio, Teamtailor, Oracle, UKG, iCIMS, Eightfold, Gem, Pinpoint, Breezy, JazzHR, Phenom, ADP, SuccessFactors, TalentBrew, BambooHR, Y Combinator, Paylocity, Jobvite, Dover, Avature, Dayforce, Gupy) plus 6 single-company big-tech careers platforms (Amazon, Apple, Google, Meta, Tesla, IBM) and national public job boards (Sweden's Platsbanken as 'jobtech', Germany's Bundesagentur für Arbeit Jobsuche as 'arbeitsagentur', USAJOBS as 'usajobs', Canada's Job Bank as 'jobbank', Norway's arbeidsplassen.no as 'arbeidsplassen', Finland's Työmarkkinatori as 'tyomarkkinatori', Switzerland's Job-Room as 'jobroom', Singapore's MyCareersFuture as 'mycareersfuture', Workforce Australia as 'workforceaustralia', the Czech labour office's vacancies as 'mpsv', the EU's EURES portal as 'eures', the UK's Find a job as 'findajob', Japan's Hello Work as 'hellowork', Korea's Work24 as 'work24', South Africa's DPSA vacancy circulars as 'dpsa', New Zealand's Work and Income as 'mymsd', Colombia's Buscador de Empleo as 'buscadordeempleo', Indonesia's Karirhub as 'karirhub', India's National Career Service as 'ncs', Taiwan Jobs as 'taiwanjobs', Türkiye's İŞKUR as 'iskur', Türkiye's Kariyer.net as 'kariyer', Türkiye İşin Olsun blue-collar and part-time board as 'isinolsun', Hong Kong's Interactive Employment Service as 'hkies', Kenya's National Employment Authority as 'neaims', Chile's Bolsa Nacional de Empleo as 'bne', Italy's inPA public-sector competitions as 'inpa', the Computrabajo Latin American sites as 'computrabajo', Thailand's JobTopGun as 'jobtopgun', Turkey's Youthall graduate and intern board as 'youthall', Türkiye's Eleman.net as 'eleman', Türkiye's ilan.gov.tr public-sector recruitment announcements as 'ilangovtr', Türkiye's Yenibiriş as 'yenibiris'), whose postings each name their own employer. Open roles only by default (set include_closed=true for historical/filled roles). Salary is parsed from a structured field when the provider has one, or from an explicit pay figure stated in the description otherwise, so coverage varies by posting rather than by provider; min_salary/max_salary filter on it and require salary_currency, since comparing raw compensation numbers across currencies is meaningless. Location is also exposed as structured city/state/country fields alongside the free-text location string, so city/state/country filter on an exact match of those parsed components rather than substring-matching the display string. job_family is an exact level-2 ISCO family label assigned from ESCO occupation evidence or from the job feed's own occupation codes (EURES, Sweden's Platsbanken, Germany's Arbeitsagentur, Switzerland's Job-Room, Norway's arbeidsplassen, Czechia's MPSV, Japan's Hello Work); occupation_source says which ('title' or 'source_code'; 'embedding' for a family from the weekly embedding classifier on a posting neither classifies, which the filter also matches), and a feed-coded posting may carry isco_code and job_family without an occupation_id when its codes agree only on the ISCO group or family; ambiguous postings remain unclassified and do not match that filter. first_seen_after/first_seen_before and last_seen_after/last_seen_before filter on when our crawler first stored and last saw a posting; both ends are inclusive, dates are UTC, and neither is the posting date or a change date. employment_type is never populated for google-jobs/meta-jobs, and posted_at (so sort=posted_desc) is never populated for meta-jobs/tesla-jobs -- their upstream APIs expose no such field. provider enum: 'greenhouse', 'lever', 'ashby', 'workday', 'smartrecruiters', 'workable', 'recruitee', 'rippling', 'personio', 'teamtailor', 'oracle', 'ukg', 'icims', 'eightfold', 'gem', 'pinpoint', 'amazon-jobs', 'apple-jobs', 'google-jobs', 'meta-jobs', 'tesla-jobs', 'breezy', 'jazzhr', 'phenom', 'ibm-jobs', 'adp', 'successfactors', 'talentbrew', 'bamboohr', 'ycombinator', 'paylocity', 'jobvite', 'dover', 'avature', 'dayforce', 'gupy', 'jobtech', 'arbeitsagentur', 'usajobs', 'jobbank', 'arbeidsplassen', 'tyomarkkinatori', 'jobroom', 'mycareersfuture', 'workforceaustralia', 'mpsv', 'eures', 'findajob', 'hellowork', 'work24', 'dpsa', 'mymsd', 'buscadordeempleo', 'karirhub', 'ncs', 'taiwanjobs', 'iskur', 'kariyer', 'isinolsun', 'hkies', 'neaims', 'bne', 'inpa', 'computrabajo', 'jobtopgun', 'youthall', 'secretcv', 'ilangovtr', 'yenibiris', 'beisen', 'mcloud', 'mercedes-jobs', 'tencent-jobs', 'baidu-jobs', 'feishu', 'moka', 'attrax', 'talentlink', 'kakao-jobs', 'myjobshop', 'tiktok-jobs', 'alibaba-jobs', 'lanl-jobs', 'workwithindies', 'hrmos', 'mihoyo-jobs', 'gamejob', 'gr8people', 'ttcportals', 'netease-jobs', 'smilegate-jobs', 'netmarble-jobs', 'webtoon-jobs', 'gamesworkshop-jobs', 'herp', 'vng-jobs', 'ravensburger-jobs', 'tenet-jobs', 'check24-jobs', 'jobcan', 'cornerstone', 'sea-jobs', 'garena-jobs', 'pageup', 'paycom', 'softgarden', 'dvinci', 'paradox', 'brassring', 'applitrack', 'nelex', 'fountain', 'harri', 'kuaishou-jobs', 'trip-jobs', 'naver-jobs', 'greetinghr', 'taleo', 'taleobe', 'neogov', 'eleman'. workplace_type enum: 'onsite', 'hybrid', 'remote'. sort enum: 'relevance', 'posted_desc', 'company_asc'. industry is the industry group of the employer, set on postings from employers' own career boards when the employer is known surely ('technology', 'healthcare', ...); postings of public and commercial job boards have none. industry enum: 'aerospace_defense', 'automotive', 'business_services', 'construction_engineering', 'consumer_goods', 'consumer_services', 'education', 'electronics', 'energy_utilities', 'finance_insurance', 'food_agriculture', 'government', 'healthcare', 'hospitality_travel', 'industrial_manufacturing', 'media_entertainment', 'nonprofit', 'pharma_medical', 'real_estate', 'retail_wholesale', 'staffing_recruiting', 'technology', 'telecommunications', 'transportation_logistics'. Billing: this search costs 1 credit per 10 records returned, rounded up, with a minimum of 1 (up to 10 records cost 1, a full page of 100 costs 10).
 
 ### `datasets_journalists_facets`
 
@@ -4515,6 +4935,18 @@ Get a journalist from the journalists dataset. Returns one journalist by outlet 
 ### `datasets_journalists_search`
 
 Search the journalists dataset. Searches the journalists index (dataset id enum value 'journalists') — public journalist and reporter records crawled from news outlets' own staff/author pages, for PR outreach. Each record carries the outlet, title, best-effort beat topics, and any public contact info found on that outlet's own page, plus deterministic record_type, role_type, email_kind, and outreach-readiness quality signals. There is no cross-outlet upstream search; this dataset is built by crawling a curated roster of outlets ourselves. vertical enum: 'tech', 'crypto', 'marketing', 'consumer_tech', 'consumer_policy', 'cybersecurity', 'health', 'gaming', 'climate', 'business', 'entertainment', 'sports', 'legal', 'science', 'politics', 'real_estate', 'automotive', 'travel', 'food', 'education', 'design', 'film_tv', 'fashion', 'music', 'personal_finance', 'tech_independent', 'culture_independent', 'local_news', 'construction', 'banking', 'retail', 'aerospace_defense', 'energy', 'agriculture', 'local_business'. contact_type enum: 'email', 'social', 'none'. record_type enum: 'person', 'desk', 'organization', 'syndicated_byline', 'unknown'. role_type enum: 'staff', 'editor', 'reporter', 'contributor', 'freelancer', 'columnist', 'non_editorial', 'unknown'. email_kind enum: 'individual_work', 'individual_personal_public', 'shared_desk', 'tips_or_submissions', 'outlet_generic', 'unknown'. sort enum: 'relevance', 'name_asc', 'outlet_asc', 'crawled_desc', 'readiness_desc'. Billing: this search costs 1 credit per record returned, with a minimum of 2 (an empty result costs 2, a full page of 100 costs 100).
+
+### `datasets_justwatch_titles_facets`
+
+Facet JustWatch titles. Returns up to 50 count-sorted values of one field over the stored records that match the filters.
+
+### `datasets_justwatch_titles_item`
+
+Get one JustWatch title. Returns one stored JustWatch title by the id that search returns. An id that is not stored returns 404.
+
+### `datasets_justwatch_titles_search`
+
+Search JustWatch titles. Searches stored movies and TV shows with their US streaming, rental and purchase offers as listed on JustWatch. Coverage is a growing part of JustWatch, not all of it. Offers change often: each record shows them as they were at last_seen_at, about every 30 days.
 
 ### `datasets_linkedin_companies_facets`
 
@@ -4736,6 +5168,18 @@ Get a company from the SEC companies dataset. Returns one SEC-reporting company 
 
 Search the SEC companies dataset. Searches SEC-reporting companies — filing history, financial-statement rollups (latest annual/quarterly revenue, net income, total assets) and trailing-90-day insider (Form 3/4/5) activity. Sort enum: 'relevance', 'name_asc', 'revenue_desc', 'net_income_desc', 'filing_recent_desc', 'insider_activity_desc'. 'entity_type', 'sic', 'sic_description', 'exchange', and 'state_of_incorporation' are open filters over the exact values EDGAR reports for each filer (not a fixed enum) — discover real values via the matching facet. Billing: this search costs 1 credit per record returned, with a minimum of 2 (an empty result costs 2, a full page of 100 costs 100).
 
+### `datasets_sec_insider_trades_facets`
+
+Facet SEC insider trades. Returns up to 50 count-sorted values of one field over the stored trades that match the filters.
+
+### `datasets_sec_insider_trades_item`
+
+Get one SEC insider trade. Returns one stored trade by id, with a link to the filing on sec.gov. An id that is not stored returns 404.
+
+### `datasets_sec_insider_trades_search`
+
+Search SEC insider trades. Searches the trades company insiders reported to the SEC on Forms 4 and 5 since 2006, across companies, by company, insider, ticker, type, role, value and date. Common stock and other non-derivative securities, no options. Related insiders can report the same trade in separate filings. From public SEC filings, updated daily. Not investment advice.
+
 ### `datasets_sec_institutional_positions_facets`
 
 Facet the SEC institutional positions dataset. Returns terms-aggregation counts for one facet of the SEC institutional positions dataset, scoped to the same filters as search. Facet enum: 'manager', 'issuer'.
@@ -4743,6 +5187,34 @@ Facet the SEC institutional positions dataset. Returns terms-aggregation counts 
 ### `datasets_sec_institutional_positions_search`
 
 Search the SEC institutional positions dataset. Searches institutional investment managers' quarterly 13F portfolio holdings stored in a search index. Filter by manager_cik for a manager's full reported portfolio (an exact, reliable filter), or by issuer_name/cusip for a best-effort view of which managers reported a position in an issuer — SEC publishes no authoritative CUSIP-to-CIK mapping, so the issuer side is never a guaranteed-resolved join. Sort enum: 'value_desc', 'value_asc', 'shares_desc'. Billing: this search costs 1 credit per record returned, with a minimum of 2 (an empty result costs 2, a full page of 100 costs 100).
+
+### `datasets_snkrdunk_card_sales_facets`
+
+Facet SNKRDUNK card sales. Returns up to 50 count-sorted values of one field over the stored sales that match the filters.
+
+### `datasets_snkrdunk_card_sales_history`
+
+Get one SNKRDUNK card's weekly sale prices. Summarizes one product's sales by week, oldest first: number of sales, low, median, high and average price in yen. Weeks without a sale are left out, as are sales of more than one item. Set condition for single cards, because prices differ widely between grades. A product with no stored sales returns 404.
+
+### `datasets_snkrdunk_card_sales_item`
+
+Get one SNKRDUNK card sale. Returns one stored SNKRDUNK sale by the id that search returns, with price in yen. An id that is not stored returns 404.
+
+### `datasets_snkrdunk_card_sales_search`
+
+Search SNKRDUNK card sales. Searches completed sales of Pokemon and One Piece trading cards and sealed products on SNKRDUNK in Japan, with price in yen, sale date and condition or grade. A sale appears a few days after it happens, once SNKRDUNK shows its date. The oldest sales of a very popular product can be missing because of a page limit.
+
+### `datasets_sofascore_matches_facets`
+
+Facet SofaScore matches. Returns up to 50 count-sorted values of one field over the stored records that match the filters.
+
+### `datasets_sofascore_matches_item`
+
+Get one SofaScore match. Returns one stored match with the requested data: team statistics, all betting markets, lineups with player statistics, match events or shots. Costs 2 credits for each of statistics, odds, lineups and shotmap and 1 for incidents, only for data the match has, and at least 1. An id that is not stored returns 404.
+
+### `datasets_sofascore_matches_search`
+
+Search SofaScore matches. Searches finished matches of the Premier League, LaLiga, Serie A, Bundesliga, Ligue 1, UEFA Champions League and NBA since the 2023/2024 season, with teams, score, round and the opening and last odds for the match result. As listed on SofaScore, updated daily.
 
 ### `datasets_starbucks_stores_facets`
 
@@ -4782,7 +5254,7 @@ Get one stored Steam chart row. Retrieves one Steam chart snapshot row by 'chart
 
 ### `datasets_steam_charts_search`
 
-Search the steam-charts dataset. Searches daily snapshots of Steam's player-count and sales charts, stored in a search index (one document per chart × country × snapshot × rank) so history accumulates. Charts: 'most_played' (weekly peak concurrent), 'concurrent' (live concurrent players), 'top_sellers' (weekly sales; per market, or 'global' for the worldwide chart), 'steam_deck' (top played on Steam Deck, past week) and 'most_wishlisted' (the store's most-wishlisted order, top 100); the last two and the worldwide top sellers start on 2026-12-18 snapshots. With no 'date' the latest snapshot is returned (today's chart); pair 'app_id' with 'sort=date_desc' for an app's rank/players over time. Country is 'global' for the player-count, Steam Deck and wishlist charts and the worldwide top sellers, or an ISO code (e.g. 'us') for a market's 'top_sellers'. Sort enum: 'rank', 'rank_desc', 'date_desc'. Billing: this search costs 1 credit per record returned, with a minimum of 2 (an empty result costs 2, a full page of 100 costs 100).
+Search the steam-charts dataset. Searches daily snapshots of Steam's player-count and sales charts, stored in a search index (one document per chart × country × snapshot × rank) so history accumulates. Charts: 'most_played' (weekly peak concurrent), 'concurrent' (live concurrent players), 'top_sellers' (weekly sales; per market, or 'global' for the worldwide chart), 'steam_deck' (top played on Steam Deck, past week) and 'most_wishlisted' (the store's most-wishlisted order, top 100); the last two and the worldwide top sellers start on 2026-12-27 snapshots. With no 'date' the latest snapshot is returned (today's chart); pair 'app_id' with 'sort=date_desc' for an app's rank/players over time. Country is 'global' for the player-count, Steam Deck and wishlist charts and the worldwide top sellers, or an ISO code (e.g. 'us') for a market's 'top_sellers'. Sort enum: 'rank', 'rank_desc', 'date_desc'. Billing: this search costs 1 credit per record returned, with a minimum of 2 (an empty result costs 2, a full page of 100 costs 100).
 
 ### `datasets_steam_games_facets`
 
@@ -4880,6 +5352,18 @@ Get one stored Threads profile. Retrieves one stored public Threads profile by u
 
 Search the Threads users dataset. Searches stored public Threads profiles. Profiles are found through public sources (Wikidata, Common Crawl, institutional accounts), Threads topic search and the authors of public posts and replies, then read from their public profile page. This is not a complete directory of Threads accounts. Only profiles read successfully are returned. Results are periodic snapshots, not a live lookup; inspect hydrated_at.
 
+### `datasets_tmdb_titles_facets`
+
+Facet TMDB titles. Returns up to 50 count-sorted values of one field over the stored records that match the filters.
+
+### `datasets_tmdb_titles_item`
+
+Get one TMDB title. Returns one stored TMDB title by the id that search returns. An id that is not stored returns 404.
+
+### `datasets_tmdb_titles_search`
+
+Search TMDB titles. Searches stored movies and TV shows as listed on The Movie Database (TMDB), with release, runtime, genres, countries, language, status, user rating, top crew and cast. Coverage is a growing part of TMDB, not all of it, and records are re-read about every 30 days.
+
 ### `datasets_trustmrr_facets`
 
 Facet the TrustMRR dataset. Returns terms-aggregation counts for one facet of the TrustMRR dataset, scoped to the same filters as search. Facet enum: 'category', 'country', 'payment_provider', 'target_audience', 'business_type', 'tech', 'channels', 'listing_tier', 'status', 'on_sale', 'is_sponsored', 'tags'.
@@ -4971,6 +5455,26 @@ Get one product from the Xbox games dataset. Returns one stored Xbox Store produ
 ### `datasets_xbox_games_search`
 
 Search the Xbox games dataset. Searches stored Xbox Store products: games, add-ons (product_kind 'Durable' or 'Consumable') and passes, one row per Microsoft Store product id. Each row has title, publisher, categories, platforms, content rating, average rating and rating count, US list price, MSRP and discount, pre-order and add-on flags, and the subscription ids (such as Game Pass) that include it. Products are found through the store's catalog lists and public web pages and refreshed periodically, so coverage is broad but not a guaranteed complete census; rows are snapshots, not a live lookup. Prices are US-store USD prices; 'list_price' is absent when the store shows no price. Sort enum: 'relevance', 'rating_count_desc', 'rating_desc', 'price_asc', 'price_desc', 'discount_desc', 'release_desc', 'release_asc'; defaults to 'relevance' with q, otherwise 'rating_count_desc'. Billing: this search costs 1 credit per record returned, with a minimum of 2 (an empty result costs 2, a full page of 100 costs 100).
+
+### `datasets_yelp_businesses_categories`
+
+List Yelp business categories. Lists Yelp's business category taxonomy: every alias the 'category' filter of the 'yelp-businesses' dataset accepts, with its display title, parent aliases (empty for the 22 top-level categories; a few categories have two parents) and the countries Yelp offers it in (empty means every country). 'as_of' is the date the taxonomy was last refreshed from Yelp. Use 'top_level=true' for the 22 top-level categories, 'parent' for one category's direct children, and 'country_code' to keep only categories offered in a country. The list includes categories that no stored business has yet; '/datasets/yelp-businesses/facets?facet=category' gives counts for the ones that do.
+
+### `datasets_yelp_businesses_facets`
+
+Facet stored Yelp businesses. Returns terms aggregation counts (top 50 buckets) for the stored Yelp business directory. Facet enum: 'category' (category aliases), 'category_title' (category display names), 'city', 'state', 'postal_code', 'country_code', 'price'. Accepts the same filter parameters as search to scope the aggregation. For the full list of category aliases the 'category' filter accepts, including ones with no businesses yet, use '/datasets/yelp-businesses/categories'.
+
+### `datasets_yelp_businesses_item`
+
+Get a stored Yelp business. Returns one stored Yelp business from dataset id 'yelp-businesses' by its Yelp business id (the 'id' field, a 22-character id that does not change when the business is renamed) or by its URL alias (the 'alias' field, the last part of a yelp.com/biz/ URL, which can change). A missing 'rating' means Yelp shows no rating. 'first_seen_at' is when the directory first observed the business and 'last_seen_at' the latest observation. Review text is not included. Does not trigger live scraping; for a live Yelp lookup use the yelp business endpoint.
+
+### `datasets_yelp_businesses_nearby`
+
+Find nearby stored Yelp businesses. Returns stored Yelp businesses within a radius of a point, nearest first, from dataset id 'yelp-businesses'. 'lat', 'lon' and 'radius_m' are required; 'distance_m' is set on every item. Optional 'category' (a Yelp category alias, matching its whole subtree), 'price', 'min_rating', 'min_review_count' and 'is_closed' narrow the results. Businesses with no public address are never returned. Coverage is observed, not complete. Does not trigger live scraping. Billing: this endpoint costs 1 credit per record returned, with a minimum of 2 (an empty result costs 2, a full page of 100 costs 100).
+
+### `datasets_yelp_businesses_search`
+
+Search stored Yelp businesses. Searches the stored Yelp business directory (dataset id 'yelp-businesses'), built by tiling populated areas and running category searches over each tile. Each business has its Yelp business id, URL alias, name, categories (titles and aliases), address, coordinates, phone, star rating, review count, price level and whether Yelp marks it closed. Review text is not included. Coverage is observed, not complete: it starts with the San Francisco Bay Area, and a business missing from the results is not evidence that it does not exist or has closed. 'category' takes a Yelp category alias (list them with '/datasets/yelp-businesses/categories') and matches that category and every category below it, so 'restaurants' includes 'pizza'; unknown aliases are rejected. Service-area businesses with no public address have 'has_location' false and never match a radius search. Supports full-text 'q', 'category'/'city'/'state'/'postal_code'/'country_code' filters, 'price' ('$', '$$', '$$$', '$$$$', or '1'-'4'), 'min_rating', 'min_review_count', 'is_closed', 'last_seen_after', 'lat'/'lon'/'radius_m' radius filtering, and 'sort' ('relevance', 'rating_desc', 'review_count_desc', 'updated_at_desc', 'distance_asc'). Does not trigger live scraping. Billing: this search costs 1 credit per record returned, with a minimum of 2 (an empty result costs 2, a full page of 100 costs 100).
 
 ### `datasets_youtube_creators_facets`
 
@@ -5826,7 +6330,7 @@ Search DuckDuckGo news results. Returns DuckDuckGo news results for a query stri
 
 ### `duckduckgo_search`
 
-Search DuckDuckGo web results. Returns DuckDuckGo web search results for a query string: title, destination URL, description, and hostname, plus page-based pagination. DuckDuckGo wraps every result link in its own click-tracking redirect; this endpoint always returns the decoded destination URL, never the raw redirect link.
+Search DuckDuckGo web results. Returns DuckDuckGo web search results for a query string: title, destination URL, description, and hostname, plus page-based pagination. DuckDuckGo wraps every result link in its own click-tracking redirect; this endpoint always returns the decoded destination URL, never the raw redirect link. Queries that use the site: operator are rejected with 400 before any request is made, because DuckDuckGo answers them with a human check; excluding a site with -site: works. Use the Brave (/api/v1/brave/search) or Yahoo (/api/v1/yahoo-search/search) search endpoints for domain-restricted searches instead.
 
 ### `duckduckgo_shopping`
 
@@ -5876,6 +6380,30 @@ Get DW top stories. Returns the current Deutsche Welle top stories. Each item ha
 
 Get DW sections. Lists the DW English-edition sections accepted by 'dw-headlines', grouped under the site's three navigation groups: regions, topics and categories. Each entry has a stable 'slug', display 'name' and the section 'url'. Takes no parameters.
 
+### `ebay_app_deals`
+
+Get native eBay deal sections and cards. Returns the native app Deals hub as ordered sections (title/subtitle, deal type, category, see-all) with normalized deal cards (listing id, title, URL, image, price, quantity, hotness). Use raw=true for the unmodified upstream document.
+
+### `ebay_app_item_media`
+
+Get native eBay item media. Returns up to ten listing ids' secondary images from the native app item-media endpoint, normalized to URL/id/dimensions. Listing ids are numeric eBay listing ids; comma-separated or repeated 'listing_ids' values are accepted.
+
+### `ebay_app_search`
+
+Search eBay listings through the native app API. Returns native eBay app search results with normalized listing cards, minted and refreshed through the provisioned app identity. Use 'raw=true' to return the unmodified upstream module map. Pagination uses the app's 60/120/240 page sizes; page 1 is the first page.
+
+### `ebay_app_status`
+
+Get the native app identity status. Reports whether the registration-issued app identity is configured, its HMAC algorithm and 15-day key expiry window, rotation-due flag and cached token expiry. It never exposes the device id, HMAC key or app identifiers.
+
+### `ebay_app_taxonomy`
+
+Get eBay category taxonomy. With node_id omitted or 0, returns the top-level native category tree (eBay Motors, Electronics, Collectibles, ...). With a positive node_id, returns that node's category relationship hub. Use the returned category_node_id values with ebay-app-search.
+
+### `ebay_autosuggest`
+
+Suggest eBay search keywords. Returns eBay's search-box keyword completions for a partial keyword, plus the marketplace categories those completions match. Use this before 'ebay-search' to refine a keyword or to discover a numeric eBay category id. The 'site' code selects the marketplace, so suggestions come back in that marketplace's language and category tree. An empty 'suggestions' array is a normal answer when nothing matches.
+
 ### `ebay_item`
 
 Get eBay item details. Returns the details of one eBay listing by 'item_id': title, link, images, price and price text, condition, availability, item specifics, description, location and shipping. It also carries the seller's name, store, feedback score, followers and items sold, along with the listing's rating and rating count.
@@ -5886,11 +6414,11 @@ Get an eBay Live stream. Returns one eBay Live stream or event by 'id', taken fr
 
 ### `ebay_live_stream_items`
 
-List an eBay Live stream's featured items. Lists the items currently featured in an eBay Live stream, identified by the required event 'id'. Each item has its listing id, title, price and currency, bid count, sale type, leader and winner usernames, and 'auction_status' ('READY', 'LIVE' or 'ENDED'). A stream with no featured items, or an unknown id, returns an empty 'items' array.
+List an eBay Live stream's featured items. Lists the items currently featured in an eBay Live stream, identified by the required event 'id'. Each item has its listing id, title, price and currency, bid count, sale type, leader and winner usernames, and 'auction_status' ('READY', 'ONGOING' or 'ENDED'). Items that are spots in a break also have 'break_spot', with the team or player name and the break. A stream with no featured items, or an unknown id, returns an empty 'items' array.
 
 ### `ebay_live_streams`
 
-List eBay Live streams. Lists live and upcoming eBay Live streams for one category channel, set with 'category' (default 'explore'; other values are channel ids such as 'IPqZx79LNuwFcSVt' for Sports Singles). Each stream has its title, state, start time, watch count, hosts, tags and preview media. Host feedback is not included. Page on with 'next_request_number' and 'session_id', passed back as 'request_number' and 'session_id'.
+List eBay Live streams. Lists live and upcoming eBay Live streams for one category channel. Set 'site' to 'us' (default) or 'uk', and the channel with 'category' (default 'explore'; other values are channel ids such as 'IPqZx79LNuwFcSVt' for Sports Singles). Each stream has its title, state, start time, watch count, hosts, tags and preview media. Host feedback is not included. Page on with 'next_request_number' and 'session_id', passed back as 'request_number' and 'session_id'.
 
 ### `ebay_live_streams_batch`
 
@@ -6524,9 +7052,21 @@ Get a Fanatics product's detail. Returns one Fanatics product's detail (name, br
 
 Search Fanatics' product catalog. Searches Fanatics products by the required 'query'. Choose 'page_size' (24, 48 or 72; default 24), 'page_number' (default 1) and 'sort' ('TopSellers', 'LowestPrice', 'HighestPrice' or 'NewestArrivals'; default 'TopSellers'). Each item has product id, name, brand, category, price, currency, availability, image and URL. Also returns 'total_items' and 'has_next_page'. An invalid 'page_size' or 'sort' returns '400'.
 
+### `fanaticscollect_auction_calendar`
+
+Get the Fanatics Collect auction calendar. Returns the auction that is open now and every weekly and premier auction scheduled after it, about two months ahead, with start and end times and status. Pass an auction's urn to fanaticscollect-search as auction_urn to list its lots. fanaticscollect-auctions covers the auctions around today, including closed ones, with their bidding timers.
+
 ### `fanaticscollect_auctions`
 
 List Fanatics Collect auction events. Returns Fanatics Collect's current and recent weekly and premier auction events -- the same short list the site's own header auction switcher and countdown banner show. This is the discovery endpoint for Search's auction_urn param: copy an event's urn value to browse every lot in that auction. A small, current/recent set (observed live: around 6 events), not a full historical archive -- older auctions' urn values found on a Search result or a GetListing response remain valid for Search even once they no longer appear here.
+
+### `fanaticscollect_card_catalog_item`
+
+Get a Fanatics Collect catalog card. Returns one card design from Fanatics Collect's catalog: subject, set, card number, images, every parallel, and a guide price with its range when the site has one. Add cert_number to price a graded copy, which also returns its grade and population, or parallel_id to get one of the listed parallels.
+
+### `fanaticscollect_card_catalog_search`
+
+Search the Fanatics Collect card catalog. Searches Fanatics Collect's reference catalog of card designs, which is separate from its listings, and returns up to 20 best matches with a variant_id and image. Result titles are short, often only the year and set, so pass variant_id to fanaticscollect-card-catalog-item for the card number, subject, parallels and guide price.
 
 ### `fanaticscollect_categories`
 
@@ -6576,9 +7116,13 @@ Fanatics Collect Recently Ripped cards. Fetch up to 15 recent public Instant Rip
 
 Search Fanatics Collect listings. Searches Fanatics Collect's full marketplace -- weekly auctions, premier auctions, and the fixed-price "Buy Now" marketplace -- by free-text query, category, grading service, price/year/grade range, and listing status, in a caller-selected sort order. Only the first 2,400 or so results of a query can be paged through; later pages come back empty and are not charged, so narrow the query with filters. Costs 1 credit per successful call. See GetCategories for the accepted category, grading-service, status, and sort values.
 
+### `fanaticscollect_search_suggestions`
+
+Get Fanatics Collect search suggestions. Returns the phrases Fanatics Collect suggests while a visitor types in its search box, with how popular each one is, how many listings it finds and which categories those listings are in. Omit q for the most popular searches on the site. Only the first 1,000 suggestions can be paged through; a later page comes back empty and is not charged.
+
 ### `fanaticscollect_sold_items`
 
-Search Fanatics Collect sold items. Searches Fanatics Collect's sales-history archive -- every completed sale across every marketplace, not just what the live search index currently surfaces. A separate product from Search, reached from the "View all sold items" link on every marketplace search page. purchase_price is what the buyer paid in US dollars: for WEEKLY and PREMIER auction sales it includes the buyer's premium, so it is higher than the listing's final bid; for FIXED sales it equals the asking price. Only the first 1,000 results of a query can be paged through; later pages come back empty and are not charged, so narrow the query with filters to reach older sales. Costs 3 credits per successful call. See GetCategories for the accepted category, grading-service, eye-appeal-grade, and sort values.
+Search Fanatics Collect sold items. Searches Fanatics Collect's sales-history archive -- every completed sale across every marketplace, not just what the live search index currently surfaces. A separate product from Search, reached from the "View all sold items" link on every marketplace search page. purchase_price is what the buyer paid in US dollars: for WEEKLY and PREMIER auction sales it includes the buyer's premium, so it is higher than the listing's final bid; for FIXED sales it equals the asking price. Only the first 1,000 results of a query can be paged through; later pages come back empty and are not charged, so narrow the query with filters to reach older sales. Returns 503, without a charge, while Fanatics Collect's own sales history is unavailable; Fanatics sales are also in /api/v1/alt/sold-listings (set auction_house=Fanatics Collect, last 90 days) and /api/v1/datasets/fanaticscollect-card-sales/search (our archive). Costs 3 credits per successful call. See GetCategories for the accepted category, grading-service, eye-appeal-grade, and sort values.
 
 ### `fanaticscollect_trending_searches`
 
@@ -7246,11 +7790,11 @@ Flashscore darts throw-by-throw and statistics. Returns a darts match leg by leg
 
 ### `flashscore_match_h2h`
 
-Flashscore match head-to-head and recent results. Returns Flashscore's public head-to-head and recent-results feed for a match id copied from a Flashscore match URL. The raw upstream feed is preserved as text because its format is not JSON.
+Flashscore match head-to-head and recent results. Returns head-to-head meetings and each side's recent results for a match id copied from a Flashscore match URL, with match ids, start times, teams, scores, competition and winner. The unmodified Flashscore feed is still returned in data.
 
 ### `flashscore_match_highlights`
 
-Flashscore match highlights. Returns public highlight identifiers, metadata, and video links as the provider's raw delimited text. Video content is not fetched or included. Matches without available highlights return not found.
+Flashscore match highlights. Returns public highlight identifiers, titles, images, and video links. Video content is not fetched or included. Matches without available highlights return not found. The unmodified Flashscore feed is still returned in data.
 
 ### `flashscore_match_incidents`
 
@@ -7258,7 +7802,7 @@ Flashscore structured match incidents. Fetch the structured Flashscore incident 
 
 ### `flashscore_match_info`
 
-Flashscore match venue and broadcast information. Returns the public match information feed, including available venue, city, capacity, and broadcast listings, as the provider's raw delimited text.
+Flashscore match venue and broadcast information. Returns the venue, city, capacity, attendance, referees, and score by period that Flashscore lists for a match. Every field is optional; a match with nothing listed returns not found. The unmodified Flashscore feed, which can also hold broadcast listings, is still returned in data.
 
 ### `flashscore_match_lineups`
 
@@ -7302,11 +7846,11 @@ Flashscore editorial match report. Returns Flashscore's written match report: ti
 
 ### `flashscore_match_standings`
 
-Flashscore match league standings. Returns the match-linked table feed. Select overall, home/away, form, over/under, half-time/full-time, live table, or top scorers; the raw provider format is preserved. Defaults to overall.
+Flashscore match league standings. Returns the table linked to a match. Select overall, home/away, form, over/under, half-time/full-time, live table, or top scorers; defaults to overall. Rows hold rank, team, wins, draws, losses, scores, points and recent form. The unmodified Flashscore feed is still returned in data.
 
 ### `flashscore_match_stats`
 
-Flashscore match statistics. Returns Flashscore's public delimited statistics feed for a match id copied from a Flashscore match URL. The raw upstream feed is preserved as text because its format is not JSON.
+Flashscore match statistics. Returns match statistics for a match id copied from a Flashscore match URL: each period, its statistic groups, and the home and away value of every statistic. Values keep Flashscore's own text, such as 54% or 12/20. The unmodified Flashscore feed is still returned in data.
 
 ### `flashscore_match_tv`
 
@@ -7374,11 +7918,11 @@ Flashscore ranking categories. Lists the Flashscore ranking categories currently
 
 ### `flashscore_rankings`
 
-Flashscore rankings. Returns the first-party ranking feed pages for a supported ranking category. When page one is full, page two is included to cover the remaining rows.
+Flashscore rankings. Returns the pages of one Flashscore ranking. Each entry holds rank, previous rank, players or team, country, points and, where listed, prize money and tournaments played. When page one is full, page two is included. The unmodified Flashscore feed of each page is still returned in data.
 
 ### `flashscore_scores`
 
-Flashscore scores and fixtures by sport. Returns the public score feed for one sport and date-picker day offset. The upstream field-delimited text is preserved because field semantics vary by sport. Use flashscore-sports to discover sport keys, flashscore-navigation for the current category/country/competition directory, and flashscore-competitions for competitions on the selected date.
+Flashscore scores and fixtures by sport. Returns every match of one sport on one date-picker day: match id, start time, status, teams, scores by period, winner and competition. The unmodified Flashscore feed is still returned in data. Use flashscore-sports to discover sport keys, flashscore-navigation for the current category/country/competition directory, and flashscore-competitions for competitions on the selected date.
 
 ### `flashscore_search`
 
@@ -7430,7 +7974,7 @@ Flashscore tournament draw by season and stage. Returns one knockout stage with 
 
 ### `flashscore_tournament_events`
 
-Flashscore tournament season results or fixtures. Returns a page of the public results or fixtures feed for any supported sport and competition path. Page 1 is embedded in the public tournament page; later pages follow its Show more feed sequence. Sum event_count from successive pages until total_events is reached.
+Flashscore tournament season results or fixtures. Returns one page of a competition season's results or fixtures for any supported sport: match id, start time, status, teams, scores and winner. The unmodified Flashscore feed is still returned in data. Page 1 is embedded in the public tournament page; later pages follow its Show more feed sequence. Pages can repeat matches, so count distinct match ids until total_events is reached.
 
 ### `flashscore_tournament_outright_odds`
 
@@ -7442,7 +7986,7 @@ Flashscore tournament archive seasons. Lists the seasons and winners (both playe
 
 ### `flashscore_tournament_standings`
 
-Flashscore competition standings table. Returns a competition-level table feed independent of a match id. Discover the stage-specific view values with flashscore-tournament-standings-views. Data remains in Flashscore's raw delimited format.
+Flashscore competition standings table. Returns a competition-level table feed independent of a match id. Discover the stage-specific view values with flashscore-tournament-standings-views. Rows hold rank, team, wins, draws, losses, scores, points and recent form. The unmodified Flashscore feed is still returned in data.
 
 ### `flashscore_tournament_standings_views`
 
@@ -7570,7 +8114,7 @@ Get a Flightradar24 airport page. Returns airport details, weather, runways, sch
 
 ### `flightradar24_airport_disruptions`
 
-List Flightradar24 airport disruption rankings. Returns Flightradar24's airport disruption page as the page's own JSON: the ten airports with the worst delay index for the chosen continent, period and board, each with its airport record, weather and delay figures, and (for the live period) the delay index of every airport in scope. The page echoes the applied filters in filters.
+List Flightradar24 airport disruption rankings. Returns Flightradar24's airport disruption page as the page's own JSON: airports ranked by delay index for the chosen continent, period and board, each with its flight total, cancellations, delays, average delay, index and trend, and the map position of every airport in scope. The page echoes the applied filters in filters.
 
 ### `flightradar24_airport_overview`
 
@@ -8712,37 +9256,21 @@ Coverage volume or tone over time for a GDELT query. Returns how coverage of the
 
 Sentiment histogram for a GDELT query. Returns a sentiment histogram for the required GDELT 'query': one bin per integer tone value, each with an article 'count' and a short sample of top articles with title and URL. Filter with 'country', 'language', 'domain', and 'timespan' or 'from' and 'to'. A tone value with no matching articles is absent rather than returned with a zero count.
 
-### `gdelt_tv_concept_entities`
-
-List GDELT Television 2.0 AI concept entities. Lists the Google Knowledge Graph concept entities GDELT recognises in US television captioning, most frequent first, up to 'limit' entries (default 100, max 10000). Each has a display 'label' and a 'mid' code. Pass the 'mid', not the label, as 'concept' to the GDELT TV search and chart endpoints. The list does not depend on any query.
-
 ### `gdelt_tv_search`
 
-Search US television news coverage (transcripts, captions, OCR, visual labels). Searches GDELT's US television news index on one required 'station' ('CNN', 'MSNBC', 'FOXNEWS', 'BBCNEWS', 'KGO', 'KPIX' or 'KNTV'). Match on 'transcript', 'caption', 'concept', 'onscreen_text' or 'visual', with matching 'exclude_' options. Returns up to 'maxrecords' clips (default 50, max 3000) with show, station, timing, caption, transcript, onscreen text and clip URL. Results lag 24 to 48 hours.
-
-### `gdelt_tv_showchart`
-
-Top US television shows by coverage share for a query. Ranks US television shows by how much they covered a topic. At least one 'station' is required, and a match is set with 'transcript', 'caption', 'concept', 'onscreen_text' or 'visual' (with 'exclude_' counterparts), optionally limited by 'show', 'timespan' or 'from' and 'to'. Returns shows with a 'count'. Omitting the time window searches the archive back to July 2010.
+Search television news coverage (spoken transcript or on-screen text). Searches one required 'station' in GDELT's TV News Explorer, an index of the Internet Archive's television news archive. Match on 'transcript' or 'caption' (the spoken words) or on 'onscreen_text', with 'exclude_' options, and limit by 'timespan' or 'from' and 'to'. Returns up to 'maxrecords' clips (default 50, max 1000), newest first, with show, station, times, the matched text, clip URL and thumbnail.
 
 ### `gdelt_tv_stationchart`
 
-Compare US television news coverage across stations. Compares how much each US television station covered a topic. At least one 'station' is required, and several are compared side by side. A match is set with 'transcript', 'caption', 'concept', 'onscreen_text' or 'visual' (with 'exclude_' counterparts), optionally limited by 'show', 'timespan' or 'from' and 'to'. Returns each station with a 'count'.
+Compare how often television stations mentioned a topic. Compares how many times each requested television station mentioned a topic, from GDELT's TV News Explorer. At least one 'station' is required, up to 6. Match on 'transcript' or 'caption' (the spoken words) or on 'onscreen_text', with 'exclude_' options, and limit by 'timespan' or 'from' and 'to'. Returns each station with a 'count'. The source counts at most 5,000 spoken or 50,000 on-screen matches per station; 'capped' marks a station that reached it, so use a window short enough that none is capped before comparing.
 
 ### `gdelt_tv_stationdetails`
 
-List GDELT Television 2.0 AI stations. Lists the television stations GDELT currently monitors, each with its 'id', short 'label' and a 'label_long' that includes its coverage dates. Use the ids as 'station' in the GDELT TV endpoints. It takes no parameters.
+List the television stations GDELT can search. Lists the television stations in GDELT's TV News Explorer, worldwide, each with its 'id', 'label', country, and first and last archived day. Use the ids as 'station' in the GDELT TV endpoints. 'match_channel' picks the list for spoken-transcript search (default) or for on-screen text search, which covers fewer stations.
 
 ### `gdelt_tv_timeline`
 
-Airtime volume over time for US television news coverage. Returns the amount of US television news airtime matching the supplied query over time, using GDELT Television 2.0 AI timeline-volume data. A station is required. Supports the same caption, transcript, concept, and visual match operators as gdelt-tv-search; coverage and processing-delay caveats are documented there.
-
-### `gdelt_tv_visual_entities`
-
-List GDELT Television 2.0 AI visual entities. Lists the computer-vision object and activity labels GDELT recognises in US television video, most frequent first, up to 'limit' entries (default 100, max 10000). The label itself is the value to pass as 'visual' to the GDELT TV search and chart endpoints. The list does not depend on any query.
-
-### `gdelt_tv_wordcloud`
-
-Word cloud for US television news coverage. Returns a frequency-ranked word cloud for US television coverage. 'channel' is required and picks what is counted: 'transcript', 'caption', 'concept', 'onscreen_text' or 'visual'; 'station' is also required. Match with the same channel options (with 'exclude_' counterparts) and limit by 'show', 'day_of_week', 'timespan' or 'from' and 'to'. Each word has a 'label' and 'count'.
+Daily mention count for a topic on one television station. Returns how many times a topic was mentioned per UTC day on one required 'station', from GDELT's TV News Explorer. Match on 'transcript' or 'caption' (the spoken words) or on 'onscreen_text', with 'exclude_' options, and limit by 'timespan' or 'from' and 'to'. The source counts the most recent 5,000 spoken or 50,000 on-screen matches; when a query has more, 'capped' is true and 'cutoff_day' is the oldest day counted.
 
 ### `gemrate_card`
 
@@ -9444,17 +9972,21 @@ Translate text in an image with Google Lens. Translates the text Lens's overlay 
 
 Google Lens reverse image search (Visual matches). Reverse-image-searches a public image URL with Google Lens and returns the Visual matches (udm=44) cards. Each result link is an absolute Google goto redirect URL that resolves to the publisher page when followed; no NID cookie is needed to follow it. This endpoint covers only the upstream Visual matches tab; All, Exact matches, About this image and AI Mode are separate upstream surfaces and are not exposed here. The image is downloaded by the API, not by Google, so any publicly reachable image host works. A page that explicitly reports no Visual matches returns 200 with an empty results list; a real results page with zero cards and no no-results marker is an upstream error, never an empty list.
 
+### `google_map_autocomplete`
+
+Google Maps autocomplete API. Returns the suggestions Google Maps shows for a partial place name, address or search phrase, up to 5 in Google's order. A 'place' has coordinates and usually a 'place_id' for the place, reviews and photos endpoints; a 'chain' is a brand with several locations and a 'query' is a search phrase, both for /google/map/search. Send 'latitude' and 'longitude' to rank nearby places first. No match returns an empty 'suggestions' list.
+
 ### `google_map_place`
 
-Google Maps place details API. Returns the Google Maps details of one place by its Google 'place_id': name, categories, address, coordinates, phone, website, description, image, amenities, rating and review count. 'rating' is 'null' when the place has no aggregate rating on Google.
+Google Maps place details API. Returns the Google Maps details of one place by its Google 'place_id': name, categories, address, coordinates, phone, website, description, image, amenities, rating, review count, the number of reviews per star rating, and opening hours for the next seven days. 'rating' is 'null' when the place has no aggregate rating on Google; 'opening_hours' is left out when Google lists none.
 
 ### `google_map_place_photos`
 
-Google Maps place photos API. Returns the photos Google publishes for a specified place_id — the imagery shown on the place's Google Maps page, typically dozens of images for a well-covered business. Each entry carries the image URL as served plus its pixel dimensions when reported; swap the trailing size suffix on the URL (e.g. '=w203-h100-k-no') to request other dimensions. Contributor avatars and review-attached photos are excluded. This is the place page's image set, not a paginated archive feed. Rate limit is enforced at 1 request per second.
+Google Maps place photos API. Returns the photos Google shows signed-out visitors for a specified place_id: the cover image and short gallery on its Google Maps page, about 4 to 6 for a well-covered business. Each entry carries the image URL as served plus its pixel dimensions when reported; swap the trailing size suffix on the URL (e.g. '=w203-h100-k-no') to request other dimensions. Contributor avatars and photos listed under reviews are excluded. This is the place page's image set, not a paginated archive feed. Rate limit is enforced at 1 request per second.
 
 ### `google_map_place_reviews`
 
-Google Maps place reviews API. Returns the reviews Google shows on a specified place_id's Google Maps page — typically the 8 most relevant, each with its rating, text, reviewer, timestamp, and any photos the reviewer attached. Photo-only reviews return an empty 'text'. This is the place page's first page of reviews, not the full review archive. Rate limit is enforced at 1 request per second.
+Google Maps place reviews API. Returns the reviews Google shows for a specified place_id on Google Maps — usually 5 per sort order, each with its rating, text, reviewer, timestamp, and any photos the reviewer attached. Use 'sort' for the newest, highest-rated or lowest-rated reviews instead of the most relevant. Photo-only reviews return an empty 'text'. This is the first page of each order, not the full review archive, and there is no cursor. For the number of reviews per star rating, use 'rating_histogram' on /google/map/place/{place_id}. Rate limit is enforced at 1 request per second.
 
 ### `google_map_search`
 
@@ -9494,7 +10026,7 @@ Google Scholar search. Searches Google Scholar and returns 10 results per page w
 
 ### `google_search`
 
-Google search API. Returns normalized Google web search results. A browser-backed sidecar mints the short-lived trust cookie Google requires; each search is then served over pooled HTTP browser profiles instead of rendering per request. A stale token or a challenged egress is retried within the request, and the endpoint returns 503 when no usable upstream result is available. Rate limit is enforced at 1 request per second, and if the limit is exceeded a 429 status code is returned with rate limit headers.
+Google search API. Returns normalized Google web search results. A browser-backed sidecar mints the short-lived trust cookie Google requires; each search is then served over HTTP browser profiles instead of rendering per request. Google shows some automated requests a page whose organic results are replaced by other sites, so every search is compared with Google's Web view and its results are used when the two disagree; a search that cannot be confirmed returns 503. Google only shows the first 30 results without an account: (page-1)*limit must be at most 20, and a deeper page returns 400. link_source says whether link is the publisher's own URL, was rebuilt from the address shown on the result, or is Google's redirect. Rate limit is enforced at 1 request per second, and if the limit is exceeded a 429 status code is returned with rate limit headers.
 
 ### `google_shopping`
 
@@ -10140,6 +10672,38 @@ List Gymshark sitemaps. Lists the child sitemaps in Gymshark's sitemap index. Ea
 
 Get Gymshark store metadata. Returns storefront metadata for Gymshark (https://row.gymshark.com). The storefront URL is fixed server-side, so no 'url' parameter is accepted.
 
+### `hackernews_item`
+
+Get one Hacker News item. Returns one story, comment, job, poll or poll option from the official Hacker News Firebase API (GET /v0/item/{id}.json), exactly as served: id, type (job, story, comment, poll, pollopt), by, time (Unix seconds), title, url, text, score, descendants, kids (direct child ids), parent, poll, parts, deleted and dead. Deleted items are returned with deleted true and no author or text; dead (flagged) items with dead true. An id that does not exist yet or at all is not found. Use hackernews/item/tree for the nested comments.
+
+### `hackernews_item_tree`
+
+Get a Hacker News item with its whole comment tree. Returns one story, comment, poll or poll option with every descendant comment nested under children, in one call, from the official Algolia HN Search API (GET /api/v1/items/{id}). The tree is the unmodified upstream item (id, author, created_at, created_at_i, type, title, url, text, points, parent_id, story_id, options, children); null members are kept. Large threads exceed 1 MB. Deleted and dead items, and items newer than the index, are not found here; hackernews/item reads those from Firebase.
+
+### `hackernews_maxitem`
+
+Get the newest Hacker News item id. Returns the current largest Hacker News item id from the official Firebase API (GET /v0/maxitem.json). Every id from 1 up to it has been assigned, so it is the starting point for walking items backwards. It takes no parameters.
+
+### `hackernews_search`
+
+Search Hacker News by relevance. Searches every Hacker News story, comment, poll, poll option and job through the official Algolia HN Search API (GET /api/v1/search), ranked by relevance, then points, then comments. All parameters are optional and use the upstream's own names. tags filters by kind and owner: story, comment, poll, pollopt, show_hn, ask_hn, front_page, job, author_<username> and story_<id>; a comma is AND, parentheses group an OR (author_pg,(story,poll)) and a leading minus negates. numericFilters takes conditions such as points>100 on created_at_i, points, num_comments, story_id or parent_id with the operators < <= = != >= >. restrictSearchableAttributes limits the text match to title, url, author, story_text and comment_text. Upstream serves at most 1,000 hits per query (page times hitsPerPage); beyond that the page is empty with the upstream message. hits are the unmodified upstream records. Use hackernews/search/by-date for newest-first order.
+
+### `hackernews_search_by_date`
+
+Search Hacker News newest first. Searches every Hacker News story, comment, poll, poll option and job through the official Algolia HN Search API (GET /api/v1/search_by_date), newest first. It takes the same parameters as hackernews/search: query, tags (story, comment, poll, pollopt, show_hn, ask_hn, front_page, job, author_<username>, story_<id>), numericFilters (created_at_i, points, num_comments, story_id, parent_id), page, hitsPerPage (1-1000) and restrictSearchableAttributes (title, url, author, story_text, comment_text). Use created_at_i ranges in numericFilters to walk past the 1,000-hit limit upstream applies to each query. hits are the unmodified upstream records.
+
+### `hackernews_stories`
+
+List Hacker News story ids by feed. Returns the item ids of one Hacker News feed in ranking order from the official Firebase API (GET /v0/{type}stories.json): top (front page, up to 500, jobs included), new (up to 500), best (up to 200), ask, show or job. Ids only, as served; read each with hackernews/item. The feeds change by the minute.
+
+### `hackernews_updates`
+
+List recently changed Hacker News items and profiles. Returns the item ids and usernames that changed most recently from the official Firebase API (GET /v0/updates.json): items (new or edited items and comments, about 70) and profiles (about 25 usernames). Read them with hackernews/item and hackernews/user. It takes no parameters.
+
+### `hackernews_user`
+
+Get one Hacker News user. Returns one public Hacker News profile from the official Firebase API (GET /v0/user/{id}.json), exactly as served: id, created (Unix seconds), karma, about, delay and submitted (the ids of every story and comment the user posted, newest first, unbounded). The id is case sensitive: pg exists, PG is not found. An unknown user is not found.
+
 ### `hbr_article`
 
 Get Harvard Business Review article content. Returns a public Harvard Business Review article's metadata and full body text from a canonical article URL. from_magazine flags articles originally published in the print magazine.
@@ -10366,7 +10930,7 @@ List Hermès category codes. Returns every browsable Hermès category for a mark
 
 ### `hermes_category`
 
-Browse a Hermès category. Browses one Hermès product category and returns a page of products (SKU, title, price with currency, colour, size, stock, images) plus the facet groups Hermès offers for that category, and the category's own title and description. The category parameter takes a category code from hermes-categories, which is the discovery endpoint for every accepted value. Page size is fixed at 48 by Hermès and cannot be changed. Prices are returned with the ISO-4217 currency for the selected market, since Hermès itself publishes bare numbers.
+Browse a Hermès category. Browses one Hermès product category and returns a page of products (SKU, title, price with currency, colour, size, stock, images) plus the facet groups Hermès offers for that category, and the category's own title and description. The category parameter takes a category code from hermes-categories, which is the discovery endpoint for every accepted value. Page size is fixed at 48 by Hermès and cannot be changed. Prices are returned with the ISO-4217 currency for the selected market, since Hermès itself publishes bare numbers. The response sort field reports the order the products are really in: when Hermès refuses a price sort, they come back in relevance order and sort says relevance.
 
 ### `hermes_product`
 
@@ -12194,11 +12758,11 @@ List KREAM products of a brand. Lists a brand's products on KREAM, 50 per page, 
 
 ### `kream_brands`
 
-List KREAM brand names. Returns the brand names KREAM's catalog filter offers (about 3,800, with brand ids), sorted by name. brand_name on /kream/search and /kream/category/products takes these names exactly; q keeps names containing it and limit caps the list (default 500, max 5000). Every other field KREAM serves is returned unchanged in the extras objects.
+List KREAM brand names. Returns the brand names KREAM's catalog filter offers (about 3,800, with brand ids), sorted by name. brand_name on /kream/search and /kream/category/products takes these names exactly, and brand_filter_id takes a brand's id (the id field); q keeps names containing it and limit caps the list (default 500, max 5000). Every other field KREAM serves is returned unchanged in the extras objects.
 
 ### `kream_categories`
 
-List KREAM category tabs and sub-categories. Returns KREAM's 19 category tabs (key, name, shop_category_id). With tab, adds that tab's sub-categories (id usable as sub on /kream/category/products or in shop_category_id) and its featured brand slugs. Trading cards are tab 71 (single cards 209, boxes 210, packs 234). Every other field KREAM serves is returned unchanged in the extras objects.
+List KREAM category tabs and sub-categories. Returns KREAM's 19 category tabs (key, name, shop_category_id). With tab, adds that tab's sub-categories (id usable as sub on /kream/category/products or in shop_category_id) and its featured brand slugs. Trading cards are tab 71 (single cards 209, boxes 210, packs 234). Tab 72 (luxury) has brands but no sub-categories and no listing: browse it with /kream/search collection=Luxury,Contemporary. Every other field KREAM serves is returned unchanged in the extras objects.
 
 ### `kream_category_products`
 
@@ -12206,7 +12770,7 @@ List KREAM products of a category. Lists the products of a KREAM category tab, o
 
 ### `kream_filters`
 
-List KREAM filter values. Returns every value KREAM's search, category and brand listings accept: the 12 search sorts (11 for category and brand pages, which have no recommend), delivery methods, genders, colors, price buckets and the custom price range format, discount buckets, benefit, sold-out switch, sneaker sizes (mm), apparel sizes, related-product kinds, price-chart spans and trade types, with KREAM's Korean labels. Category ids come from /kream/categories, brand names from /kream/brands and keyword filters from a search response. It makes no upstream call.
+List KREAM filter values. Returns every value KREAM's search, category and brand listings accept: the 12 search sorts (11 for category and brand pages, which have no recommend), delivery methods, genders, colors, price buckets and the custom price range format, discount buckets, the three collections (Luxury, Contemporary, Vintage), benefit, sold-out switch, sneaker sizes (mm), apparel sizes, related-product kinds, price-chart spans and trade types, with KREAM's Korean labels. Category ids come from /kream/categories, brand names from /kream/brands and keyword filters from a search response. It makes no upstream call.
 
 ### `kream_product`
 
@@ -12230,7 +12794,7 @@ List KREAM related products. Returns the products KREAM shows with a product: ki
 
 ### `kream_search`
 
-Search KREAM products. Searches KREAM, Korea's resale marketplace, for a Korean or English keyword and returns 50 products per page with name, style code, brand, category, current lowest-ask price in KRW, discount, delivery flags, popularity and wish, review and trade count text, image and URL, plus on page 1 the filter sheet for the result (categories, brands, sizes, keyword filters, sorts) and the match count. A query pages up to page 1000 (50,000 products). Every other field KREAM serves is returned unchanged in the extras objects.
+Search KREAM products. Searches KREAM, Korea's resale marketplace, for a Korean or English keyword and returns 50 products per page with name, style code, brand, category, current lowest-ask price in KRW, discount, delivery flags, popularity and wish, review and trade count text, image and URL, plus on page 1 the filter sheet for the result (categories, brands, sizes, keyword filters, sorts) and the match count. A query pages up to page 1000 (50,000 products). With collection (Luxury, Contemporary, Vintage) or brand_filter_id the keyword is optional, which lists a whole collection or brand; this is how to browse KREAM's luxury tab, whose category listing does not exist. Every other field KREAM serves is returned unchanged in the extras objects.
 
 ### `kream_suggest`
 
@@ -12279,6 +12843,26 @@ Get one Kroger store's detail. Returns one Kroger store's public detail: postal 
 ### `kroger_suggest`
 
 Get Kroger search-box suggestions. Returns Kroger's own search-box suggestions for a (possibly empty) query, sourced directly from Kroger's public suggestions API rather than the rendered search page. An empty query returns Kroger's default "trending" shopping shortcuts instead of an error. location_id scopes results to one Kroger store and defaults to a confirmed-working store id when omitted.
+
+### `kworb_radio`
+
+Get US radio audience estimates by day. Returns one day of kworb.net's US radio audience estimates: the ranked 100 songs plus the songs the site lists below them, each with estimated audience in millions, daily change, peak audience, days on the chart, number of radio formats, and the song's rank that day on the US iTunes, Spotify, Apple Music and Shazam charts. Omit date for the latest day; the archive starts on 2012-08-04. These are kworb's estimates and run above the audience figures Billboard publishes.
+
+### `kworb_spotify_chart`
+
+Get a country's latest Spotify chart. Returns the latest daily or weekly Spotify top 200 of one country with stream counts: position, movement, track and artist ids, streams, change in streams, days or weeks on the chart, peak position and total chart streams. Daily charts also carry seven-day streams. date names the day the chart ends on; a country Spotify stopped charting keeps its last chart.
+
+### `kworb_spotify_countries`
+
+List countries with Spotify charts. Lists the 77 Spotify charts kworb.net keeps (global plus 76 countries), read live from its index, with the code that the chart and totals routes take as country, and the two chart periods.
+
+### `kworb_spotify_totals`
+
+Get a country's all-time Spotify totals. Returns every track that ever appeared on a country's daily or weekly Spotify chart, most chart streams first: days or weeks on the chart, time in the top 10, peak position, peak streams and total streams while charting. The site publishes the list as one page; page and per_page slice it.
+
+### `kworb_spotify_track`
+
+Get a track's Spotify chart history. Returns the dated chart history kworb.net holds for one Spotify track id, grouped by country: position and streams on each chart date, with total streams and peak. weekly is the long history, back to 2013 for the oldest tracks; daily holds only about the last 31 charted days. Some hits have weeks missing on the source page, and other versions of a song have their own track id.
 
 ### `kyliecosmetics_collection_products`
 
@@ -12907,6 +13491,10 @@ Search the LinkedIn product directory. Returns one page of LinkedIn's public pro
 ### `linkedin_showcase`
 
 Get Linkedin Showcase Page Info. Returns a LinkedIn showcase page by its showcase page 'id'. The response has the name, headline, about text, industry, follower count, employees on LinkedIn, headquarters, locations, specialties, website, logo, Products section cards when present, affiliated and similar pages, and recent updates with reactions and comment counts. A renamed page is followed to its new address, which 'link' shows. A showcase page that LinkedIn moved to a company page returns that company page, so 'link' is then a '/company/' URL.
+
+### `linkme_page`
+
+Get a Link.me profile page. Returns one Link.me (link.me) profile from its server-rendered page: the profile record (name, bio, verification, profile image and logo, created and updated times, visit count, total links and total followers, subscription, theme, every titled link group with each link's target, face value and follower count, and the published info links such as email and website), the data of every page section (social grid, contact popup, featured links, message-me, forms, gallery, media, media kit, reviews, products, courses, documents, videos), the profile feature flags, the page's JSON-LD ProfilePage, the page metadata and the custom theme stylesheet. Field names are Link.me's own; unmodelled fields are returned in extras. The profile's Stripe account id is never returned. Pass the profile URL or the bare username. An unknown profile returns 404.
 
 ### `liquipedia_all_pages`
 
@@ -17076,6 +17664,10 @@ Get Phys.org top stories. Returns current stories from Phys.org's public all-sto
 
 List Phys.org RSS sections. Lists the seven topic feeds in Phys.org's Topics menu and its two additional public Breaking and Editorials feeds. Every returned slug is accepted by physorg-headlines. Search and tag feeds are not included.
 
+### `pillar_page`
+
+Get a Pillar link-in-bio page. Returns one Pillar (pillar.io) creator page exactly as Pillar's own page loads it from its open shop API: the banner with the creator (alias, the contact_email the creator published, social accounts, media-kit settings, verification and subscription tier, theme customizations), every link with its URL, label, icon and Pillar's own per-link click count, the recommended products with price, brand and reviews aggregate, videos, experiences, digital products and courses, fan requests, recurring memberships and the page-builder items and funnels. Field names are Pillar's own; fields this response does not model are returned in extras. Pass the page URL or the bare username. An unknown page returns 404.
+
 ### `pinedrama_browse`
 
 List one page of PineDrama's whole catalogue. Returns one page of PineDrama's (TikTok's short-drama app) catalogue in the order the app's own discover tab uses: 30 titles per page by default with the upstream cursor and its own has_more flag, consecutive pages do not overlap and the same cursor returns the same page. This is the surface to walk the catalogue: unlike pinedrama-home it honours the page size and keeps paginating. Each row is the same card shape pinedrama-home returns, so any collection id can be passed to pinedrama-drama. The upstream also returns its filter taxonomy in this response; read it from pinedrama-filters rather than here. There is no anonymous genre filter: the genre ids the taxonomy lists do not narrow this endpoint's results.
@@ -19114,7 +19706,7 @@ Extract 10-K/10-Q/8-K item sections. Extracts item sections (e.g. 1A Risk Factor
 
 ### `sec_financials`
 
-Normalized income statement, balance sheet, or cash flow. Returns a company's financial statements across recent periods, resolving EDGAR's inconsistent XBRL tags to a stable schema. Provide cik or ticker.
+Normalized income statement, balance sheet, or cash flow. Returns a company's financial statements across recent periods, resolving EDGAR's inconsistent XBRL tags to a stable schema. Periods are newest first and carry the company's own fiscal year. Provide cik or ticker.
 
 ### `sec_frames`
 
@@ -20062,7 +20654,7 @@ List a SNKRDUNK trading card's related products. Returns the single cards includ
 
 ### `snkrdunk_sales_history`
 
-Get a SNKRDUNK product's sales history. Returns completed sales in JPY. Trading cards and streetwear return a page of sales. For sneaker style codes, returns up to 20 recent sales without pagination. Choose sneaker size IDs from the price chart options.
+Get a SNKRDUNK product's sales history. Returns completed sales in JPY. Trading cards and streetwear return a page of sales. For sneaker style codes, returns up to 20 recent sales without pagination. Choose sneaker size IDs from the price chart options. SNKRDUNK shows card and streetwear sales from the last few days only as an age such as "1 day ago"; when that age spans two days in Japan, sold_date_approximate is true and the sale happened on sold_date_earliest or sold_date.
 
 ### `snkrdunk_search`
 
@@ -20095,6 +20687,10 @@ SofaScore competitions in a category. Returns the competitions (unique tournamen
 ### `sofascore_daily_categories`
 
 SofaScore categories with matches on a date. Returns the categories (countries and international groupings) that have matches for a sport on a date, unchanged in 'data.categories': the category, 'totalEvents', 'totalVideos', 'totalEventPlayerStatistics' and the 'uniqueTournamentIds' playing that day. 'timezone_offset' (UTC offset in seconds, -43200 to 50400) decides which matches fall on the date. Sport keys come from /sofascore/sports.
+
+### `sofascore_day_matches`
+
+SofaScore matches of one day with their data. Returns up to 10 matches per call from one category (such as ITF women's tennis or a country's football) on a UTC date, together with each match's data. Ask for parts (statistics, lineups, incidents, shotmap, odds, point_by_point), and each comes back with its own status: 200 found, 404 SofaScore has none for this match, 503 or 500 not available this time, so get that part from its single-match endpoint. Matches that have not finished, such as postponed ones, are listed with 'skipped' and no parts. Follow 'next_cursor' to read on. Costs 1 credit for the list, plus the price of each part found: 2 for statistics, lineups, shotmap, odds and point_by_point, 1 for incidents. Missing parts are free. The account needs credits for every requested part when the call starts.
 
 ### `sofascore_default_tournaments`
 
@@ -20371,6 +20967,10 @@ SofaScore search by entity type. Searches SofaScore for one entity type and retu
 ### `sofascore_season_events`
 
 SofaScore season fixtures and results. Returns one page (about 30 events) of every fixture or result of a competition season, with the round of each event. The 'direction' enum accepts 'next' (upcoming fixtures) and 'last' (finished results). Follow 'has_next_page' to read further pages: a page past the end, a direction with no events (for example 'next' in a finished season) and a season id that does not belong to the competition all answer 404. Get 'id' from search and 'season' from tournament-seasons.
+
+### `sofascore_season_matches`
+
+SofaScore season matches with their data. Returns up to 10 results of a competition season per call, latest results first, together with each match's data. Ask for parts (statistics, lineups, incidents, shotmap, odds, point_by_point), and each comes back with its own status: 200 found, 404 SofaScore has none for this match, 503 or 500 not available this time, so get that part from its single-match endpoint. Matches that have not finished, such as postponed ones, are listed with 'skipped' and no parts. Follow 'next_cursor' to read on. Costs 1 credit for the list, plus the price of each part found: 2 for statistics, lineups, shotmap, odds and point_by_point, 1 for incidents. Missing parts are free. The account needs credits for every requested part when the call starts.
 
 ### `sofascore_sports`
 
@@ -21360,6 +21960,10 @@ Retrieve Spotify track similar albums. Lists albums similar to a Spotify track, 
 
 Search Spotify tracks. Returns Spotify track search results for a search term. Caller-supplied Spotify bearer or client tokens are not required.
 
+### `stan_page`
+
+Get a Stan Store page. Returns one Stan Store (stan.store) storefront from the store page's own Next.js payload: the creator (full name, bio, image, color, language, currency, socials, consent and policy settings), the store theme and every block of the store with its type (link, digital-download, one-on-one, meeting, phone, title section, referral link), button text, and for products the title, HTML description, price, sale price and currency, reviews, questions, inventory and meeting settings, plus the sections that order the blocks (each lists its page_ids; page bodies are served once in store.pages). Field names are Stan's own; unmodelled fields are returned in extras. The creator's Stripe keys and account ids are never returned. Pass the store URL or the bare username; product page URLs (/{username}/p/{slug}) are rejected because the store response already carries every product. An unknown store returns 404.
+
 ### `standard_article`
 
 Get Evening Standard article content. Returns one Evening Standard article by its canonical 'standard.co.uk' article 'url'. The response has the title, description, publish and update times, section, authors, lead image, body 'paragraphs' and a 'paywalled' flag.
@@ -21382,11 +21986,11 @@ Get Evening Standard RSS sections. Lists the Evening Standard sections accepted 
 
 ### `staples_category`
 
-Get a Staples category page. Returns the Next.js page state Staples embeds on a category page: the product listing (searchState with product tiles, facets, total count and breadcrumbs) for class ids such as CL164886 or the landing state for super-category ids such as SC1676, unchanged.
+List products in a Staples category. Returns one page of a Staples category as clean JSON: products with price, stock, delivery, rating and specifications, plus the total, the filters with their filter_hash and the category path. A top-level category such as SC1676 returns its subcategories instead of products.
 
 ### `staples_product`
 
-Get a Staples product page. Returns the Next.js page state Staples embeds on a product (SKU) page: skuState with the product, price, availability, specifications, images and reviews, plus the page, query and build id, unchanged.
+Get a Staples product. Returns one Staples product as clean JSON: name, brand, model, current and regular price, savings, Auto Restock price, stock, delivery dates, specifications, images, rating breakdown, size or color variants, related product ids and any bundle offer. Prices, stock and delivery dates apply to the zip_code in the response.
 
 ### `starbucks_menu`
 
@@ -21424,9 +22028,25 @@ Get global achievement completion percentages for a Steam app. Returns the globa
 
 Get Steam store details for an app. Returns store metadata for a single Steam app (title, type, price, developers/publishers, platforms, genres, categories, release date, metacritic, recommendation and achievement counts). cc selects the store region (and price currency) and l the text language. filters is a comma-separated subset of allowed fields to shrink the payload.
 
+### `steam_app_depots`
+
+List a Steam app's depots, branches and builds. Returns the depots and branches of one Steam app. Each branch has its current build id, update time and whether it needs a password. Each depot has its platforms, language, architecture, the DLC it belongs to, and for every branch the manifest id with its installed and download size. Keep one branch with branch.
+
 ### `steam_app_dlc`
 
 List the DLC of a Steam app with store details. Returns the DLC Steam's store lists for one app, in Steam's order, each with its store item: name, release date, review summary and price in the chosen country's currency. Apps without DLC return an empty list. dlc_appids repeats the ids Steam listed; unavailable names any the store returned no item for.
+
+### `steam_app_events`
+
+List every post on a Steam app's news hub. Returns every kind of post on one Steam app's news hub, newest first: news, in-game events, broadcasts, updates, releases and sales. Each has its category, publish and edit times, full text, language, votes and comment count. Filter by category or earliest day, and page back with cursor. For updates only, with their size, use /steam/app/updates.
+
+### `steam_app_followers`
+
+Get how many people follow a Steam game. Returns the follower count of one Steam game, read from the game's official group on Steam Community, with the followers online, in a game and in the group's chat now, and the group's name, description and pictures. A DLC or an app without a group returns not found.
+
+### `steam_app_info`
+
+Get the Steam client record of an app. Returns what the Steam client itself knows about one app: type, release state, developers, publishers, franchises, platforms, install folder, launch options, tags, categories, languages, DLC ids, review score, ratings, achievements and Deck compatibility. It covers games, DLC, demos, tools, servers and hardware, including apps without a store page. Everything else in the record is in record. For store text, prices and pictures, use /steam/app.
 
 ### `steam_app_media`
 
@@ -21436,9 +22056,29 @@ Browse public Steam app screenshots, artwork, or videos. Lists one public Steam 
 
 Discover public Steam app-hub media filters. Reads one app-hub media page and returns the public screenshots, artwork and video tabs, Steam's source browsefilter values, and the page size shown by the page.
 
+### `steam_app_updates`
+
+Get a Steam app's updates and patch notes. Returns the update posts of one Steam app, newest first: small updates and patch notes, regular updates and major updates, the same posts as the Updates view of Steam's news hub. Each has its type, publish and edit times, full text, language, votes, comment count and, where the developer linked one, the build id. Filter by type, patch-note tag or earliest day, and page back with cursor. For every kind of post, including news and events, use /steam/app/events.
+
+### `steam_bundle`
+
+Get a Steam bundle with its price and apps. Returns one Steam store bundle: its price in the chosen country with the bundle and combined discounts, whether it is sold only as a whole, and every app in it with that app's own price. The bundle id is the number in a store.steampowered.com/bundle/ URL. A bundle that is not sold in the country returns not found.
+
+### `steam_catalog`
+
+Query the Steam store catalog by any filters. Queries the whole Steam catalog with any mix of filters: item type, release state and dates, community tags, store categories, price, discount and when it ends, review rating, Steam Deck rating, platforms, content descriptors, parent game and modded game. Order by top sellers, most wishlisted, most played, rating, release date, name or app id. Each title has its price, reviews, release, tags, platforms and pictures. Upcoming games and ending discounts are the two common uses beyond /steam/category.
+
+### `steam_categories`
+
+List the Steam store categories. Lists every category Steam puts on a store page, with its id, name and icon: item types, player modes, features, accessibility options, controller support and cloud gaming. The ids go in the categories filter of /steam/catalog and are the category ids of /steam/app.
+
 ### `steam_category`
 
 Browse a store category (tag) with weighted community tags. Returns a catalog slice for a community tag / category, carrying each item's WEIGHTED community tags, review-score breakdown, developer/publisher credits, release date, platforms and price. The slug is a numeric tag id or a tag name (case- and separator-insensitive, e.g. rogue_like); resolve ids via /steam/tags/list. Ordering is Steam's default relevance — for sorted or os/price-faceted browse use /steam/tags.
+
+### `steam_changes`
+
+List the latest changes to Steam apps and packages. Returns the Steam apps and packages whose record changed after a change number, newest first. Without since it returns the last 500 change numbers. Pass the response's change_number as since in the next call to follow changes without gaps. apps_complete and packages_complete are false when since is too old for Steam to list everything.
 
 ### `steam_charts_best_of_year`
 
@@ -21491,6 +22131,22 @@ Browse a public creator's Steam Workshop items or collections. Lists one public 
 ### `steam_creator_workshop_discovery`
 
 Discover a creator's Steam Workshop filters. Reads the selected public profile Workshop tab and returns its available app choices, tag names, views, sort and page-size values.
+
+### `steam_curator`
+
+Get a Steam curator profile. Returns one Steam curator's profile: name, description, followers, number of reviews, usual tags, the websites and social profiles it links to, its Steam group and the day that group was founded.
+
+### `steam_curator_lists`
+
+List a Steam curator's themed lists. Returns the themed lists one Steam curator made, such as a list of its favorite strategy games. Each list has its title, text, dates and every app in it with the curator's review. A curator without lists returns an empty list.
+
+### `steam_curator_reviews`
+
+List a Steam curator's reviews. Returns the reviews of one Steam curator with the game, verdict, text, day, link to the full review, whether the product was free, and the game's current price and tags. Order by newest review, best-selling game, newest game or discount, and filter by verdict or community tag. It also counts the curator's reviews by verdict and by tag.
+
+### `steam_curators`
+
+List Steam's top curators. Returns Steam's curator ranking. Each curator has its name, description, followers, number of reviews by verdict, last review time, links and up to eight recent reviews. By default it lists curators who reviewed something in recent months, as Steam does; state=all adds the rest. Steam offers no search by curator name.
 
 ### `steam_discussion_board_topics`
 
@@ -21572,9 +22228,25 @@ Get recent news posts for a Steam app. Returns recent news and announcement post
 
 Get Steam store details for a package. Returns details for a Steam package (a purchasable bundle): name, the apps it contains, price, platforms, and release date. cc selects the store region and price currency.
 
+### `steam_package_contents`
+
+List the apps and depots a Steam package grants. Returns every app and depot one Steam package (sub) grants, with its billing type, license type, status and sale rules. It covers free, promotional and retired packages the store no longer describes. For the price of a package on sale, use /steam/package.
+
 ### `steam_players`
 
 Get the current concurrent-player count for a Steam app. Returns the current number of concurrent players for a Steam app, given its numeric 'appid' such as '570'. The response has 'appid', 'player_count' and a 'source_url'. An app with no player-count data returns 404.
+
+### `steam_points_shop_apps`
+
+List games with Steam Points Shop items. Lists every game and Steam event that has Points Shop items, with whether anyone can buy some of them or only owners of the game. Filter to events or to entries open to everyone.
+
+### `steam_points_shop_items`
+
+List Steam Points Shop items. Lists the rewards of the Steam Points Shop: backgrounds, emoticons, stickers, chat effects, avatar frames, animated avatars, profiles, keyboard skins, startup movies, badges and bundles. Each has its price in points, game, dates, pictures and videos. Filter by game, kind, animation, name or community tag, and page with cursor.
+
+### `steam_promotions`
+
+List the messages Steam promotes now. Returns the messages Steam shows everyone in the pop-up of its client right now: seasonal sales, weekend and midweek deals, free weekends, new releases and pre-purchases. Each has its kind, start and end, the app, package, publisher or bundle it is about, its link and its content. There are often only a few, and past messages are not available.
 
 ### `steam_reviews`
 
@@ -21588,9 +22260,29 @@ Get the review up/down histogram for a Steam app. Returns the positive/negative 
 
 Search the Steam store by title. Resolves a search term to Steam apps via the store typeahead (title, appid, price, platforms, metascore). Best for title -> appid lookup; returns roughly ten results. For faceted, paginated search use /steam/search/results.
 
+### `steam_search_filters`
+
+List every Steam store search filter value. Lists every filter of Steam's store search with all of its values and labels: tags, item types, features, player modes, controller support, accessibility, platforms, languages, Deck compatibility, VR, price steps and sort orders. Filters are named like the parameters of /steam/tags, so a value can be sent there as it is. Read live from Steam's search page.
+
 ### `steam_search_results`
 
 Faceted, paginated Steam store search. Runs the Steam store search with pagination and sorting and returns the result rows (appid, title, release date, review summary, price, platforms). Supports start/count paging and sort_by.
+
+### `steam_stats_bandwidth`
+
+Get the bandwidth of Steam downloads over 48 hours. Returns the bandwidth Steam's download servers used over the last 48 hours, in gigabits per second every ten minutes, for each of eight world regions, with the current value and the peak.
+
+### `steam_stats_downloads`
+
+Get Steam download traffic by country. Returns how many bytes Steam delivered to each country in the last 7 days and the average download speed there, plus the same for each US state. These are the numbers behind the map on Steam's download statistics page.
+
+### `steam_stats_downloads_networks`
+
+Get Steam download speeds of a country's networks. Returns the largest internet providers of one country by Steam traffic, up to ten, with the average download speed of Steam clients on each.
+
+### `steam_stats_users`
+
+Get how many users are logged in to Steam. Returns how many accounts are logged in to Steam now and at each sample of the last 48 hours, about one every five minutes. It is the series behind the chart on Steam's own stats page and covers all of Steam; for one game use /steam/players.
 
 ### `steam_steamspy`
 
@@ -21627,6 +22319,26 @@ Discover Steam Workshop sections and tags. Reads the app's public Workshop page 
 ### `steam_workshop_item`
 
 Get a Steam Workshop item or collection. Returns the public Workshop item's title, owner, description, tags, preview images and, for a collection, all child items displayed by Steam.
+
+### `steamcharts_app`
+
+Get a Steam game's monthly player stats. Returns one Steam game's concurrent-player figures from SteamCharts: players now, the 24-hour and all-time peaks, the last 30 days, and a table of every month since tracking began (July 2012 at the earliest) with average players, gain, percentage gain and peak. For the raw time series use /steamcharts/app/{appid}/history.
+
+### `steamcharts_app_history`
+
+Get a Steam game's player count history. Returns one Steam game's whole concurrent-player series from SteamCharts, back to July 2012 for the oldest games: hourly samples for the last 30 days, daily peaks for the 60 days before them, and monthly peaks before that. Each point carries its time, player count and resolution (month, day or hour). For monthly averages and gains use /steamcharts/app/{appid}.
+
+### `steamcharts_search`
+
+Search Steam games with player trends. Finds Steam games by name on SteamCharts, highest 30-day average first, and returns each match's app id, current players, 30-day average players, and the gain on the 30 days before as a number and a percentage. The site returns at most 25 matches and has no further pages. Very short or common words such as "the" find nothing.
+
+### `steamcharts_top`
+
+List Steam games by current players. Returns one page of SteamCharts' ranking of Steam games by current players, 25 a page and more than 13,000 games deep. Each game has its rank, app id, name, current players, 30-day peak, player hours over the last 30 days, and player hours for each of those days.
+
+### `steamcharts_trending`
+
+Get trending Steam games and peak records. Returns the two lists on SteamCharts' front page: the games whose player count rose most over 24 hours, with the percentage change and current players, and the highest all-time concurrent-player peaks on Steam with the month each was set. Every game also carries its hourly player counts for the last 48 hours.
 
 ### `stevemadden_collection_products`
 
@@ -22076,6 +22788,10 @@ Taiwan Jobs (台灣就業通) vacancy. Returns one 台灣就業通 vacancy page 
 
 Taiwan Jobs (台灣就業通) job search. Searches 台灣就業通 (job.taiwanjobs.gov.tw), the national job board of Taiwan's Workforce Development Agency, with every criterion of its 找工作 search bar and 其他查詢條件 panel: keyword q, city and district codes, occupation codes, pay type with a minimum amount, special zone, update window, industry codes, work shifts, short-term work, rest days, education, experience and years, English, Japanese, Taiwanese, Hakka and another language's level, listed companies, meals, lodging, disability type, family-friendly items and online application; plus the result tab (all, full_time, part_time, or one partner job bank: 104, 1111, 518, cakeresume, yes123) and the sort. Codes come from taiwanjobs-codes, enum values from taiwanjobs-filters; list parameters repeat and are ORed. Each search runs in a fresh anonymous session. The site returns at most 1,000 rows per search: total is capped at 1,000 (capped=true when more match) and page*page_size must stay within it, so narrow by city, district, occupation or update window to reach the rest. Rows keep every field the site returns with lower-cased keys (employer_id, hire_id, compname, cjob_name, occu_desc, availreqnum, cityname, zipname, salarytp, salary_l, salary_u, edgrdesc, experience, job_detail, trandate, apply_cd, ...; partner bank rows: rid, comp_name, job_name, job_type, job_location, salary_type, req_edu, req_exp, upd_date, job_desc) plus url; Traditional Chinese text is kept as returned. A deep page is slow (the site takes about 0.07 s a row from the start). sort enum: 'updated_desc', 'updated_asc', 'location', 'education_desc', 'education_asc', 'salary_type_desc', 'salary_type_asc'. source enum: 'all', 'full_time', 'part_time', '104', '1111', '518', 'cakeresume', 'yes123'. salary_type enum: 'monthly', 'daily', 'hourly', 'piecework'. special_zone enum: 'teenager', 'aborigine', 'foreignspouse', 'newlife', 'woman'. posted_within enum: 'today', '3_days', '1_week', '2_weeks', '1_month'. shifts enum: 'any', 'day', 'evening', 'night', 'two_shifts', 'three_shifts', 'four_shifts_two_rotations', 'part_time'. employment_term enum: 'short_term', 'non_short_term'. rest_days enum: 'two_day_weekend', 'rotating', 'company_rules', 'scheduled'. education enum: 'any', 'doctorate', 'master', 'bachelor', 'associate', 'high_school', 'junior_high', 'elementary'. experience enum: 'none', 'required'. language level enum: 'none', 'basic', 'fair', 'fluent'. meals and lodging enum: 'provided', 'not_provided'. disability enum: 'any', 'visual', 'hearing', 'balance', 'voice_speech', 'limb', 'upper_limb', 'lower_limb', 'intellectual', 'organ_function', 'facial', 'dementia', 'autism', 'chronic_mental_illness', 'multiple', 'other', 'epilepsy', 'rare_disease', 'chromosomal', 'metabolic'. friendly_items enum: '1', '1-1', '1-2', '1-3', '1-4', '2', '2-1', '2-2', '2-3', '2-4', '2-5', '2-6', '3', '3-1', '3-2', '3-3', '3-4', '3-5', '4', '4-1', '4-2', '4-3', '4-4', '5', '5-1', '5-2', '5-3'.
 
+### `taplink_page`
+
+Get a Taplink page. Returns one Taplink (taplink.cc) page from the data its HTML embeds: window.account (account and profile ids, nickname, profile link, language, tariff, currency, theme, avatar descriptor, products, widgets, custom domain) and window.data (the page id and every block in order, each with its block type name such as avatar, text, link or product, its options such as the link title and target value, and its stat id). Field names are Taplink's own; unmodelled fields are returned in extras. Pass the page URL or the bare nickname. A nickname that is not a page returns 404.
+
 ### `taptap_app`
 
 Get one TapTap game's public catalogue detail. Returns one TapTap game's public catalogue metadata from its server-rendered page: title and alternate name, developer, the page's description, genre and every tag the page renders, platforms, supported languages, store/package metadata (version, file size, published/updated timestamps, download counter, whether it is a download offer and its currency), aggregate rating on the page's own 1-10 scale, and the page's Related Games list. Game ids come from taptap_top_charts, taptap_tag_games or a Related Games entry. The response also carries every schema.org block the page prints (json_ld), the page's server-rendered lists (feeds: similar and recommended games, update logs and the community posts and reviews the page shows, with the site's own item objects including images, videos and author fields) and the page's complete hydrated Nuxt state (nuxt), unfiltered. An unknown numeric id returns 404 and a non-numeric id returns 400. The transport is the qualified production HTTP profile and only the site's server-rendered page is read.
@@ -22135,6 +22851,150 @@ Search Target products. Searches Target products and returns products plus every
 ### `target_stores`
 
 Find Target stores near a location. Returns Target's physical stores near a ZIP code, a free-text "city, state", or a "latitude,longitude" pair, including each store's store_id, status, distance, phone, address, service list, time zone, and two weeks of daily opening hours. Use the returned store_id values with the store_id parameter on target-search, target-category-products, target-filter-options, and target-product.
+
+### `tcdb_birthdays`
+
+List TCDB birthdays. Lists the people with trading cards who were born on one day of the year.
+
+### `tcdb_card`
+
+Get a TCDB card. Returns one card: number, name, team, set, tags and front and back images. Give path, url, or both set_id and card_id.
+
+### `tcdb_card_of_the_day`
+
+List TCDB cards of the day. Lists the card TCDB featured each day, newest first, with the member's comment and image.
+
+### `tcdb_card_prices`
+
+List a TCDB card's price reports. Lists the prices members reported for one card, split into ungraded, graded and autographed, with the median TCDB calculates.
+
+### `tcdb_card_rankings`
+
+Rank a person's or set's cards. Ranks the cards of one person or set by how often they won TCDB's visitor votes between two cards. Give exactly one of person_id and set_id.
+
+### `tcdb_card_search`
+
+Search TCDB cards by field. Finds cards in one sport by any mix of year, set name, set type, card number, person, team and note. Give at least one of them besides sport.
+
+### `tcdb_card_show`
+
+Get a card show. Returns one card show: date, hours, address, organiser's notes and website.
+
+### `tcdb_card_shows`
+
+List upcoming card shows. Lists upcoming trading card shows. Without a region it returns the next shows everywhere and the regions that have any.
+
+### `tcdb_companies`
+
+List trading card companies. Lists card manufacturers with the website and other links TCDB has for each.
+
+### `tcdb_filter_options`
+
+List TCDB card filter values. Lists the years, card types, teams, brands and notes that exist for one person or team. They are the values the person and team routes accept. Give exactly one of person_id and team_id.
+
+### `tcdb_glossary`
+
+Look up TCDB note codes. Explains the note codes TCDB puts on cards, such as RC or AU, for one first letter or digit.
+
+### `tcdb_hall_of_fame`
+
+List a hall of fame's members. Lists the members of one sports hall of fame by induction year, with their TCDB person ids.
+
+### `tcdb_in_memoriam`
+
+List people who died on TCDB. Lists people with trading cards who have died, with birth and death year and age. It covers all sports newest first, or one sport and year.
+
+### `tcdb_names`
+
+Browse people on TCDB. Lists every person in a sport under one first letter. The letter applies to the last name or, with group_by, to the birth city, country, state or college.
+
+### `tcdb_person`
+
+List a person's TCDB cards. Returns the cards of one athlete or other person. Without filters it returns the 10 cards on the overview page; with a filter or page it returns the full matching list, 50 cards a page. Give one of id, path and url.
+
+### `tcdb_publication`
+
+Get a card hobby magazine issue. Returns one magazine or price guide issue: title, date, cover image and the people on it.
+
+### `tcdb_publications`
+
+List card hobby magazines. Lists card collecting magazines and price guides of a sport. Without a filter it returns the available years and titles; with a year or a title it returns the issues.
+
+### `tcdb_releases`
+
+List TCDB release dates. Lists set release dates: the current calendar, or one month.
+
+### `tcdb_search`
+
+Search Trading Card Database. Searches Trading Card Database (TCDB) in one sport or category and returns the best match plus sets, people and teams, each with its id.
+
+### `tcdb_set`
+
+Get a TCDB set. Returns one card set: title, sport, year, number of cards, rating, size, notes, and the cards previewed on its overview page. Give one of id, path and url.
+
+### `tcdb_set_checklist`
+
+Get a TCDB set checklist. Returns the full checklist of a set, page by page, with number, name, notes, team and printed variations. It can also return only the rookies, the hall of famers, the errors and variations, one team or one note.
+
+### `tcdb_set_filters`
+
+List a TCDB set's filters. Lists the teams and the note codes that appear in a set. They are the values the set checklist accepts as team_id and note.
+
+### `tcdb_set_images`
+
+List a TCDB set's packaging images. Lists the photos of a set's packs, boxes and albums, and its sell sheets and advertisements.
+
+### `tcdb_set_index`
+
+List TCDB years and brands. Lists every year that has sets in a sport, and the brands whose names start with one letter or digit.
+
+### `tcdb_set_inserts`
+
+List a TCDB set's inserts. Lists the insert, parallel and related sets of a card set, with the odds or other detail TCDB prints for each.
+
+### `tcdb_set_prices`
+
+List a TCDB set's card prices. Lists the cards of a set with the price members reported for each, ungraded and graded.
+
+### `tcdb_set_types`
+
+List TCDB set and card types. Lists the set type codes that card search accepts for one sport, and the extra card type codes that person and team filters use.
+
+### `tcdb_sets`
+
+List TCDB sets by year or brand. Lists the card sets of a sport for one year or one brand, with TCDB's own group for each set. Give exactly one of year and brand.
+
+### `tcdb_tagged`
+
+List TCDB cards by tag. Lists the cards with one tag, for all sports or one. Give one of id, path and url.
+
+### `tcdb_tags`
+
+List TCDB card tags. Lists every tag TCDB members put on cards, such as Airborne or Practice Jersey, with its id.
+
+### `tcdb_team`
+
+List a team's TCDB cards. Returns the cards of one team. Without filters it returns the 10 cards on the overview page; with a filter or page it returns the full matching list, 50 cards a page. Give one of id, path and url.
+
+### `tcdb_team_people`
+
+List a TCDB team's people. Lists the people of one team: the current roster, everyone with a card for the team, or its hall of famers.
+
+### `tcdb_teams`
+
+List TCDB teams by league. Lists every team of a sport, grouped by league.
+
+### `tcdb_top_collectors`
+
+List a person's or team's collectors. Lists the TCDB members who own the most different cards of one person or team. Give exactly one of person_id and team_id.
+
+### `tcdb_top_searches`
+
+List TCDB's top searches. Lists what visitors searched for most in the last 24 hours, 7 days, 30 days or 6 months.
+
+### `tcdb_top_sets`
+
+List TCDB's top-rated sets. Lists the sets members rate highest, over all sports or for one sport or brand.
 
 ### `tcgplayer_filters`
 
@@ -22880,6 +23740,14 @@ Retrieve TikTok Creative Center trending videos. Returns TikTok Creative Center'
 
 Retrieve the TikTok explore feed for a category. Returns the TikTok explore feed for a category, given its category type 'id' from the category endpoint. The response has 'itemList' with the videos, 'hasMore' and a 'cursor'. A feed that comes back empty is reported as an upstream error, not as an empty list.
 
+### `tiktok_live_categories`
+
+List the TikTok LIVE category drawer. Returns the category drawer of www.tiktok.com/live as the page loads it. scene 0 (default) returns every top tab (Gaming, Lifestyle and the hidden setting section) with its sub_tabs; scene 1 returns the flat Recommended categories strip. Each sub-tab carries tab_name, tab_type, rank_type, viewer_count, position and a cover_url. A sub-tab's tab_type is the tag tiktok-live-feed takes: a Gaming sub-tab with tab=gaming, a Lifestyle sub-tab with tab=lifestyle, a section sub-tab with tab=section. The games, sub-tabs and viewer counts change as streams start and end, so read them rather than hard-coding them.
+
+### `tiktok_live_feed`
+
+List rooms live now on one TikTok LIVE tab. Returns one batch of live rooms for a www.tiktok.com/live tab: for_you (the default, about 20 rooms), recommended, gaming, lifestyle or section. Each data entry is passed through as TikTok's webcast feed returns it, with the room in data: id and id_str, title, owner (id, nickname, avatar, bio), user_count, stats, like_count, cover, stream_url and the room's tags; extra carries has_more and total. tag narrows a tab to one sub-tab from tiktok-live-categories: a game for gaming (omit it for all games), a lifestyle sub-tab such as chatting or fashion for lifestyle (default lifestyle) and a section such as Esports for section, where it is required. A sub-tab with nobody live returns an empty data list; a tab without a tag always has rooms. This is a refresh feed with no cursor: each call returns a fresh batch, so call again for more rooms. Use tiktok-mobile-live-room with a room id for full room detail. The Following tab is the signed-in viewer's own feed and is not offered.
+
 ### `tiktok_mobile_anchor_list`
 
 Anchor catalogue used by the video composer. Returns the anchor catalogue TikTok exposes for attaching a tag, product or place to a video. Entry shapes vary by anchor type, so each entry is returned as raw JSON rather than coerced into one schema.
@@ -23079,6 +23947,30 @@ Search TikTok hashtags. Searches TikTok hashtags (challenges) for 'keyword'. 'cu
 ### `tiktok_search_user`
 
 Search TikTok users. Searches TikTok users for 'keyword', with 'cursor' (default 0) for paging. The response has 'user_list' with the matching accounts, plus a 'cursor' and 'has_more' to continue. Pass the returned 'cursor' back to fetch the next page.
+
+### `tiktok_shortdrama_categories`
+
+List the TikTok short-drama filter taxonomy. Returns the filter rows of www.tiktok.com/shortdrama exactly as the page loads them: four rows (setting/genre, characters, stories, releases), each led by its "all" option. Every value carries categoryFilterType (1 the row's all-option, 2 a tag, 3 a release window), name and starlingKey; tags carry the categoryID to pass as genre (row 1), character (row 2) or story (row 3) to tiktok-shortdrama-list, and release values carry recentDays (7 or 30) for its released parameter. This is the discovery endpoint for those filters; the set is served by TikTok and can change, so read it rather than hard-coding ids.
+
+### `tiktok_shortdrama_creator`
+
+List one page of a TikTok creator's short dramas. Returns one page of the short dramas a creator publishes, as their profile's short-drama tab loads them: a dramaList of cards (dramaID, dramaName, description, cover and zoomCover, numVideos, numWatched, totalDuration, themes, isLimitedFree, metadataLanguageCode) with a cursor and hasMore. Take sec_uid from author.user.secUid on any short-drama card, or from tiktok-profile. A creator with no short dramas returns an empty page.
+
+### `tiktok_shortdrama_detail`
+
+Get one TikTok short drama. Returns one short drama's detail card as the www.tiktok.com drama page loads it: dramaID, dramaName, description, cover and zoomCover image links, numVideos, numWatched, totalDuration, themes, isLimitedFree, metadataLanguageCode, authorUID and the creator's author object (user and stats). Take drama_id from any short-drama list. An id TikTok does not know is answered upstream with a card that echoes only the id, which is returned as not found.
+
+### `tiktok_shortdrama_episodes`
+
+List one page of a TikTok short drama's episodes. Returns one page of a short drama's episodes in order, as the drama page's player loads them, with totalEpisodeCount. Each episode is the full TikTok video item passed through: id, desc, createTime, video (cover image links and duration), stats, author and a dramaInfo block with the episode's position. TikTok sends no play or download address for short-drama episodes, and width and height are 0. Image links expire after about two days. Pass cursor back unchanged to read the next page while hasMore is true. A title with no episodes (or an unknown drama_id) is returned as not found.
+
+### `tiktok_shortdrama_list`
+
+List one page of TikTok short dramas. Returns one page of the www.tiktok.com/shortdrama catalogue for one of the page's tabs: all (themeType 10, the default), trending and new (the Rankings tab's two toggles, themeType 7 and 8, which also return rankingUpdateTsp) or latest (themeType 9). Each title in dramaList is passed through as TikTok returns it: dramaID, dramaName, description, cover and zoomCover image links, numVideos, numWatched, totalDuration, themes, the isLimitedFree/labelHot/labelNew badges, authorUID and the creator's author object. genre, character and story take categoryIDs from tiktok-shortdrama-categories and narrow the all and latest tabs (an id TikTok does not know returns an empty page); released (7 or 30) narrows the all tab. The ranking tabs ignore every filter upstream, so a filter sent with them is rejected. Pass cursor back unchanged to read the next page while hasMore is true. Take a dramaID to tiktok-shortdrama-detail or tiktok-shortdrama-episodes.
+
+### `tiktok_shortdrama_recommendations`
+
+List the short dramas TikTok recommends next to one title. Returns the "more like this" list the drama page shows beside one title: a dramaList of cards in the same shape as tiktok-shortdrama-list. TikTok requires both the title's dramaID and its creator's authorUID (both are on every card), so pass the pair from the same card. There is no cursor: the upstream returns one list.
 
 ### `tiktok_top_ads_analysis`
 
@@ -24046,7 +24938,7 @@ Fetch a document's full bibliographic data, abstract, description, and claims. F
 
 ### `usptoppubs_search`
 
-Search USPTO's own patent full-text search index. Searches USPTO Patent Public Search's full-text index of granted patents and published applications, returning bibliographic results (title, applicant/assignee, inventors, filing and publication dates, application number, IPC/CPC classifications, page count). q accepts USPTO's full Advanced Search query syntax -- field-specific search (e.g. battery.ti., Microsoft.as.), date ranges (@pd>=20200101<=20241231), boolean and proximity operators, and wildcards -- see the markdown doc for the full field-code table and syntax reference.
+Search USPTO's own patent full-text search index. Searches USPTO Patent Public Search's full-text index of granted patents and published applications, returning bibliographic results (title, applicant/assignee, inventors, filing and publication dates, application number, IPC/CPC classifications, page count). q accepts USPTO's full Advanced Search query syntax -- field-specific search (e.g. battery.ti., Microsoft.as.), date ranges (@pd>=20200101<=20241231), boolean and proximity operators, and wildcards. Two or more plain words find documents with all of them in one paragraph, best match first; every other query is sent as written, newest first -- see the markdown doc for the full field-code table and syntax reference.
 
 ### `vanguardng_article`
 
@@ -24814,7 +25706,7 @@ Scrape a URL into markdown, HTML, links or metadata. Fetches a single public URL
 
 ### `web_search`
 
-Search the public web. Search the public web through Brave (its cloaked result links are resolved to their destinations), falling back to DuckDuckGo and then Yahoo when Brave yields no usable links; each hit names its provider. limit (1-50, default 10) is honoured by reading up to 3 result pages; each successful result page read costs 3 credits, and optional page reads (5 credits each) remain scoped to each result host. country and language select the result locale (defaults us and en-us).
+Search the public web. Search the public web through Brave (its cloaked result links are resolved to their destinations), falling back to DuckDuckGo and then Yahoo when Brave yields no usable links; each hit names its provider. limit (1-50, default 10) is honoured by reading up to 3 result pages; each successful result page read costs 3 credits, and optional page reads (3 credits each) remain scoped to each result host. country and language select the result locale (defaults us and en-us).
 
 ### `web_techstack`
 
@@ -24954,7 +25846,7 @@ Get one Whataburger store's detail. Returns one Whataburger store: postal addres
 
 ### `whatnot_browse`
 
-Browse Whatnot live shows by category. Returns the live and upcoming shows currently listed under a Whatnot category: seller, title, status, start time, thumbnail, and tags.
+Browse Whatnot live shows by category. Returns the live and upcoming shows listed under a Whatnot category, live shows first: seller, title, status, start time, viewers, country, currency, thumbnail and tags. Set 'country' to list only shows shipped from one country, for example 'GB'; without it most non-US shows are left out. Page on with 'next_cursor', passed back as 'cursor'.
 
 ### `whatnot_categories`
 
@@ -24962,7 +25854,7 @@ Get Whatnot's category list. Returns Whatnot's full top-level category list (e.g
 
 ### `whatnot_live`
 
-Get a Whatnot live show's current shop feed. Returns a Whatnot live show's current shop feed: every product, auction, and giveaway listing currently visible in the show, each with its seller's rating.
+Get a Whatnot live show's current shop feed. Returns a Whatnot live show's current shop feed: the show itself, its product, auction and giveaway listings, and its breaks with each spot's team or player name and whether it is sold. Prices are asking or starting prices: Whatnot does not show bids or final prices without an account.
 
 ### `whatnot_seller`
 
@@ -25350,7 +26242,7 @@ Get XDA RSS sections. Lists the XDA sections accepted by 'xda-headlines', includ
 
 ### `xiaohongshu_explore`
 
-Anonymous Xiaohongshu explore/channel feed. Returns one page of the anonymous Xiaohongshu explore feed as normalized note cards: note id, a note_url carrying its short-lived xsec_token, type, title, cover image, like count, a public author card, and the site that produced the cards. Omit channel_id for the upstream default recommendation feed; use channel_id with an id from the channels list returned by this endpoint for a category feed. The upstream serves one server-rendered page per channel (typically 20-35 cards) and has no credential-free cursor, so there is no pagination. Search, user profiles, comments, and note detail without a feed token are not available on this anonymous surface. The xsec_token in note_url is short-lived; call /xiaohongshu/note promptly with the returned note_url, and re-run this endpoint for a fresh token when it expires. The mainland site serves its feed only to mainland-China network regions and redirects everyone else to its international sibling, so source chooses which site answers: mainland (default) reads only the mainland feed and reports that regional redirect as an upstream 503; international reads only the international feed; auto reads the mainland feed and falls back to the international one only when that regional redirect is the reason it failed. The response's source field always names the site that actually answered, and the two sites are different corpora with no shared notes, so a caller that needs mainland cards must not accept source=rednote. International cards carry https://www.rednote.com/discovery/item/<id> note_urls, which /xiaohongshu/note does not accept; read them with /rednote/note.
+Anonymous Xiaohongshu explore/channel feed. Returns one page of the anonymous Xiaohongshu explore feed as normalized note cards: note id, a note_url carrying its short-lived xsec_token, type, title, cover image, like count, a public author card, and the site that produced the cards. Omit channel_id for the upstream default recommendation feed; use channel_id with an id from the channels list returned by this endpoint for a category feed. The upstream serves one server-rendered page per channel (typically 20-35 cards) and has no credential-free cursor, so there is no pagination. Search, user profiles, comments, and note detail without a feed token are not available on this anonymous surface. The xsec_token in note_url is short-lived; call /xiaohongshu/note promptly with the returned note_url, and re-run this endpoint for a fresh token when it expires. The mainland site serves its feed only to mainland-China network regions and redirects everyone else to its international sibling, so source chooses which site answers: auto (default) reads the mainland feed and falls back to the international one only when that regional redirect is the reason it failed; mainland reads only the mainland feed and reports the redirect as an upstream 503; international reads only the international feed. The response's source field always names the site that actually answered, and the two sites are different corpora with no shared notes, so a caller that needs mainland cards must send source=mainland or reject source=rednote. International cards carry https://www.rednote.com/discovery/item/<id> note_urls, which /xiaohongshu/note does not accept; read them with /rednote/note.
 
 ### `xiaohongshu_note`
 
