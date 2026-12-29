@@ -454,7 +454,7 @@ Get an anime/manga character. Returns a character profile by AniList id: names, 
 
 ### `anime_character_search`
 
-Search anime & manga characters. Searches anime and manga characters by name. Returns character summaries (name, native name, image, favourites), paginated.
+Search public AniList anime and manga characters by name, such as Frieren. Returns paginated character IDs, names, native names, images and favorite counts where available. Page numbering starts at 1. per_page defaults to 10 and supports up to 50. Use anime_character with a returned ID for the detailed profile.
 
 ### `anime_rankings`
 
@@ -750,7 +750,7 @@ Retrieve App Store reviews. Returns one page of customer reviews for an App Stor
 
 ### `appstore_search`
 
-Search the App Store. Returns App Store search results for a term. Set 'ids_only=true' to return only app IDs. 'platform' enum: 'phone', 'pad', 'mac'.
+Search Apple's App Store by 'term', with optional country and language. Choose the phone, pad, or mac catalog. Returns app records or track IDs only when 'ids_only' is true. 'num' defaults to 50 and 'page' starts at 1. Pages slice Apple's first 200 results. Use appstore_suggest for autocomplete or appstore_app to look up a known track ID.
 
 ### `appstore_similar`
 
@@ -1718,7 +1718,7 @@ A Bluesky account's followers. Returns a page of a Bluesky account's followers. 
 
 ### `bluesky_follows`
 
-Accounts a Bluesky account follows. Returns a page of the accounts a Bluesky account follows.
+List the accounts a Bluesky actor follows. Pass 'actor' as a handle such as bsky.app or a DID. Returns the subject account, followed account profiles, and a cursor when more results are available. Set 'limit' from 1 to 100 and reuse the response 'cursor' for the next page. Use bluesky_followers to look up who follows the actor.
 
 ### `bluesky_post_likes`
 
@@ -1742,7 +1742,7 @@ Look up Bluesky posts in a batch. Returns public Bluesky posts for 1-25 at:// po
 
 ### `bluesky_profile`
 
-A Bluesky account's full public profile. Returns a Bluesky account's public profile: display name, description, avatar/banner images, and follower/follows/posts counts.
+Retrieve one public Bluesky account profile by actor handle or DID. Returns identity and profile fields, such as display name, bio and avatar, plus follower, following and post counts where available. Use bluesky_search_actors to discover accounts, bluesky_author_feed for their posts or bluesky_followers and bluesky_follows for their relationships.
 
 ### `bluesky_search_actors`
 
@@ -2658,11 +2658,11 @@ Get a live Chess.com team match. Returns the public source details for one calle
 
 ### `chesscom_match_live_board`
 
-Get a live team match board. Returns source game and score data for one board of a caller-selected live team match. This standalone service is not affiliated with Chess.com. Do not use these results for AI model training or dataset creation.
+Get one Live Chess team match board by positive numeric match 'id' and 'board' number. Returns board scores and game records with players, FEN, PGN, time control, and game URLs when available. Use chesscom_match_live for the full match overview or chesscom_match_board for a Daily Chess board. Independent of Chess.com. Results may not be used for AI model training or dataset creation.
 
 ### `chesscom_player_clubs`
 
-Get a player’s public clubs. Returns the public club records Chess.com lists for one caller-selected player. This standalone service is not affiliated with Chess.com. Do not use these results for AI model training or dataset creation.
+List the public Chess.com clubs a player belongs to by username. Returns membership rows with club names, API IDs, club URLs, icons and available join and activity times. Use the final segment of a club URL with chesscom_club_profile, chesscom_club_members or chesscom_club_matches. This service is independent of Chess.com. Use of results for AI training or dataset creation is prohibited.
 
 ### `chesscom_player_game_archives`
 
@@ -2686,7 +2686,7 @@ Get a player’s Daily Chess games to move. Returns the source list of Daily Che
 
 ### `chesscom_player_live_games`
 
-Get live games by time control. Returns one source-native finished live-game archive for the caller-selected player and base-time/increment pair. This standalone service is not affiliated with Chess.com. Do not use these results for AI model training or dataset creation.
+List completed Chess.com live games for one player and time control. Pass username, base_time and increment in seconds, such as 180 and 2 for 3|2. Returns source game entries with available ratings, results, accuracy, ECO, FEN, PGN and game URLs. Use chesscom_player_game_month to browse monthly archives. This service is independent of Chess.com. Use of results for AI training or dataset creation is prohibited.
 
 ### `chesscom_player_matches`
 
@@ -2726,7 +2726,7 @@ Get a Chess.com tournament. Returns source tournament details, settings, partici
 
 ### `chesscom_tournament_round`
 
-Get a tournament round. Returns source participant and group data for one caller-selected tournament round. This standalone service is not affiliated with Chess.com. Do not use these results for AI model training or dataset creation.
+Read one Chess.com tournament round by tournament 'slug' and positive 'round' number. Returns the round's players and group URLs. Use chesscom_tournament for tournament settings or the round list, and chesscom_tournament_round_group for games and points in a selected group. Independent of Chess.com. Results may not be used for AI model training or dataset creation.
 
 ### `chesscom_tournament_round_group`
 
@@ -3178,7 +3178,7 @@ CoinGecko coin chart analysis. Returns derived price-chart metrics from CoinGeck
 
 ### `coingecko_exchange`
 
-CoinGecko exchange detail. Returns profile stats and market rows from a CoinGecko exchange page. This endpoint supports the documented 'vs_currency' enum.
+Get a single CoinGecko exchange profile and its market rows using an exchange id such as binance. Select vs_currency for the quote currency and limit to control rows, default and maximum 100. Use coingecko_exchanges to discover exchange IDs and coingecko_coin to look up an asset instead.
 
 ### `coingecko_exchanges`
 
@@ -3202,7 +3202,7 @@ CoinGecko Learn articles. Lists article cards from CoinGecko Learn, optionally n
 
 ### `coingecko_markets`
 
-CoinGecko markets. Returns cryptocurrency market rows from CoinGecko. This endpoint supports the documented 'vs_currency' enum and is not intended for real-time trading.
+Browse CoinGecko's cryptocurrency market snapshots. Returns coin IDs and symbols plus rank, price, market cap, 24-hour volume, and price changes when available. 'page' starts at 1, 'limit' defaults to 100 and caps at 100, and 'vs_currency' selects a supported quote currency such as usd. Use coingecko_coin when you need details for one coin.
 
 ### `coingecko_new_coins`
 
@@ -3922,7 +3922,7 @@ Get a Cricinfo team squad. Returns recent public squad announcements and player 
 
 ### `cricinfo_stats`
 
-Query Cricinfo Statsguru. Returns a bounded Statsguru table. 'class' must be one of '1', '2', '3', '4', '5', '6', '8', '9', '10', '11', '12', '20', '21', '22', or '23'; 'type' must be one of 'batting', 'bowling', 'fielding', 'allround', 'fow', 'team', 'official', or 'aggregate'; 'view' may be 'innings', 'match', 'series', 'ground', 'host', 'opposition', 'year', or 'season'.
+Query Cricinfo Statsguru for a bounded statistical table. Pass a match class and statistic type, such as class=1 and type=batting, and optionally narrow by numeric player, team, opposition, ground or host IDs, season or date span. Select a view or sort and set limit from 1 to 100. Returns source column headers and normalized rows for the selected view.
 
 ### `cricinfo_story`
 
@@ -4810,7 +4810,7 @@ Search the Gab groups dataset. Searches stored public Gab groups: title, descrip
 
 ### `datasets_github_users_facets`
 
-Facet the GitHub users dataset. Returns terms aggregation counts for the GitHub users dataset. Facet enum: 'influence_tier', 'type', 'country', 'country_code', 'state', 'city', 'domains', 'company', 'reachable', 'has_email', 'has_twitter', 'has_blog', 'active_90d', 'hireable', 'is_org', 'is_bot', 'is_suspected_automation'. influence_tier enum: 'nano', 'micro', 'mid', 'macro', 'mega'. Suspected-automation records are excluded by default unless is_suspected_automation is set.
+Count matching GitHub users by one required facet such as country, company, influence_tier or reachable. Returns the dataset and facet names and term/count buckets. Apply the same text, location, activity or profile filters as datasets_github_users_search, which returns individual records. Set is_suspected_automation explicitly to include the requested automation cohort. Radius filtering requires both coordinates and supports 1–50,000 meters.
 
 ### `datasets_github_users_item`
 
@@ -5258,7 +5258,7 @@ Search the steam-charts dataset. Searches daily snapshots of Steam's player-coun
 
 ### `datasets_steam_games_facets`
 
-Facet the Steam games dataset. Returns terms aggregation counts for the Steam games dataset. Facet enum: 'type', 'developer', 'publisher', 'genres', 'categories', 'tags', 'primary_tag', 'price_tier', 'review_tier', 'owners_bucket', 'release_year', 'run_id', 'is_free', 'coming_soon', 'platform_windows', 'platform_mac', 'platform_linux'. price_tier enum: 'free', 'under5', '5to15', '15to30', '30to60', 'over60'. review_tier enum: 'overwhelmingly_positive', 'very_positive', 'positive', 'mostly_positive', 'mixed', 'mostly_negative', 'negative', 'very_negative', 'overwhelmingly_negative', 'insufficient'.
+Count records in the stored Steam games dataset by one required 'facet', such as genre, developer, tag, price tier, review tier, release year, or Windows support. Returns facet values and record counts for the matching population after optional search and filters. Use datasets_steam_games_search with the same filters when you need the individual game records.
 
 ### `datasets_steam_games_item`
 
@@ -5582,7 +5582,7 @@ DEX volume overview. Returns DEX venues with 24h, 7d, 30d, and all-time volume s
 
 ### `defillama_fee_summary`
 
-One protocol's fee and revenue summary. Returns one protocol's fee and revenue summary from the keyless /summary/fees/{protocol} API.
+Get a single DeFiLlama protocol's fees and revenue summary by its slug. Optionally select data_type, such as dailyFees, dailyRevenue or dailyHoldersRevenue. Returns available period totals including 24-hour, 7-day and all-time values, with methodology and audit fields. Use defillama_fees to discover protocol slugs or compare protocols.
 
 ### `defillama_fees`
 
@@ -5754,19 +5754,19 @@ Get a token's order records. Returns the paid order records (token profile, toke
 
 ### `dexscreener_pair`
 
-Get DEX Screener pairs. Returns pair market data for one chain and one to 30 comma-separated pair identifiers from DEX Screener's public API.
+Get market records for one to 30 DEX Screener trading pairs on a single 'chain_id'. Supply the pair addresses as a comma-separated 'pair_id' string. Results include pair identity, tokens, and prices, volume, or liquidity when published. Use dexscreener_search to find pair addresses or dexscreener_token_pairs when you only know the token address.
 
 ### `dexscreener_search`
 
-Search DEX Screener pairs. Returns the pair matches from DEX Screener's public market-data search API.
+Search DEX Screener's public market pairs using a token name, symbol, token address or pair address of at least two characters. Returns matching pairs with their chain, exchange, token and available trading metrics. An empty list is valid. Use dexscreener_pair for a known chain and pair or dexscreener_token_pairs to list pairs for a specific token.
 
 ### `dexscreener_token_boosts`
 
-List DEX Screener boosted tokens. Returns the latest or top boosted tokens from DEX Screener's public token-boosts API.
+List the latest public DEX Screener promotional token boosts, or set top=true for the top boosts. Returns token addresses, chain IDs, published profile links and boost amounts. Use dexscreener_orders for a specific token's paid orders or dexscreener_token_pairs for its trading pairs.
 
 ### `dexscreener_token_pairs`
 
-List pairs for a token. Returns the pair records for one token on a DEX Screener chain.
+List the DEX Screener trading pairs for a single 'token_address' on the specified 'chain_id'. Returns pair records, including pair addresses, DEX identifiers, base and quote tokens, and price, volume, or liquidity when available. Use dexscreener_pair for known pair addresses or dexscreener_tokens for a batch of token addresses on one chain.
 
 ### `dexscreener_token_profiles`
 
@@ -5934,7 +5934,7 @@ Resolve one public DNS record query. Performs one Google Public DNS JSON query. 
 
 ### `domain_rdap_domain`
 
-Get domain registration data. Uses the IANA RDAP DNS bootstrap and the selected registry's domain lookup.
+Look up a domain registration record at the authoritative RDAP registry. Pass a bare DNS hostname as 'domain'. Subdomains are normalized to their registrable domain. Returns registry-provided registrar, dates, statuses, nameservers, and DNSSEC details as available. Contacts may be redacted and unknown registrations return not_found. Use domain_dns_resolve for DNS lookups or domain_rdap_ip for IP registration.
 
 ### `domain_rdap_ip`
 
@@ -6854,7 +6854,7 @@ Expedia Stays property detail. Returns a summary for one Expedia hotel by 'prope
 
 ### `expedia_properties_filters`
 
-Expedia search filters. Returns the sort and filter facets (amenities, star rating, neighborhood, nightly price range, sort options) available for a Stays search.
+Discover the filters and sort choices Expedia displays for a stays search. In 'option', provide a destination and check-in and check-out dates as YYYY-MM-DD, with checkout after check-in. Optional adults, rooms, currency, and locale refine the search context. Returns sections of filter options and price-range bounds. Use expedia_properties_search to retrieve property cards for the same stay.
 
 ### `expedia_properties_reviews`
 
@@ -7498,7 +7498,7 @@ Get a Fashion Nova product. Returns product detail for one Fashion Nova (https:/
 
 ### `fashionnova_product_recommendations`
 
-List Fashion Nova product recommendations. Returns recommended products for one Fashion Nova (https://www.fashionnova.com) product handle. The storefront URL is fixed server-side.
+Find public Fashion Nova storefront recommendations for a seed product handle. Select related or complementary intent and return up to 20 products, default 10. Returns normalized recommended products. Use fashionnova_product or fashionnova_products to find seed handles, and shopify_product_recommendations for a different Shopify storefront.
 
 ### `fashionnova_products`
 
@@ -8982,7 +8982,7 @@ Discover native FC27 player sorts. Returns the complete accepted business-sort c
 
 ### `futgg_fc27_players`
 
-Search native FC27 player cards. Preserves source card, page/next and capped total metadata. Native definition predicates qualify position/body/foot/gender/acceleration filters; base accelerateType is not a substitute for possible chemistry-style types.
+Browse EA Sports FC 27 Ultimate Team player cards from FUT.GG. Filter by name, club, league, nation, rarity, campaign squad, positions, stars, or rating and price ranges. 'page' is one-based and 'count' accepts 1–100. Returns cards and native pagination, including currentPage, next, and total. Use futgg_fc27_catalog for EA IDs, futgg_fc27_campaign_squads for campaign IDs, and futgg_fc27_player_sorts for signed sort keys.
 
 ### `futgg_fc27_price_index`
 
@@ -10066,7 +10066,7 @@ Google Trends enum metadata. Returns supported Google Trends enum values for exp
 
 ### `google_trends_explore`
 
-Google Trends explore data. Returns Google Trends keyword analytics: interest over time, interest by region, related queries, and related topics when available.
+Compare relative Google Trends search interest for one to five distinct keywords. Pass keywords inside request and optionally choose geography, time range, search type and category. Returns available interest-over-time, regional interest, related-query and related-topic data together. Use google_trends_explore_interest_over_time when you need only the timeline.
 
 ### `google_trends_explore_interest_by_region`
 
@@ -11826,7 +11826,7 @@ Search itch.io projects or jams. Reads one anonymous itch.io search results page
 
 ### `itchio_tags`
 
-Get native itch.io picker options. Reads public itch.io catalog metadata without account keys, purchases or creator administration.
+Get the public itch.io tag picker for one website classification, such as games, tools or game-assets. Returns the source picker options with names, facets, URLs and primary markers, preserving additional source fields. Use the options to discover catalog filters. The picker also accepts free-form creator tags.
 
 ### `itchio_top_rated`
 
@@ -12210,11 +12210,11 @@ Get JustWatch monetization titles. Returns popular titles for one monetization t
 
 ### `justwatch_new`
 
-Get new JustWatch titles. Returns newly available movies and shows. Type accepts only 'all', 'movie', or 'show'; limit defaults to 20 and clamps to 50.
+List newly available JustWatch movies and shows in a regional catalog. Returns title IDs, names, years, and paths. 'country' and 'language' default to US and en. 'type' is all, movie, or show, and 'limit' defaults to 20 and caps at 50. Use justwatch_popular to browse by popularity or justwatch_search to find a title by name.
 
 ### `justwatch_popular`
 
-Get popular JustWatch titles. Returns popular movies and shows. Type accepts only 'all', 'movie', or 'show'; limit defaults to 20 and clamps to 50.
+Browse popular JustWatch movies and shows in a regional catalog. Returns title IDs, names, years, paths, and compact streaming offers when available. 'country' defaults to US, 'language' to en, and 'type' accepts all, movie, or show. 'limit' defaults to 20 and caps at 50. Pass the returned 'next_cursor' as 'cursor' to continue. Use justwatch_new for recently added titles.
 
 ### `justwatch_provider_titles`
 
@@ -12226,7 +12226,7 @@ Get JustWatch providers. Lists the streaming providers JustWatch tracks in a cou
 
 ### `justwatch_search`
 
-Search JustWatch titles. Searches JustWatch titles. Country must be a two-letter ISO code such as 'US'; language must be a two-letter code such as 'en'.
+Find movies and series on JustWatch by title text in query. Set country and language with two-letter codes such as US and en to localize results. Limit defaults to 10 and is capped at 25. Returns matching title cards with streaming offers where available. Use justwatch_discover, justwatch_popular or justwatch_new to browse catalogs without a title query.
 
 ### `justwatch_season_by_id`
 
@@ -12338,7 +12338,7 @@ Kalshi historical market history. Returns candlesticks for one settled Kalshi ma
 
 ### `kalshi_historical_markets`
 
-Kalshi historical markets. Returns settled Kalshi historical market rows. 'tickers', 'event_ticker', and 'series_ticker' are mutually exclusive. The 'mve_filter' enum accepts 'exclude'.
+Browse settled markets in Kalshi's public historical archive. Supply at most one filter among comma-separated tickers, event_ticker and series_ticker. Set mve_filter=exclude to omit multivariate events. Returns market rows and a cursor for the next page, with limit defaulting to 25 and capped at 1,000. Use kalshi_historical_market for a single historical market.
 
 ### `kalshi_historical_trades`
 
@@ -12886,7 +12886,7 @@ Get a Kylie Cosmetics product. Returns product detail for one Kylie Cosmetics (h
 
 ### `kyliecosmetics_product_recommendations`
 
-List Kylie Cosmetics product recommendations. Returns recommended products for one Kylie Cosmetics (https://www.kyliecosmetics.com) product handle. The storefront URL is fixed server-side.
+Get Kylie Cosmetics recommendations for an existing product 'handle'. Returns normalized product listings for the selected 'intent' (related by default or complementary). 'limit' defaults to 10 and caps at 20. Use kyliecosmetics_product for the source product or kyliecosmetics_products to browse the storefront catalog.
 
 ### `kyliecosmetics_products`
 
@@ -14422,7 +14422,7 @@ List a Metacritic TV show's user reviews. Returns paginated user reviews for a T
 
 ### `metaculus_category_questions`
 
-Metaculus category questions. Returns Metaculus question rows for a category. Allowed category slugs: artificial-intelligence, computing-and-math, cryptocurrencies, economy-business, elections, environment-climate, geopolitics, health-pandemics, law, metaculus, natural-sciences, nuclear, politics, social-sciences, space, sports-entertainment, technology.
+Browse public Metaculus forecasting questions in one category feed. Pass a category slug such as artificial-intelligence, geopolitics or space. Returns up to 25 question rows, default 10, with public forecast fields when available. Use metaculus_project_questions for questions under a particular project or metaculus_question for a single question.
 
 ### `metaculus_project_questions`
 
@@ -14434,7 +14434,7 @@ Metaculus question detail. Returns one Metaculus question by numeric 'id' (a que
 
 ### `metaculus_question_forecast_history`
 
-Metaculus question forecast history. Returns public aggregation forecast history points for one Metaculus question. The 'method' enum accepts 'recency_weighted', 'unweighted', and 'single_aggregation'.
+Read the public aggregate forecast timeline for a Metaculus question or post 'id'. Returns timestamp bounds, forecaster counts, and center and interval values for each point. 'method' defaults to recency_weighted and also accepts unweighted or single_aggregation. 'max_points' selects up to 2,000 recent points (default 500). Use metaculus_question_forecasts for the current aggregate.
 
 ### `metaculus_question_forecasts`
 
@@ -14450,7 +14450,7 @@ Metaculus question options. Returns public multiple-choice option labels and lat
 
 ### `metaculus_questions`
 
-Metaculus questions. Returns Metaculus question rows. The endpoint fails closed, returning an error instead of partial data, when the source responds with an authenticated-only response or a challenge page.
+Discover forecasting questions from the public Metaculus feed, optionally filtered by topic slug. Returns public question records and available aggregate forecast fields. limit defaults to 10 and supports up to 25. Source challenges or authentication-only pages produce an upstream error. Use metaculus_category_questions for a category feed or metaculus_question for one question.
 
 ### `metaculus_tournament_questions`
 
@@ -14626,7 +14626,7 @@ Get Baseball Savant Pitcher Arm Angle rows. Returns Pitcher Arm Angle table rows
 
 ### `mlb_statcast_arm_strength`
 
-Get Baseball Savant Arm Strength leaderboard data. Returns the player or team Arm Strength leaderboard with verified year, team, position metric, minimum throws, local sort, and pagination filters. The player detail route returns individual throw records.
+Get Baseball Savant Statcast arm-strength leaderboard rows for players or teams. Filter by season, team, position metric, and minimum number of throws. Use 'sort', 'sort_dir', zero-based 'offset', and 'limit' (1–500) to select rows. Returns throw counts and arm-strength metrics when published. Use mlb_statcast_arm_strength_player for individual throws or mlb_statcast_arm_value for the run-value leaderboard.
 
 ### `mlb_statcast_arm_strength_player`
 
@@ -14838,7 +14838,7 @@ Search Moda Operandi products. Searches or browses the Moda Operandi catalogue f
 
 ### `modrinth_check_project`
 
-Resolve a project ID or slug. Returns the native public Modrinth metadata for this resource. See the endpoint reference for exact request and response behavior.
+Confirm that a Modrinth project exists and resolve a slug to the canonical project id. Pass the project id or slug as id. The response is the compact validation object, including the project id. A missing project returns 404. Use modrinth_project for the full project record.
 
 ### `modrinth_collection`
 
@@ -14858,35 +14858,35 @@ Resolve file hashes to projects. Returns the native public Modrinth metadata for
 
 ### `modrinth_file_update`
 
-Resolve a compatible update for a file. Returns the native public Modrinth metadata for this resource. See the endpoint reference for exact request and response behavior.
+Find the latest compatible Modrinth version for one installed file hash. Pass hash and the required body object. Use an empty body for native defaults or add loaders and game_versions arrays to constrain compatibility. Set algorithm to sha1 or sha512 when known. Returns a version object with its version number, compatibility and files. Use modrinth_file_version to identify the currently installed version by hash.
 
 ### `modrinth_file_version`
 
-Resolve a version by file hash. Returns the native public Modrinth metadata for this resource. See the endpoint reference for exact request and response behavior.
+Resolve one Modrinth file hash to the version that contains it and return that version's native object with its project id, version number, loaders, game versions and file hashes. Pass a SHA-1 (40 hexadecimal characters) or SHA-512 (128 hexadecimal characters) hash and optionally its algorithm; omit algorithm for native auto-detection. An unknown hash returns 404.
 
 ### `modrinth_file_versions`
 
-Resolve file hashes to versions. Returns the native public Modrinth metadata for this resource. See the endpoint reference for exact request and response behavior.
+Resolve several file hashes to their current Modrinth version records. Put the hashes array in body, optionally with algorithm set to sha1 or sha512. Use 40-character SHA-1 or 128-character SHA-512 hexadecimal hashes. The response maps each recognized hash to its version object, including project id, version number and files. Unknown hashes are omitted. Use modrinth_file_version for one hash.
 
 ### `modrinth_files_update`
 
-Resolve compatible updates for files. Returns the native public Modrinth metadata for this resource. See the endpoint reference for exact request and response behavior.
+Find the latest compatible Modrinth version for each supplied file hash using the same compatibility filters for the whole batch. Pass body with hashes and optional loaders, game_versions and algorithm. Returns a hash-to-version map and omits unknown hashes. Use modrinth_files_update_individual for different filters per file or modrinth_files_update_many for every matching version.
 
 ### `modrinth_files_update_individual`
 
-Resolve updates with per-file filters. Returns the native public Modrinth metadata for this resource. See the endpoint reference for exact request and response behavior.
+Find the latest compatible Modrinth update for each file with independent compatibility filters. Pass body with a hashes array of objects. Each object contains hash and can set loaders and game_versions. Set algorithm once at the body level if needed. Returns a map from each matched hash to its version object. Use modrinth_files_update when the whole batch shares filters.
 
 ### `modrinth_files_update_many`
 
-List compatible update versions for files. Returns the native public Modrinth metadata for this resource. See the endpoint reference for exact request and response behavior.
+List all compatible Modrinth update versions for several files under shared compatibility filters. Pass body with a hashes array and optional loaders, game_versions and algorithm. The response maps hashes to arrays of matching version objects, with an empty array valid for a file with no matching version. Use modrinth_files_update if you only need the latest compatible version per file.
 
 ### `modrinth_forge_updates`
 
-Get native Forge update metadata. Returns the native public Modrinth metadata for this resource. See the endpoint reference for exact request and response behavior.
+Fetch a Modrinth project's launcher-compatible Forge update document. Pass the project id or slug as id. Returns the homepage and a promos map of promoted release versions. Omit neoforge for the Forge default, use include to add NeoForge promotions, or use only for NeoForge promotions. Use modrinth_project_versions for complete version records and file metadata.
 
 ### `modrinth_license`
 
-Get source license title and text. Returns the native public Modrinth metadata for this resource. See the endpoint reference for exact request and response behavior.
+Retrieve the title and full license text for an exact Modrinth license id. Discover valid ids with modrinth_tags and type=license, or use the license id on an existing project record. NOASSERTION can return empty text. Use modrinth_project to find the license attached to a particular project.
 
 ### `modrinth_metadata_link_platforms`
 
@@ -14922,7 +14922,7 @@ Resolve public Modrinth organizations. Uses the native bulk read for a JSON arra
 
 ### `modrinth_project`
 
-Get a Modrinth project. Returns the native public Modrinth metadata for this resource. See the endpoint reference for exact request and response behavior.
+Get the public detail record for one Modrinth project by id or slug. Returns its title, description, project type, client or server compatibility, categories, loaders, game versions, license, download and follow counters, and available links and gallery. Use modrinth_search to discover the id or slug or modrinth_project_versions to inspect its releases and files.
 
 ### `modrinth_project_disclosures`
 
@@ -14938,23 +14938,23 @@ Read the organization that owns a Modrinth project. Returns the native v3 organi
 
 ### `modrinth_project_version`
 
-Get a project version by number or ID. Returns the native public Modrinth metadata for this resource. See the endpoint reference for exact request and response behavior.
+Get one version of one Modrinth project by the project's id or slug plus a version number or version id, returning the same native version object as modrinth_version. Use this when you already know the project, and get the number from modrinth_project_versions; an unknown number returns 404.
 
 ### `modrinth_project_versions`
 
-List project versions. Returns the native public Modrinth metadata for this resource. See the endpoint reference for exact request and response behavior.
+List releases for one Modrinth project by id or slug, including version ids, release dates and channels, loaders, game versions, featured flags, downloads and file URLs and hashes. Supply optional loaders and game_versions as JSON-encoded array strings, for example ["fabric"] and ["1.21.1"]. include_changelog defaults to true. Use modrinth_tags to discover valid filter values.
 
 ### `modrinth_projects`
 
-Get native multiple-project metadata. Returns the native public Modrinth metadata for this resource. See the endpoint reference for exact request and response behavior.
+Get multiple Modrinth projects in one native batch read from a JSON-encoded array of project ids or slugs, returning the matching project metadata rows in the site's own order. Absent members are omitted and an empty array is a valid empty result; get ids from modrinth_search. Use this instead of repeated modrinth_project calls when resolving several projects at once.
 
 ### `modrinth_random_projects`
 
-Get native random projects. Returns the native public Modrinth metadata for this resource. See the endpoint reference for exact request and response behavior.
+List one to one hundred random public Modrinth projects with the same native project metadata rows as modrinth_projects. Use this for sampling or discovery when no search term applies; the set is chosen by the upstream on each call, so results are not stable between requests.
 
 ### `modrinth_search`
 
-Search Modrinth projects. Returns the native public Modrinth metadata for this resource. See the endpoint reference for exact request and response behavior.
+Search Modrinth for public mods, modpacks, plugins and other projects. Returns project ids, slugs, titles, authors, compatibility and popularity fields plus offset, limit and total_hits. Pass optional query text and facets as a JSON-encoded string, for example [["project_type:mod"],["categories:optimization"]]. Facets within a group are ORed and groups are ANDed. Use modrinth_project for full details.
 
 ### `modrinth_search_v3`
 
@@ -14970,11 +14970,11 @@ Discover Modrinth v3 search options. Returns all supported indexes, published se
 
 ### `modrinth_statistics`
 
-Get Modrinth instance statistics. Returns the native public Modrinth metadata for this resource. See the endpoint reference for exact request and response behavior.
+Get Modrinth's instance-wide public statistics: the total projects, versions, authors and files currently hosted. Takes no input; use this for a catalog-size snapshot rather than per-project counters, which modrinth_project returns.
 
 ### `modrinth_tags`
 
-Discover Modrinth catalog values. Returns the native public Modrinth metadata for this resource. See the endpoint reference for exact request and response behavior.
+List valid Modrinth values for one catalog by type. Choose category, loader, game_version, license, donation_platform, report_type, project_type or side_type. Use loader and game_version values to filter modrinth_project_versions or modrinth_file_update and license ids with modrinth_license.
 
 ### `modrinth_team_members`
 
@@ -15002,11 +15002,11 @@ Resolve public Modrinth users. Uses the native bulk read for a JSON array of use
 
 ### `modrinth_version`
 
-Get a version by ID. Returns the native public Modrinth metadata for this resource. See the endpoint reference for exact request and response behavior.
+Get one Modrinth version by its own version id and return its native metadata: id, project_id, name, version_number, channel, date_published, loaders, game_versions, featured flag, downloads and every file with filename, primary flag, size, hashes and CDN URL. Get version ids from modrinth_project_versions or modrinth_versions.
 
 ### `modrinth_versions`
 
-Get native multiple-version metadata. Returns the native public Modrinth metadata for this resource. See the endpoint reference for exact request and response behavior.
+Get multiple Modrinth versions in one native batch read from a JSON-encoded array of version ids, returning the matching version objects in the site's own order. Absent members are omitted and an empty array is a valid empty result; get version ids from modrinth_project_versions.
 
 ### `moncler_categories`
 
@@ -15110,7 +15110,7 @@ Get native MotoGP circuit pole records. Preserves every native rider/count row, 
 
 ### `motogp_circuit_records`
 
-Get native circuit record metadata. Reads anonymous native result metadata. Result UUID namespaces and source report/record variants are preserved.
+Get MotoGP records for one circuit UUID, which is available in the circuit context of motogp_events. Returns circuit identity and records by racing class, including fastest lap, top speed, best pole, circuit record, most wins, and most poles when published. Use motogp_event_files for report links from a specific event and class.
 
 ### `motogp_circuit_wins`
 
@@ -15118,7 +15118,7 @@ Get native MotoGP circuit win records. Mirrors the circuit first-place-frequency
 
 ### `motogp_classifications`
 
-Get a native MotoGP session classification. Reads anonymous MotoGP results metadata using the result UUID namespace. Historical categories and test events retain their native source fields.
+Get the rider classification for one MotoGP session. Pass session_uuid from motogp_sessions and set test=true for a test session, default false. Returns native position, rider, team, bike, timing and status fields as supplied for that session type. A historical session can have an empty classification. Use motogp_world_standings for championship standings.
 
 ### `motogp_content_categories`
 
@@ -15142,11 +15142,11 @@ Discover MotoGP entry-list and grid selectors. Resolves a native content event's
 
 ### `motogp_event_files`
 
-Get native event and category report links. Reads anonymous native result metadata. Result UUID namespaces and source report/record variants are preserved.
+List MotoGP result report links for a specific event and racing class. Pass 'event_uuid' from motogp_events and 'category_uuid' from motogp_categories. Returns the event/category report map with native filenames, menu positions, and URLs for published results reports. Use motogp_circuit_records for circuit records.
 
 ### `motogp_events`
 
-List native season events. Reads anonymous MotoGP results metadata using the result UUID namespace. Historical categories and test events retain their native source fields.
+List MotoGP events for a result season using season_uuid from motogp_seasons. Returns native event UUIDs, names, circuits, dates, test flags and report metadata. The optional is_finished selector distinguishes omission, true and false. True also includes the current weekend. Use returned event UUIDs in motogp_categories, motogp_sessions and motogp_event_files.
 
 ### `motogp_latest_session`
 
@@ -15182,7 +15182,7 @@ List event and category sessions. Reads anonymous MotoGP results metadata using 
 
 ### `motogp_standings_files`
 
-Get native standings report links. Reads anonymous native result metadata. Result UUID namespaces and source report/record variants are preserved.
+List published MotoGP standings report links for a season and category. Pass season_uuid from motogp_seasons and category_uuid from motogp_categories. Returns native riders_results and riders_championship link groups, preserving empty URLs. Use motogp_world_standings for standings values. The linked reports themselves are outside this response.
 
 ### `motogp_starting_grid`
 
@@ -15510,11 +15510,11 @@ NBA player-tracking box score for one game. Returns the player-tracking box scor
 
 ### `nba_box_score_scoring`
 
-NBA scoring-distribution box score for one game. Returns the scoring-distribution box score for one game. Verified statistic keys are percentageFieldGoalsAttempted2pt, percentageFieldGoalsAttempted3pt, percentagePoints2pt, percentagePoints3pt, percentagePointsFastBreak and percentagePointsPaint.
+Get one NBA game's scoring-distribution box score: home_team and away_team, each with team_id, tricode and per-player rows with shares such as percentageFieldGoalsAttempted2pt, percentageFieldGoalsAttempted3pt, percentagePoints2pt, percentagePoints3pt, percentagePointsFastBreak and percentagePointsPaint. Pass the ten-digit game_id from nba_scoreboard; optional start_period/end_period (0 to 14) bound the periods. Use nba_box_score_misc for raw fast-break, paint and second-chance point totals.
 
 ### `nba_box_score_summary`
 
-Returns the game summary tables for one game: the game summary itself plus the other summary result sets the upstream returns (line scores and officials among them). Returns the game summary tables for one game: the game summary itself plus the other summary result sets the upstream returns (line scores and officials among them).
+Get the summary tables for one NBA game, including the game status and identifiers, line scores and officials when available. Pass the ten-digit game_id from nba_scoreboard. Use nba_box_score for individual player lines or nba_game_detail for venue and attendance from the game page.
 
 ### `nba_box_score_usage`
 
@@ -15574,11 +15574,11 @@ NBA homepage leader board. Returns the homepage leader board for one category. T
 
 ### `nba_homepage_v2`
 
-Returns the homepagev2 leader board for one stat type, scope and subject. Returns the homepagev2 leader board for one stat type, scope and subject. The board carries generic ranked slots (HomePageStat1..HomePageStat5) rather than per-category columns.
+Get the homepagev2 leader board as tables with headers and rows: PLAYER_ID, TEAM_ID, PTS, REB, AST and generic ranked slots HOMEPAGESTAT1 to HOMEPAGESTAT5 rather than per-category columns. Optional season (YYYY-YY, current by default), season_type, stat_type (Traditional default, Advanced or Tracking), game_scope, player_scope and player_or_team (Player default, or Team). Use nba_homepage_leaders for a named category such as Points or Rebounds.
 
 ### `nba_hustle_player`
 
-Returns the league's player hustle table: contested shots, deflections, charges drawn, screen assists and points, loose balls recovered and box-outs, one row per player. Returns the league's player hustle table: contested shots, deflections, charges drawn, screen assists and points, loose balls recovered and box-outs, one row per player.
+Get the league's player hustle table for a season, one row per player: PLAYER_ID, PLAYER_NAME, TEAM_ID, TEAM_ABBREVIATION, AGE, G, MIN, contested shots (overall, two- and three-point), deflections, charges drawn, screen assists and their points, loose balls recovered and box-outs. Optional season (YYYY-YY, current by default), season_type and per_mode. Use nba_hustle_team for team rows or nba_hustle_stats for one game.
 
 ### `nba_hustle_stats`
 
@@ -15586,7 +15586,7 @@ NBA hustle statistics for one game. Returns the hustle statistics for one game: 
 
 ### `nba_hustle_team`
 
-Returns the league's team hustle table: contested shots, deflections, charges drawn, screen assists and points, loose balls recovered and box-outs. Returns the league's team hustle table: contested shots, deflections, charges drawn, screen assists and points, loose balls recovered and box-outs.
+Get the league's team hustle table for a season, one row per team: TEAM_ID, TEAM_NAME, MINUTES, contested shots (overall, two- and three-point), deflections, charges drawn, screen assists and their points, offensive, defensive and total loose balls recovered, and box-outs. Optional season (YYYY-YY, current by default), season_type and per_mode. Use nba_hustle_player for player rows, nba_hustle_stats for one game or nba_team_stats for the traditional team table.
 
 ### `nba_league_game_log`
 
@@ -15598,7 +15598,7 @@ NBA league leaders over every category, aggregation, pool and season type. Retur
 
 ### `nba_lineup_shot_chart`
 
-Returns the shot chart for one team's five-man lineups: one row per lineup shot with the lineup id, the game, the shooter, the period, action and shot type, the zone, distance, court coordinates and the made flag. Returns the shot chart for one team's five-man lineups: one row per lineup shot with the lineup id, the game, the shooter, the period, action and shot type, the zone, distance, court coordinates and the made flag.
+Get the shot chart for one team's five-man lineups: one row per lineup shot with GROUP_ID plus the same shot columns as nba_shot_chart (game, shooter, period, action and shot type, zone, distance, court coordinates and made flag). team_id from nba_standings is required; optional season, season_type, context_measure (FG_PCT default, or FGA), group_quantity (5) and period (0, the whole game). Use nba_lineups for each lineup's totals.
 
 ### `nba_lineups`
 
@@ -15610,7 +15610,7 @@ NBA news articles from nba.com. Returns the news articles nba.com is currently f
 
 ### `nba_opp_pt_shot`
 
-Returns the league's opponent shooting table: one row per team with the shooting it allows, split overall and from three. Returns the league's opponent shooting table: one row per team with the shooting it allows, split overall and from three.
+Get the league's team-level opponent shooting table for a season, one row per team: TEAM_ID, TEAM_NAME, TEAM_ABBREVIATION, GP, G, FREQ, FGA, FGM, FG_PCT, FG3A, FG3M, FG3_PCT and PTS for the shots it allows. Optional season (YYYY-YY, current by default), season_type and per_mode. It has no player columns: use nba_team_pt_shot for a team's own shooting or nba_player_pt_shot for players.
 
 ### `nba_play_by_play`
 
@@ -15630,7 +15630,7 @@ NBA player season-by-season and career statistics. Returns one player's career s
 
 ### `nba_player_clutch`
 
-Returns the league's clutch player table for one clutch window and score margin: the players' clutch shooting and counting stats. Returns the league's clutch player table for one clutch window and score margin: the players' clutch shooting and counting stats.
+Get the league's clutch player table for one clutch window and score margin, one row per player with clutch shooting and counting stats. clutch_time is one of seven windows from Last 5 Minutes (default) to Last 10 Seconds, ahead_behind is Ahead or Behind (default), Behind or Tied or Ahead or Tied, and point_diff is 1 to 100 (default 5); season, season_type, per_mode and measure_type are optional. Use nba_player_dash_by_clutch for one player's clutch splits.
 
 ### `nba_player_compare`
 
@@ -15638,19 +15638,19 @@ NBA two-sided player comparison. Compares two sets of players over one season, m
 
 ### `nba_player_dash_by_clutch`
 
-Returns one player's by clutch splits as several result sets. Returns one player's by clutch splits as several result sets.
+Get one NBA player's clutch-split dashboard: the upstream's own result sets (tables with headers and rows) splitting that player's stats in late-game clutch situations; set names and columns pass through as returned. player_id from nba_players or nba_team_roster is required; optional season (YYYY-YY, current by default), season_type, per_mode and measure_type (Base by default, since the upstream requires one). Use nba_player_clutch to rank every player in one clutch window.
 
 ### `nba_player_dash_by_game_splits`
 
-Returns one player's by game splits splits as several result sets. Returns one player's by game splits splits as several result sets.
+Get one NBA player's statistics broken down by half and quarter, returned as named tables with headers and rows. Pass player_id from nba_players or nba_team_roster. Optional season uses YYYY-YY and defaults to the current season. Set measure_type for a statistic family such as Advanced or Scoring (default Base). Use nba_player_game_logs for a separate line per game.
 
 ### `nba_player_dash_by_last_n_games`
 
-Returns one player's by last n games splits as several result sets. Returns one player's by last n games splits as several result sets.
+Compare one NBA player's performance across the predefined recent-game windows returned by the NBA, as named tables with headers and rows. Pass player_id from nba_players or nba_team_roster, plus an optional season (YYYY-YY, current by default) and measure_type (default Base). The NBA sets the window sizes. Use nba_player_game_logs to choose and aggregate individual games yourself.
 
 ### `nba_player_dash_by_opponent`
 
-Returns one player's by opponent splits as several result sets. Returns one player's by opponent splits as several result sets.
+Compare one NBA player's statistics against different opposing teams. Returns named tables with headers and rows. Pass player_id from nba_players or nba_team_roster, and optionally season (YYYY-YY, current by default) and measure_type (default Base). Use nba_player_game_logs to inspect the specific games against an opponent.
 
 ### `nba_player_dash_pt_pass`
 
@@ -15678,7 +15678,7 @@ Returns one player's full profile stat set: the season-by-season regular-season 
 
 ### `nba_player_pt_shot`
 
-Returns the league's player shooting table: one row per player with the shooting line, split overall and from three. Returns the league's player shooting table: one row per player with the shooting line, split overall and from three.
+Get the league's player shooting table for a season, one row per player: PLAYER_ID, PLAYER_NAME, TEAM_ID, TEAM_ABBREVIATION, GP, G, FREQ, FGA, FGM, FG_PCT, FG3A, FG3M and FG3_PCT. Optional season (YYYY-YY, current by default), season_type and per_mode. Use nba_player_dash_pt_shots for one player's shot breakdowns or nba_team_pt_shot for team rows.
 
 ### `nba_player_stats`
 
@@ -15686,7 +15686,7 @@ NBA league-wide player statistics table. Returns the league-wide player statisti
 
 ### `nba_player_streak_finder`
 
-Returns player game streaks for a season: the streak rows the upstream computes, one row per streak, with the player identity and streak totals. Returns player game streaks for a season: the streak rows the upstream computes, one row per streak, with the player identity and streak totals.
+Find NBA player game streaks for a season: the streak rows the upstream computes, one row per streak, with PLAYER_ID, PLAYER_NAME, PLAYER_NAME_LAST_FIRST and PTS verified. Optional season (YYYY-YY, current by default), season_type, player_id from nba_players to narrow to one player, and min_games for the shortest streak to keep. Use nba_player_game_logs to see the games behind a streak.
 
 ### `nba_players`
 
@@ -15726,23 +15726,23 @@ NBA synergy play-type dashboard. Returns the synergy play-type dashboard for one
 
 ### `nba_team_dash_by_clutch`
 
-Returns one team's by clutch splits as several result sets. Returns one team's by clutch splits as several result sets.
+Get an NBA team's late-game clutch statistics as named tables with headers and rows. Pass team_id from nba_standings, and optionally season (YYYY-YY, current by default) and measure_type (default Base). Use nba_team_dash_by_game_splits for ordinary half and quarter totals or nba_player_dash_by_clutch for a single player.
 
 ### `nba_team_dash_by_game_splits`
 
-Returns one team's by game splits splits as several result sets. Returns one team's by game splits splits as several result sets.
+Compare an NBA team's statistics across halves and quarters. Returns the NBA's named tables with headers and rows. Pass team_id from nba_standings and optionally season (YYYY-YY, current by default) and measure_type (default Base). Use nba_team_game_logs for the team's results by game or nba_team_dash_by_clutch for late-game splits.
 
 ### `nba_team_dash_by_last_n_games`
 
-Returns one team's by last n games splits as several result sets. Returns one team's by last n games splits as several result sets.
+Compare one NBA team's performance across the predefined recent-game windows returned by the NBA, as named tables with headers and rows. Pass team_id from nba_standings, and optionally season (YYYY-YY, current by default) and measure_type (default Base). The NBA sets the window sizes. Use nba_team_game_logs for a separate row for each game.
 
 ### `nba_team_dash_by_opponent`
 
-Returns one team's by opponent splits as several result sets. Returns one team's by opponent splits as several result sets.
+Compare an NBA team's statistics across opposing teams. Returns named tables with headers and rows. Pass team_id from nba_standings, and optionally season (YYYY-YY, current by default) and measure_type (default Base). Use nba_team_game_logs for one row per matchup or nba_player_dash_by_opponent to compare a single player's opponents.
 
 ### `nba_team_dash_pt_pass`
 
-Returns one team's passing dashboard: the pass-type breakdowns the upstream computes for that team, as several result sets. Returns one team's passing dashboard: the pass-type breakdowns the upstream computes for that team, as several result sets.
+Get one NBA team's passing dashboard: the pass-type breakdowns the upstream computes for that team, as tables with headers and rows. team_id from nba_standings is required; optional season (YYYY-YY, current by default), season_type and per_mode. Use nba_player_dash_pt_pass for one player's passes by type and target, or nba_team_dash_pt_shots for the team's shot breakdowns.
 
 ### `nba_team_dash_pt_reb`
 
@@ -15750,7 +15750,7 @@ NBA team rebound dashboard. Returns one team's rebound dashboard: the rebound-ty
 
 ### `nba_team_dash_pt_shots`
 
-Returns one team's tracking shot dashboard: the shot breakdowns the upstream computes for that team (by touch time and shot type), as several result sets. Returns one team's tracking shot dashboard: the shot breakdowns the upstream computes for that team (by touch time and shot type), as several result sets.
+Get one NBA team's tracking shot dashboard: the shot breakdowns the upstream computes for that team (by touch time and shot type), as tables with headers and rows. team_id from nba_standings is required; optional season (YYYY-YY, current by default), season_type and per_mode. Use nba_player_dash_pt_shots for one player or nba_team_pt_shot for the league-wide team shooting table.
 
 ### `nba_team_details`
 
@@ -15758,19 +15758,19 @@ NBA franchise background, season history and awards. Returns one franchise's det
 
 ### `nba_team_game_logs`
 
-Returns one team's game log for a season, one row per game with the team's box-score line (field goals, threes, rebounds, assists, steals, blocks, turnovers, points and plus-minus). Returns one team's game log for a season, one row per game with the team's box-score line (field goals, threes, rebounds, assists, steals, blocks, turnovers, points and plus-minus).
+Get one NBA team's game log for a season, one row per game: TEAM_ID, TEAM_ABBREVIATION, TEAM_NAME, GAME_ID, GAME_DATE, MATCHUP, WL, MIN, FGM, FGA, FG_PCT, FG3M, REB, AST, STL, BLK, TOV, PTS and PLUS_MINUS. team_id from nba_standings is required; optional season (YYYY-YY, current by default) and season_type. Use nba_player_game_logs for one player or nba_box_score with a GAME_ID for the full game.
 
 ### `nba_team_info_common`
 
-Returns one team's identity and season summary: city, name, abbreviation, code, conference and division, the win/loss record and per-game team averages, plus the team's available seasons. Returns one team's identity and season summary: city, name, abbreviation, code, conference and division, the win/loss record and per-game team averages, plus the team's available seasons.
+Get one NBA team's identity and season summary: TEAM_ID, SEASON_YEAR, TEAM_CITY, TEAM_NAME, TEAM_ABBREVIATION, TEAM_CODE, TEAM_CONFERENCE, TEAM_DIVISION, W, L, PTS_PG, REB_PG, AST_PG and OPP_PTS_PG, as tables with headers and rows. team_id from nba_standings is required; optional season (YYYY-YY, current by default) and season_type. Use it before nba_team_roster or nba_team_game_logs, or nba_team_details for arena, ownership and titles.
 
 ### `nba_team_on_off`
 
-Returns a team's on-court/off-court player splits: the on-court and off-court rows the upstream computes, with each player's minutes and rating impact. Returns a team's on-court/off-court player splits: the on-court and off-court rows the upstream computes, with each player's minutes and rating impact.
+Get one NBA team's on-court/off-court player splits: the on-court and off-court result sets the upstream computes for that team's players, with columns passed through as returned. team_id from nba_standings is required; optional season (YYYY-YY, current by default), season_type, per_mode and measure_type (Base by default). Use nba_lineups for five-man lineup units or nba_team_dash_by_game_splits for the team's own splits.
 
 ### `nba_team_pt_shot`
 
-Returns the league's team shooting table: one row per team with the shooting line, split overall and from three. Returns the league's team shooting table: one row per team with the shooting line, split overall and from three.
+Get the league's team shooting table for a season, one row per team: TEAM_ID, TEAM_NAME, TEAM_ABBREVIATION, GP, G, FREQ, FGA, FGM, FG_PCT, FG3A, FG3M and FG3_PCT. Optional season (YYYY-YY, current by default), season_type and per_mode. Use nba_opp_pt_shot for the shooting each team allows or nba_team_dash_pt_shots for one team's breakdowns.
 
 ### `nba_team_roster`
 
@@ -15790,7 +15790,7 @@ NBA league leaders for one statistical category. Returns the league leaders tabl
 
 ### `nba_team_years`
 
-Returns every franchise and the range of seasons it has played, one row per team. Returns every franchise and the range of seasons it has played, one row per team.
+List every NBA franchise with the range of seasons it has played, one row per team: TEAM_ID, ABBREVIATION, MIN_YEAR and MAX_YEAR (no team names). Takes only the optional league_id and makes one statistics read. Use it to find a franchise's team_id and season span before nba_franchise_history, nba_team_details or nba_team_game_logs.
 
 ### `nbc_article`
 
@@ -16650,7 +16650,7 @@ OpenDota Dota 2 patch notes. Without 'patch', lists every patch key OpenDota has
 
 ### `opendota_player`
 
-OpenDota Player profile. Returns one OpenDota player profile as OpenDota sends it: persona name, avatar, Steam id and profile URL, rank tier and leaderboard rank, MMR estimate, country, plus status, last login and the Plus flag. Everything is returned, personal data included.
+Get one Dota 2 player profile from OpenDota by a positive 32-bit Steam account_id. Returns the available source profile fields, including persona, avatar, Steam profile, rank tier, leaderboard rank, estimated MMR and country. Use opendota_search or opendota_pro_players to find the account ID. Unpopulated accounts may have empty profiles.
 
 ### `opendota_player_counts`
 
@@ -17214,7 +17214,7 @@ Get one Panera Bread cafe's per-item upsell suggestions. Returns Panera's own su
 
 ### `papajohns_allergens`
 
-Get Papa John's full allergen guide. Returns Papa John's complete published item x allergen matrix (crusts, sauces, cheeses, meats, veggies, and more), grouped by section, each item flagged for peanut, tree nut, egg, milk, wheat, soy, fish, shellfish, and sesame content.
+Get Papa John's published allergen guide in one call, with no inputs. Returns the full item-by-allergen matrix grouped by menu section, including crusts, sauces, cheeses, meats and vegetables. Each row carries source flags for peanut, tree nut, egg, milk, wheat, soy, fish, shellfish and sesame.
 
 ### `papajohns_colombia_menu`
 
@@ -17550,7 +17550,7 @@ Discover PGA Tour statistics selectors. Returns the native years, season labels,
 
 ### `pgatour_stats`
 
-Get the golf statistics overview. Returns the selected public golf resource with its native identity, tour and resolved season context. Player IDs retain significant leading zeroes.
+Browse the published statistics index for one golf tour. 'tour' accepts R (PGA Tour, default), S (PGA Tour Champions), H (Korn Ferry Tour), or Y (PGA Tour Americas). Returns the source season year, categories, subcategories, featured stats, and stat IDs as strings so leading zeroes survive. Use pgatour_stat_detail for the rows of one selected statistic.
 
 ### `pgatour_tournament_broadcast`
 
@@ -17950,7 +17950,7 @@ List Polymarket macro dashboard events. Lists events from Polymarket's macro das
 
 ### `polymarket_event_detail`
 
-Get Polymarket event detail. Returns one Polymarket event. This endpoint does not require a Polymarket user token, wallet signature, cookies, or personal account authentication.
+Look up one public Polymarket event by its 'slug', such as world-cup-winner. Returns the event ID, title, status, published metrics, and nested market summaries where available. Find event slugs with polymarket_search or polymarket_events. Use polymarket_market_detail when you need a single market rather than the enclosing event.
 
 ### `polymarket_event_tags`
 
@@ -17970,7 +17970,7 @@ List Polymarket homepage feed rows. Returns rows for Polymarket homepage feeds. 
 
 ### `polymarket_leaderboard`
 
-List Polymarket leaderboard rows. Returns trader leaderboard rows. The 'window' enum accepts '1d', '7d', '30d', and 'all'; the 'sort_by' enum accepts 'profit' and 'volume'.
+Rank public Polymarket accounts by profit or volume over 1d, 7d, 30d or all time. Defaults to 30d, profit and 20 rows, with a maximum of 100. Returns ranked account rows with published trader identities and performance values. Use polymarket_activity_trades for trades associated with a particular market condition ID.
 
 ### `polymarket_market_detail`
 
@@ -18006,11 +18006,11 @@ Get Polymarket rewards market. Returns the liquidity-rewards details of one Poly
 
 ### `polymarket_rewards_markets`
 
-List Polymarket rewards markets. Returns public rewards-market rows used by Polymarket's '/rewards' page. The 'order_by' enum accepts 'market', 'earnings', 'max_spread', 'min_size', 'rate_per_day', 'price', 'earning_percentage', and 'spread'; the 'position' enum accepts 'asc' and 'desc'; the 'tag_slug' enum accepts 'all', 'politics', 'sports', 'crypto', 'pop-culture', 'middle-east', 'business', and 'science'.
+Discover Polymarket markets eligible for liquidity rewards on a given date, defaulting to today in UTC. Filter by question text or category and sort by reward or market measures such as rate_per_day, max_spread or min_size. Returns market rows with reward terms. Use the returned cursor for another page. limit defaults to 100 and supports at most 100.
 
 ### `polymarket_search`
 
-Search Polymarket events. Searches Polymarket and returns event results. The 'status' enum accepts 'open', 'closed', and 'all'; the 'sort' enum accepts 'relevance', 'volume24hr', 'volume', 'liquidity', and 'endDate'.
+Find public Polymarket events by keyword 'q'. Returns matching events and their nested markets, with optional tag or profile matches. 'status' defaults to open and also accepts closed or all. Sort by relevance, volume24hr, volume, liquidity, or endDate. 'limit' defaults to 10 and caps at 50. Use polymarket_event_detail to retrieve a selected event by slug.
 
 ### `polymarket_tag`
 
@@ -19690,7 +19690,7 @@ Company 360 overview from SEC data. Aggregates a company's profile, a latest-ann
 
 ### `sec_company_search`
 
-Resolve a ticker or company name to EDGAR companies. Resolves a ticker symbol or company-name query to SEC EDGAR companies (CIK, ticker, name).
+Find SEC EDGAR company identifiers by ticker symbol or company-name query 'q'. Returns matching companies with CIK, ticker, and name. 'limit' defaults to 10 and supports up to 100 matches. Use the CIK with sec_company_submissions to retrieve filing history.
 
 ### `sec_company_submissions`
 
@@ -20170,7 +20170,7 @@ List Shop.app product variants. Returns adjacent variants for a Shop.app product
 
 ### `shop_app_search`
 
-Search Shop.app products. Searches Shop.app product results. Limit defaults to 20 and accepts values up to 50.
+Find Shop.app products by keyword 'query'. Returns result groups and product cards with product and variant IDs, titles, URLs, shops, and prices. 'limit' defaults to 20 and caps at 50. 'in_stock' defaults to true and 'on_sale' to false. The compatibility flag 'deep_search' leaves results unchanged. Use shop_app_product to inspect a selected product.
 
 ### `shop_app_shop`
 
@@ -20278,7 +20278,7 @@ Get Shopify product. Returns one product from any Shopify storefront, given the 
 
 ### `shopify_product_recommendations`
 
-List Shopify product recommendations. Returns recommended products from Shopify's product recommendations.
+Get public Shopify product recommendations for a seed handle on the storefront specified by url. The intent is related by default or complementary by request. Returns normalized product recommendations, up to 20, with a default of 10. Use shopify_product to look up the seed product on the same storefront.
 
 ### `shopify_products`
 
@@ -20298,7 +20298,7 @@ List Shopify sitemaps. Lists the child sitemaps in a Shopify storefront's sitema
 
 ### `shopify_store`
 
-Get Shopify store metadata. Resolves a public Shopify storefront and returns its metadata.
+Resolve a public Shopify storefront from its full HTTP or HTTPS 'url'. Returns the requested and resolved storefront URLs plus store name, currency, country, and published catalog counts when exposed. For product records use shopify_products, or shopify_product for a known product handle.
 
 ### `similarweb_search`
 
@@ -21406,7 +21406,7 @@ Search Speedrun.com games. Reads anonymous Speedrun.com v1 metadata and preserve
 
 ### `speedrun_level_categories`
 
-Get Speedrun level categories. Returns complete native level categories and context. Use game/category/level discovery IDs, not mutable abbreviations. Metadata embeds preserve their native wrappers; account/profile embeds are excluded. Records count places and preserve ties, empty boards and native pagination. Variable resources return every applicable value and its source scope.
+List the per-level categories for an opaque Speedrun.com level id from speedrun_levels. Returns category IDs, names, types, rules and miscellaneous flags, with optional game or variables embeds. Filter by miscellaneous, including explicit false, or sort by name, miscellaneous or pos. Pass the category ID to speedrun_level_leaderboard to query a specific board.
 
 ### `speedrun_level_detail`
 
@@ -21422,15 +21422,15 @@ Get Speedrun level records. Returns complete native level records and context. U
 
 ### `speedrun_level_variables`
 
-Get Speedrun level variables. Returns complete native level variables and context. Use game/category/level discovery IDs, not mutable abbreviations. Metadata embeds preserve their native wrappers; account/profile embeds are excluded. Records count places and preserve ties, empty boards and native pagination. Variable resources return every applicable value and its source scope.
+List the variables that apply to an opaque Speedrun.com level id from speedrun_levels. Returns variable IDs, scopes, mandatory and user-defined flags and every source value ID and label. Supports the game embed and native ordering. Use this to build filters for speedrun_level_leaderboard, or call speedrun_category_variables for variables in one category.
 
 ### `speedrun_levels`
 
-Get native game levels. Reads anonymous Speedrun.com v1 metadata and preserves native opaque identifiers, run context and pagination. Source attribution: Speedrun.com.
+List Speedrun.com levels for an opaque game 'id' from speedrun_games. Returns the site's level IDs, names, URLs, and links for stages used by per-level categories and leaderboards. Sort by name or native position (pos), choose asc or desc, and optionally embed categories or variables.
 
 ### `speedrun_records`
 
-Get native top-one game record boards. Reads anonymous Speedrun.com v1 metadata and preserves native opaque identifiers, run context and pagination. Source attribution: Speedrun.com.
+List Speedrun.com record boards across a game's categories and levels using the opaque game id from speedrun_games. Returns native board context, run IDs, player identities, times and links. top defaults to 1 and counts places, preserving tied runs. Use max and offset to page through boards, skip_empty to omit empty boards, and speedrun_level_leaderboard for one level and category.
 
 ### `speedrun_resource_options`
 
@@ -21570,7 +21570,7 @@ Get a Sportskeeda daily guessing-game puzzle. Returns the public clues and image
 
 ### `sportskeeda_guessing_game_entities`
 
-List players for a Sportskeeda guessing game. Returns the live public entity list used by a discovered player-guessing game, including the game-specific team, position, and profile fields.
+Read the public participant list behind one Sportskeeda player guessing game. Pass the host-free 'slug' from sportskeeda_guessing_games for WWE Brainbuster or NFL Gridle. Returns the current player or entity list with the names and game-specific teams, positions, and profile attributes published for that game.
 
 ### `sportskeeda_guessing_games`
 
@@ -21818,7 +21818,7 @@ Retrieve Spotify album tracks. Lists the tracks of a Spotify album, identified b
 
 ### `spotify_albums_search`
 
-Search Spotify albums. Returns Spotify album search results for a search term. Caller-supplied Spotify bearer or client tokens are not required.
+Search Spotify album metadata by q. Use offset and limit to paginate, with limit clamped to 1–50. Optional flags request pre-release and other context where available. Returns album search results without requiring a Spotify token. Use spotify_tracks_search for tracks.
 
 ### `spotify_artist`
 
@@ -21878,7 +21878,7 @@ Retrieve Spotify playlist details. Returns Spotify playlist metadata and items. 
 
 ### `spotify_playlists_search`
 
-Search Spotify playlists. Returns Spotify playlist search results for a search term. Caller-supplied Spotify bearer or client tokens are not required.
+Search Spotify playlists by keyword 'q'. Returns playlist matches with Spotify URIs, titles, and links when available, plus a deduplicated cross-entity results view. Use 'offset' for paging, 'limit' for playlist matches (default 10), and 'number_of_top_results' for top matches (default 5). Both limits cap at 50. Use spotify_search for broader catalog results across entity types.
 
 ### `spotify_podcasts_categories`
 
@@ -22854,7 +22854,7 @@ Find Target stores near a location. Returns Target's physical stores near a ZIP 
 
 ### `tcdb_birthdays`
 
-List TCDB birthdays. Lists the people with trading cards who were born on one day of the year.
+List people in the Trading Card Database born on a given calendar day. Pass month from 1 to 12 and day from 1 to 31. Returns names and TCDB person IDs, with limit defaulting to 25 and capped at 100. Use tcdb_person with a returned ID to find that person's cards.
 
 ### `tcdb_card`
 
@@ -22942,7 +22942,7 @@ List a TCDB set's filters. Lists the teams and the note codes that appear in a s
 
 ### `tcdb_set_images`
 
-List a TCDB set's packaging images. Lists the photos of a set's packs, boxes and albums, and its sell sheets and advertisements.
+List Trading Card Database images for the packaging and promotional materials of a set by numeric 'set_id'. Returns image URLs, captions, submitters, and image kind when available, including packs, boxes, albums, and sell sheets. A known set with no images returns an empty list. Use tcdb_set_checklist for individual card images.
 
 ### `tcdb_set_index`
 
@@ -24010,7 +24010,7 @@ Retrieve TikTok Top Ads Spotlight. Lists the Top Ads Spotlight materials that Ti
 
 ### `tiktok_top_ads_suggestions`
 
-Retrieve TikTok Top Ads suggestions. Returns Top Ads search suggestions from TikTok Creative Center. 'count' is the maximum number of suggestions (default 50) and 'scenario' picks the suggestion scenario id (default 1). The 'query' list can be empty for the default scenario.
+Get suggested search terms from TikTok Creative Center Top Ads. Set count to cap suggestions, default 50, and scenario to select the suggestion context, default 1. Returns suggested strings in query, which can be empty. Use tiktok_top_ads_list to find matching ads or tiktok_top_ads_recommend for related ads when you have a material ID.
 
 ### `tiktok_trending`
 
@@ -24046,7 +24046,7 @@ Get TimesLIVE section headlines. Returns current TimesLIVE stories for a section
 
 ### `timeslive_news`
 
-Get TimesLIVE top stories. Returns current TimesLIVE stories, including section-specific headlines. Article access can vary by story.
+Get current headline metadata from the South African TimesLIVE top-stories feed. Takes no arguments and returns items with headlines, links, summaries, publication times, and bylines when available. Use timeslive_headlines with a section from timeslive_sections for coverage of that section, or send a story URL to timeslive_article for its body.
 
 ### `timeslive_sections`
 
@@ -24462,7 +24462,7 @@ Search TripAdvisor hotels. Searches TripAdvisor hotels in the area given by the 
 
 ### `tripadvisor_place`
 
-Get TripAdvisor place. Returns a rich TripAdvisor place profile.
+Look up one public Tripadvisor place by its page URL or location id. Returns a normalized profile with the listing type, title, address, rating, review count, photos and type-specific details when available. Supports places such as destinations, attractions, bookable tours, restaurants and hotels. Use tripadvisor_hotels for hotel discovery.
 
 ### `tripadvisor_reviews`
 
@@ -25030,7 +25030,7 @@ Vestiaire Collective seller profile. Returns a Vestiaire Collective seller's pub
 
 ### `vestiaire_suggest`
 
-Vestiaire Collective search-box autocomplete. Returns Vestiaire Collective's own search-box autocomplete suggestions for a partial query: matching brands plus completed search phrases. Public data, sourced from Vestiaire Collective's own search-suggestions service.
+Autocomplete a partial search-box query 'q' on Vestiaire Collective. Returns matching brands with their IDs and completed search phrases. Pass a brand ID as 'brand_id' or use a completed phrase in vestiaire_search to look up product listings. A valid query can return empty suggestions.
 
 ### `viator_attraction`
 
@@ -26406,7 +26406,7 @@ Yahoo Finance options chain by expiration. Returns the calls and puts for one ex
 
 ### `yahoo_finance_ticker_quote`
 
-Yahoo Finance ticker quote. Returns fast quote fields for one Yahoo Finance 'symbol' such as 'AAPL', for example 'regularMarketPrice', in a 'quotes' list alongside the requested 'symbols'. The symbol is the only input.
+Retrieve quick Yahoo Finance quote fields for one symbol such as AAPL. Returns the requested symbols and a quotes array with available fields such as regularMarketPrice. Use yahoo_finance_ticker_history for historical price rows.
 
 ### `yahoo_finance_ticker_sec_filings`
 
@@ -26926,11 +26926,11 @@ Get Yelp business detail. Looks up a single Yelp business by alias or encoded id
 
 ### `yelp_business_menu`
 
-Get Yelp business menu. Fetches menu items for a Yelp business.
+Read a Yelp business menu by 'id', using the alias or encoded business ID from yelp_search. Returns item names, descriptions, listed prices, review counts, and photos when present. An empty list indicates no menu items on file. Use yelp_business for the business profile or yelp_business_reviews for customer reviews.
 
 ### `yelp_business_photos`
 
-Get Yelp business photos. Fetches the photo gallery for a Yelp business.
+Get the public Yelp photo gallery for a business alias or encoded ID. Set limit from 1 to 50 and use offset for subsequent pages. Returns total, pagination and photo entries with URLs, captions, dimensions and timestamps where available. Use yelp_business_reviews for review text or yelp_business_menu for menu data.
 
 ### `yelp_business_review_highlights`
 
@@ -26938,7 +26938,7 @@ Get Yelp business review highlights. Fetches thematic review snippets (extracted
 
 ### `yelp_business_reviews`
 
-Get Yelp business reviews. Fetches reviews for a Yelp business.
+Read individual Yelp reviews for one business. Pass the business alias or encoded ID as 'id', obtainable from yelp_search. Returns review text, ratings, language, authors, and share URLs when present. Use 'limit' (1–50, default 20) and 'offset' to page through reviews. For the aggregate rating and business profile, use yelp_business.
 
 ### `yelp_business_reviews_search`
 
@@ -26950,7 +26950,7 @@ Geocode a free-form address. Resolves a free-form address into structured locati
 
 ### `yelp_search`
 
-Search Yelp businesses. Searches Yelp businesses for a term and location.
+Find Yelp businesses by 'term' and 'location' (neighborhood, city, state, or ZIP code). Returns business IDs, names, categories, addresses, coordinates, photos, ratings, and review counts where available. 'limit' defaults to 20 and caps at 50. Use 'offset' for another result window. Pass a returned business ID to yelp_business for details or yelp_business_reviews for review text.
 
 ### `yoox_categories`
 
